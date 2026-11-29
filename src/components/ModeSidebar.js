@@ -2,7 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import { GRADIENT_PRESETS, SOLID_PRESETS } from './CanvasEditor';
-import { AURA_BACKGROUND_PRESETS, AURA_PRESETS_MAP, getAuraCssStyle } from '@/lib/backgroundPresets';
+import {
+  AURA_BACKGROUND_PRESETS,
+  AURA_PRESETS_MAP,
+  FRONT_ART_PRESETS,
+  getAuraCssStyle,
+} from '@/lib/backgroundPresets';
 import AiStudio from './AiStudio';
 import {
   Palette,
@@ -565,7 +570,7 @@ export default function ModeSidebar({
                   {[
                     { id: 'sunset', name: 'Sunset', bg: `linear-gradient(135deg, ${GRADIENT_PRESETS.sunset.colors.join(', ')})` },
                     { id: 'cyber', name: 'Cyber', bg: `linear-gradient(135deg, ${GRADIENT_PRESETS.cyber.colors.join(', ')})` },
-                    { id: 'aurora', name: 'Aurora', bg: `linear-gradient(135deg, ${GRADIENT_PRESETS.aurora.colors.join(', ')})` },
+                    { id: 'aurora', name: 'Aurora', bg: `linear-gradient(135deg, ${(AURA_PRESETS_MAP.aurora?.baseGradient || ['#10B981', '#06B6D4', '#3B82F6']).join(', ')})` },
                     { id: '#09090B', name: 'Obsidian', bg: '#09090B' },
                     { id: '#FFFFFF', name: 'Pure White', bg: '#FFFFFF' },
                   ].map((item) => {
@@ -591,10 +596,10 @@ export default function ModeSidebar({
                 </div>
               ) : (
                 <>
-                  {/* 16 Curated Gradients */}
+                  {/* 16 Curated Gradients & Studio Art (6 Gradients + 10 Featured Art = 16) */}
                   <div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--muted)', fontWeight: 700, marginBottom: '6px' }}>
-                      16 CURATED GRADIENTS
+                      16 CURATED STUDIO BACKGROUNDS
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
                       {Object.entries(GRADIENT_PRESETS).map(([key, item]) => {
@@ -611,6 +616,26 @@ export default function ModeSidebar({
                               borderRadius: '6px',
                               border: isSelected ? '2.5px solid var(--accent-yellow)' : '1.5px solid var(--border-color)',
                               background: bgCss,
+                              boxShadow: isSelected ? '2px 2px 0px var(--shadow-color)' : 'none',
+                              transform: isSelected ? 'scale(1.05)' : 'none',
+                              cursor: 'pointer',
+                            }}
+                          />
+                        );
+                      })}
+                      {FRONT_ART_PRESETS.map((preset) => {
+                        const isSelected = background === preset.id;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            title={preset.name}
+                            onClick={() => onBackgroundChange(preset.id)}
+                            style={{
+                              height: '32px',
+                              borderRadius: '6px',
+                              border: isSelected ? '2.5px solid var(--accent-yellow)' : '1.5px solid var(--border-color)',
+                              ...getAuraCssStyle(preset),
                               boxShadow: isSelected ? '2px 2px 0px var(--shadow-color)' : 'none',
                               transform: isSelected ? 'scale(1.05)' : 'none',
                               cursor: 'pointer',
@@ -685,11 +710,11 @@ export default function ModeSidebar({
                       border: '2px solid var(--border-color)',
                       boxShadow: '2px 2px 0px var(--shadow-color)',
                     }}
-                    title={`Browse ${AURA_BACKGROUND_PRESETS.length} Neon, Aura Mesh & Galaxy Cosmic studio backgrounds`}
+                    title={`Browse ${AURA_BACKGROUND_PRESETS.length} Studio Art, Cosmic, Neon & Classic backgrounds`}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <Sparkles size={14} />
-                      <span>Show More ({AURA_BACKGROUND_PRESETS.length} Studio &amp; Cosmic)</span>
+                      <span>Show More ({AURA_BACKGROUND_PRESETS.length} Studio &amp; Art)</span>
                     </span>
                     <ArrowRight size={14} />
                   </button>
@@ -1057,7 +1082,7 @@ export default function ModeSidebar({
                 borderBottom: '2px solid var(--border-color)',
               }}
             >
-              {['All', 'Neon Dark', 'AI Studio', 'Mesh Aura', 'Pastel & Light', 'Galaxy & Cosmic'].map((cat) => {
+              {['All', 'Studio Art', 'Galaxy & Cosmic', 'Neon Dark', 'AI Studio', 'Mesh Aura', 'Pastel & Light', 'Classic Gradients'].map((cat) => {
                 const isActive = bgCategory === cat;
                 return (
                   <button

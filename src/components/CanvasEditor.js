@@ -102,24 +102,14 @@ const SAMPLE_ANALYTICS_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.
   <circle cx="755" cy="180" r="7" fill="%2309090B"/>
 </svg>`;
 
-// Expanded 16 Curated Modern Gradients
+// 6 Front-Grid Curated Gradients (Remaining 10 moved into Show More Background Popup)
 export const GRADIENT_PRESETS = {
-  sunset: { name: 'Sunset', colors: ['#FF512F', '#DD2476'] },
   cyber: { name: 'Cyber', colors: ['#4F46E5', '#7C3AED', '#DB2777'] },
-  aurora: { name: 'Aurora', colors: ['#10B981', '#06B6D4', '#3B82F6'] },
-  candy: { name: 'Candy', colors: ['#F43F5E', '#FB7185', '#FBBF24'] },
-  midnight: { name: 'Midnight', colors: ['#0F172A', '#1E293B', '#334155'] },
-  lavender: { name: 'Lavender', colors: ['#8B5CF6', '#EC4899'] },
-  ocean: { name: 'Ocean', colors: ['#0284C7', '#0EA5E9', '#38BDF8'] },
+  sunset: { name: 'Sunset', colors: ['#FF512F', '#DD2476'] },
   sunbeam: { name: 'Sunbeam', colors: ['#F59E0B', '#FBBF24', '#F43F5E'] },
   neonLime: { name: 'Neon Lime', colors: ['#84CC16', '#10B981', '#06B6D4'] },
   roseGold: { name: 'Rose Gold', colors: ['#F43F5E', '#FB7185', '#FDA4AF'] },
-  electric: { name: 'Electric', colors: ['#6366F1', '#A855F7', '#EC4899'] },
-  mint: { name: 'Mint Fresh', colors: ['#34D399', '#059669', '#047857'] },
-  cosmic: { name: 'Cosmic Dark', colors: ['#18181B', '#27272A', '#3F3F46'] },
-  retroWarm: { name: 'Retro Sunset', colors: ['#EA580C', '#D97706', '#CA8A04'] },
-  deepBlue: { name: 'Deep Marine', colors: ['#1E3A8A', '#1D4ED8', '#3B82F6'] },
-  hyperPop: { name: 'Hyper Pop', colors: ['#EC4899', '#8B5CF6', '#3B82F6'] },
+  lavender: { name: 'Lavender', colors: ['#8B5CF6', '#EC4899'] },
 };
 
 // 8 Solid Color Presets
