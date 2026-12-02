@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Sparkles, Check, X, Loader2, ShieldCheck, ArrowRight } from 'lucide-react';
 import { PLANS } from '@/lib/billing';
+import PromoOfferBanner from '@/components/PromoOfferBanner';
 
 export default function UpgradeModal({
   isOpen,
@@ -145,6 +146,11 @@ export default function UpgradeModal({
           >
             {errorMsg}
           </div>
+        )}
+
+        {/* Promo Discount Banner (Free & Pro only) */}
+        {currentPlanId !== 'advanced' && (
+          <PromoOfferBanner variant="modal" currentPlanId={currentPlanId} />
         )}
 
         {/* Pro & Advanced Cards */}

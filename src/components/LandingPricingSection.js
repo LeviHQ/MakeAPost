@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { GoogleIcon } from '@/components/NavbarAuth';
+import PromoOfferBanner from '@/components/PromoOfferBanner';
 import { Check, ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import styles from '@/app/page.module.css';
 
@@ -130,6 +131,10 @@ export default function LandingPricingSection() {
 
   return (
     <div className={styles.pricingWrapper}>
+      {!(isAuthenticated && planId === 'advanced') && (
+        <PromoOfferBanner variant="pricing" currentPlanId={isAuthenticated ? planId : 'free'} />
+      )}
+
       {errorMsg && (
         <div
           style={{

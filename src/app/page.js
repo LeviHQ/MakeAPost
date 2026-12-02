@@ -3,6 +3,7 @@ import LandingNavbar from '@/components/LandingNavbar';
 import LandingLivePreview from '@/components/LandingLivePreview';
 import LandingPricingSection from '@/components/LandingPricingSection';
 import LandingHeroCta from '@/components/LandingHeroCta';
+import PromoOfferBanner from '@/components/PromoOfferBanner';
 import LandingFaq from '@/components/LandingFaq';
 import Footer from '@/components/Footer';
 import { XIcon, LinkedInIcon } from '@/components/SocialIcons';
@@ -182,6 +183,9 @@ export default function LandingPage() {
       />
       {/* 1. Sticky Neobrutalist Top Navbar */}
       <LandingNavbar />
+
+      {/* 1.5 Launch & New Year 50% OFF Banner */}
+      <PromoOfferBanner variant="hero" />
 
       {/* 2. Hero Section */}
       <section className={styles.heroSection}>
