@@ -87,7 +87,7 @@ export default function Footer({ className = '' }) {
               <li>
                 <Link href="/blog" className={styles.footerLink}>
                   <BookOpen size={13} />
-                  <span>Creator Blog (30)</span>
+                  <span>Creator Blog (100)</span>
                 </Link>
               </li>
               <li>

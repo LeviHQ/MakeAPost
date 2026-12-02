@@ -52,7 +52,7 @@ MakeAPost uses Resend strictly for essential transactional, billing, and support
 - Studio: https://makeapost.site/editor
 - About: https://makeapost.site/about
 - Founder: https://makeapost.site/founder
-- Blog (30 Guides): https://makeapost.site/blog
+- Blog (100 Guides): https://makeapost.site/blog
 - Alternatives:
   - https://makeapost.site/alternatives/shots-so
   - https://makeapost.site/alternatives/carbon

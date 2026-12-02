@@ -18,7 +18,7 @@
 - [Studio Workspace](https://makeapost.site/editor)
 - [About MakeAPost](https://makeapost.site/about)
 - [Founder Profile](https://makeapost.site/founder)
-- [Blog & Guides (30 Articles)](https://makeapost.site/blog)
+- [Blog & Guides (100 Articles)](https://makeapost.site/blog)
 - [Contact & Data Deletion](https://makeapost.site/contact)
 - [Privacy Policy](https://makeapost.site/privacy)
 - [Terms of Service](https://makeapost.site/terms)

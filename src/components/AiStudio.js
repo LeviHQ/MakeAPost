@@ -778,6 +778,8 @@ export default function AiStudio({
             display: 'flex',
             flexDirection: 'column',
             gap: '6px',
+            overflowWrap: 'anywhere',
+            wordBreak: 'break-word',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>

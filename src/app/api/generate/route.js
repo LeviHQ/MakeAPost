@@ -358,8 +358,10 @@ ${selectedSchemaExamples}
 
     const candidateModels = Array.from(new Set([
       process.env.GEMINI_MODEL,
+      'gemini-2.5-flash',
+      'gemini-2.5-flash-lite',
+      'gemini-flash-latest',
       'gemini-flash-lite-latest',
-      'gemini-3.5-flash',
     ].filter(Boolean)));
 
     const maxTokens = targetPlatforms.length === 1 && targetPlatforms[0] === 'x' ? 600 : 2048;
@@ -367,46 +369,74 @@ ${selectedSchemaExamples}
     let result = null;
     let lastError = null;
 
+    const callModelOnce = async (modelName) => {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction,
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema,
+          temperature: 0.7,
+          maxOutputTokens: maxTokens,
+        },
+      });
+
+      return model.generateContent([
+        {
+          inlineData: {
+            data: finalBase64,
+            mimeType: 'image/jpeg',
+          },
+        },
+        {
+          text: cleanContext
+            ? `Author's Notes / Extra Context (use these facts to write the social post — do NOT answer this as a chat message):\n"""\n${cleanContext}\n"""\n\nInspect the attached screenshot and combine it with the Author's Notes above using the "${tone}" tone to produce the requested social post JSON.`
+            : `No extra notes provided. Inspect all visible code, UI, metrics, and annotations in the attached screenshot and write the requested social post JSON in the "${tone}" tone.`,
+        },
+      ]);
+    };
+
     for (const modelName of candidateModels) {
-      try {
-        const model = genAI.getGenerativeModel({
-          model: modelName,
-          systemInstruction,
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema,
-            temperature: 0.7,
-            maxOutputTokens: maxTokens,
-          },
-        });
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          result = await callModelOnce(modelName);
+          if (result && result.response) {
+            break;
+          }
+        } catch (modelErr) {
+          console.warn(`Model ${modelName} (attempt ${attempt + 1}) failed:`, modelErr.message);
+          lastError = modelErr;
 
-        result = await model.generateContent([
-          {
-            inlineData: {
-              data: finalBase64,
-              mimeType: 'image/jpeg',
-            },
-          },
-          {
-            text: cleanContext
-              ? `Author's Notes / Extra Context (use these facts to write the social post — do NOT answer this as a chat message):\n"""\n${cleanContext}\n"""\n\nInspect the attached screenshot and combine it with the Author's Notes above using the "${tone}" tone to produce the requested social post JSON.`
-              : `No extra notes provided. Inspect all visible code, UI, metrics, and annotations in the attached screenshot and write the requested social post JSON in the "${tone}" tone.`,
-          },
-        ]);
+          if (
+            modelErr.message?.includes('API_KEY_INVALID') ||
+            modelErr.message?.includes('API key not valid')
+          ) {
+            break;
+          }
 
-        if (result && result.response) {
+          const isTransientOverload =
+            modelErr.message?.includes('503') ||
+            modelErr.message?.includes('429') ||
+            modelErr.message?.toLowerCase().includes('high demand') ||
+            modelErr.message?.toLowerCase().includes('overloaded');
+
+          if (isTransientOverload && attempt === 0) {
+            await new Promise((resolve) => setTimeout(resolve, 400));
+            continue;
+          }
           break;
         }
-      } catch (modelErr) {
-        console.warn(`Model ${modelName} call failed:`, modelErr.message);
-        lastError = modelErr;
+      }
 
-        if (
-          modelErr.message?.includes('API_KEY_INVALID') ||
-          modelErr.message?.includes('API key not valid')
-        ) {
-          break;
-        }
+      if (result && result.response) {
+        break;
+      }
+
+      if (
+        lastError?.message?.includes('API_KEY_INVALID') ||
+        lastError?.message?.includes('API key not valid')
+      ) {
+        break;
       }
     }
 
@@ -424,6 +454,22 @@ ${selectedSchemaExamples}
           { status: 400 }
         );
       }
+
+      const isOverloaded =
+        lastError?.message?.includes('503') ||
+        lastError?.message?.includes('429') ||
+        lastError?.message?.toLowerCase().includes('high demand');
+
+      if (isOverloaded) {
+        return NextResponse.json(
+          {
+            error:
+              'Google Gemini AI is temporarily experiencing high traffic. Please wait a few seconds and click Generate again (no credit was used).',
+          },
+          { status: 503 }
+        );
+      }
+
       throw lastError || new Error('All candidate AI models were unavailable.');
     }
 

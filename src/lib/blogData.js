@@ -1,3 +1,6 @@
+import { EXTRA_BLOG_POSTS } from './blogDataExtra';
+import { enrichBlogPost } from './blogEnrichment';
+
 function makePost({
   slug,
   title,
@@ -12,7 +15,7 @@ function makePost({
   faqs,
   relatedSlugs,
 }) {
-  return {
+  return enrichBlogPost({
     slug,
     title,
     description,
@@ -25,7 +28,7 @@ function makePost({
     keyTakeaways,
     faqs,
     relatedSlugs,
-  };
+  });
 }
 
 export const BLOG_POSTS = [
@@ -1286,6 +1289,7 @@ export const BLOG_POSTS = [
     ],
     relatedSlugs: ['ctrl-v-clipboard-tricks-for-fast-creators', '10-second-screenshot-to-social-workflow'],
   }),
+  ...EXTRA_BLOG_POSTS,
 ];
 
 export const BLOG_POSTS_MAP = Object.fromEntries(

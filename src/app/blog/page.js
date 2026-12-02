@@ -7,14 +7,14 @@ import { BookOpen, Home, Sparkles } from 'lucide-react';
 import styles from '../legal.module.css';
 
 export const metadata = {
-  title: 'Creator Blog & Playbooks (30 Guides)',
+  title: 'Creator Blog & Playbooks (100 Guides)',
   description:
-    '30 practical playbooks on screenshot beautification, X/LinkedIn/Reddit AI growth, Build in Public, API key redaction, and zero-storage creator workflows.',
+    '100 practical playbooks on screenshot beautification, X/LinkedIn/Reddit AI growth, Build in Public, API key redaction, and zero-storage creator workflows.',
   alternates: {
     canonical: '/blog',
   },
   openGraph: {
-    title: 'MakeAPost Blog — 30 Screenshot & AI Social Growth Playbooks',
+    title: 'MakeAPost Blog — 100 Screenshot & AI Social Growth Playbooks',
     description:
       'Deep guides for developers, indie hackers, and SaaS founders turning screenshots into viral X, LinkedIn, and Reddit posts.',
     url: '/blog',
@@ -84,7 +84,7 @@ export default function BlogIndexPage() {
 
           <h1 className={styles.title}>MakeAPost Blog &amp; Playbooks</h1>
           <p className={styles.subtitle}>
-            30 deep, actionable guides for developers, indie hackers, and SaaS founders on framing
+            {BLOG_POSTS.length} deep, actionable guides for developers, indie hackers, and SaaS founders on framing
             screenshots, redacting secrets, and writing high-converting posts for X, LinkedIn, and
             Reddit.
           </p>

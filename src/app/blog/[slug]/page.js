@@ -51,6 +51,18 @@ export default async function BlogArticlePage({ params }) {
     .map((s) => BLOG_POSTS_MAP[s])
     .filter(Boolean);
 
+  const wordCount = [
+    post.title,
+    post.description,
+    post.directAnswer,
+    ...(post.sections || []).flatMap((s) => [s.heading, ...(s.paragraphs || [])]),
+    ...(post.keyTakeaways || []),
+    ...(post.faqs || []).flatMap((f) => [f.q, f.a]),
+  ]
+    .join(' ')
+    .trim()
+    .split(/\s+/).length;
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -58,6 +70,10 @@ export default async function BlogArticlePage({ params }) {
         '@type': 'Article',
         headline: post.title,
         description: post.description,
+        articleSection: post.category,
+        keywords: Array.isArray(post.keywords) ? post.keywords.join(', ') : '',
+        wordCount,
+        inLanguage: 'en-US',
         datePublished: `${post.publishedAt}T00:00:00Z`,
         dateModified: `${post.publishedAt}T00:00:00Z`,
         author: {
@@ -267,7 +283,13 @@ export default async function BlogArticlePage({ params }) {
               <ArrowRight size={14} />
             </Link>
             <Link href="/blog" className="btn-brutal" style={{ fontSize: '0.84rem', padding: '8px 14px' }}>
-              Browse All 30 Guides
+              Browse All {BLOG_POSTS.length} Guides
+            </Link>
+            <Link href="/#pricing" className="btn-brutal" style={{ fontSize: '0.84rem', padding: '8px 14px' }}>
+              View Plans
+            </Link>
+            <Link href="/alternatives/shots-so" className="btn-brutal" style={{ fontSize: '0.84rem', padding: '8px 14px' }}>
+              Compare Alternatives
             </Link>
           </div>
 
