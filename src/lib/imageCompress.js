@@ -18,8 +18,8 @@ export async function compressImageForAI(canvasOrDataUrl) {
     const origW = img.width || img.naturalWidth || 800;
     const origH = img.height || img.naturalHeight || 600;
 
-    // Never upscale smaller images; cap max width at 640px
-    const maxWidth = 640;
+    // Never upscale smaller images; cap max width at 576px for ultra-fast upload & 1-tile vision
+    const maxWidth = 576;
     let targetW = origW;
     let targetH = origH;
 
@@ -49,8 +49,8 @@ export async function compressImageForAI(canvasOrDataUrl) {
     // Draw downscaled image
     ctx.drawImage(img, 0, 0, targetW, targetH);
 
-    // Export as JPEG at 0.60 quality
-    const dataUrl = offscreenCanvas.toDataURL('image/jpeg', 0.60);
+    // Export as JPEG at 0.58 quality
+    const dataUrl = offscreenCanvas.toDataURL('image/jpeg', 0.58);
     const base64 = dataUrl.replace(/^data:image\/[a-zA-Z0-9.+]+;base64,/, '');
 
     return {
@@ -66,7 +66,7 @@ export async function compressImageForAI(canvasOrDataUrl) {
   if (typeof HTMLCanvasElement !== 'undefined' && canvasOrDataUrl instanceof HTMLCanvasElement) {
     const origW = canvasOrDataUrl.width;
     const origH = canvasOrDataUrl.height;
-    const maxWidth = 640;
+    const maxWidth = 576;
 
     let targetW = origW;
     let targetH = origH;
@@ -95,7 +95,7 @@ export async function compressImageForAI(canvasOrDataUrl) {
 
     ctx.drawImage(canvasOrDataUrl, 0, 0, targetW, targetH);
 
-    const dataUrl = offscreenCanvas.toDataURL('image/jpeg', 0.60);
+    const dataUrl = offscreenCanvas.toDataURL('image/jpeg', 0.58);
     const base64 = dataUrl.replace(/^data:image\/[a-zA-Z0-9.+]+;base64,/, '');
 
     return {

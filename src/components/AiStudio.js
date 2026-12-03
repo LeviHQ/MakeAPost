@@ -320,16 +320,25 @@ export default function AiStudio({
         return;
       }
 
-      const response = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          imageBase64: compressed.base64,
-          prompt: prompt.trim(),
-          tone,
-          platforms: targetPlatforms,
-        }),
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 28000);
+
+      let response;
+      try {
+        response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            imageBase64: compressed.base64,
+            prompt: prompt.trim(),
+            tone,
+            platforms: targetPlatforms,
+          }),
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
 
       const data = await response.json();
 
@@ -376,7 +385,13 @@ export default function AiStudio({
       onPostsUpdated?.(nextEditedPosts);
     } catch (err) {
       console.error('Generation error:', err);
-      setErrorMessage(err.message || 'Network error while generating posts.');
+      if (err?.name === 'AbortError') {
+        setErrorMessage('AI request timed out after 28 seconds. Please click Generate again (no credit was used).');
+      } else if (err?.message === 'Failed to fetch') {
+        setErrorMessage('Connection dropped before AI finished. Please check your connection and click Generate again (no credit was used).');
+      } else {
+        setErrorMessage(err.message || 'Network error while generating posts.');
+      }
     } finally {
       if (singlePlatformId) {
         setGeneratingPlatform(null);

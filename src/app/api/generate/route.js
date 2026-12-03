@@ -18,6 +18,7 @@ import {
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
 
 function extractAndParseJson(rawText) {
   if (!rawText || typeof rawText !== 'string') return null;
@@ -358,30 +359,46 @@ ${selectedSchemaExamples}
 
     const candidateModels = Array.from(new Set([
       process.env.GEMINI_MODEL,
-      'gemini-2.5-flash',
       'gemini-2.5-flash-lite',
-      'gemini-flash-latest',
+      'gemini-2.5-flash',
       'gemini-flash-lite-latest',
+      'gemini-flash-latest',
     ].filter(Boolean)));
 
-    const maxTokens = targetPlatforms.length === 1 && targetPlatforms[0] === 'x' ? 600 : 2048;
+    const maxTokens =
+      targetPlatforms.length === 1
+        ? targetPlatforms[0] === 'x'
+          ? 340
+          : 650
+        : targetPlatforms.length === 2
+        ? 950
+        : 1200;
+
+    const PER_MODEL_TIMEOUT_MS = 8500;
 
     let result = null;
     let lastError = null;
 
     const callModelOnce = async (modelName) => {
+      const generationConfig = {
+        responseMimeType: 'application/json',
+        responseSchema,
+        temperature: 0.65,
+        maxOutputTokens: maxTokens,
+      };
+
+      // Disable hidden thinking tokens on 2.5 Flash models so responses start in ~1-2s instead of 15-30s
+      if (modelName.includes('2.5')) {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+
       const model = genAI.getGenerativeModel({
         model: modelName,
         systemInstruction,
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema,
-          temperature: 0.7,
-          maxOutputTokens: maxTokens,
-        },
+        generationConfig,
       });
 
-      return model.generateContent([
+      const generatePromise = model.generateContent([
         {
           inlineData: {
             data: finalBase64,
@@ -394,6 +411,12 @@ ${selectedSchemaExamples}
             : `No extra notes provided. Inspect all visible code, UI, metrics, and annotations in the attached screenshot and write the requested social post JSON in the "${tone}" tone.`,
         },
       ]);
+
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error(`Model ${modelName} timed out after ${PER_MODEL_TIMEOUT_MS}ms`)), PER_MODEL_TIMEOUT_MS)
+      );
+
+      return Promise.race([generatePromise, timeoutPromise]);
     };
 
     for (const modelName of candidateModels) {
@@ -414,14 +437,16 @@ ${selectedSchemaExamples}
             break;
           }
 
+          const isTimeout = modelErr.message?.includes('timed out');
           const isTransientOverload =
             modelErr.message?.includes('503') ||
             modelErr.message?.includes('429') ||
             modelErr.message?.toLowerCase().includes('high demand') ||
             modelErr.message?.toLowerCase().includes('overloaded');
 
-          if (isTransientOverload && attempt === 0) {
-            await new Promise((resolve) => setTimeout(resolve, 400));
+          // On timeout, immediately jump to the next faster fallback model; on 503/429 retry once after 250ms
+          if (!isTimeout && isTransientOverload && attempt === 0) {
+            await new Promise((resolve) => setTimeout(resolve, 250));
             continue;
           }
           break;
@@ -455,16 +480,17 @@ ${selectedSchemaExamples}
         );
       }
 
-      const isOverloaded =
+      const isOverloadedOrTimeout =
         lastError?.message?.includes('503') ||
         lastError?.message?.includes('429') ||
+        lastError?.message?.includes('timed out') ||
         lastError?.message?.toLowerCase().includes('high demand');
 
-      if (isOverloaded) {
+      if (isOverloadedOrTimeout) {
         return NextResponse.json(
           {
             error:
-              'Google Gemini AI is temporarily experiencing high traffic. Please wait a few seconds and click Generate again (no credit was used).',
+              'Google Gemini AI took too long or is experiencing high traffic. Please click Generate again (no AI credit was used).',
           },
           { status: 503 }
         );
