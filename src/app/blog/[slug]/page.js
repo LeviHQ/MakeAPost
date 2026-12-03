@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Logo from '@/components/Logo';
 import Footer from '@/components/Footer';
 import { BLOG_POSTS, BLOG_POSTS_MAP } from '@/lib/blogData';
+import { MEDIUM_ARTICLE_LINKS } from '@/lib/mediumLinks';
 import {
   Home,
   Sparkles,
@@ -12,6 +13,7 @@ import {
   Clock,
   CheckCircle2,
   HelpCircle,
+  ExternalLink,
 } from 'lucide-react';
 import styles from '../../legal.module.css';
 
@@ -50,6 +52,7 @@ export default async function BlogArticlePage({ params }) {
   const relatedPosts = (post.relatedSlugs || [])
     .map((s) => BLOG_POSTS_MAP[s])
     .filter(Boolean);
+  const mediumUrl = MEDIUM_ARTICLE_LINKS[post.slug]?.trim() || '';
 
   const wordCount = [
     post.title,
@@ -291,6 +294,37 @@ export default async function BlogArticlePage({ params }) {
             <Link href="/alternatives/shots-so" className="btn-brutal" style={{ fontSize: '0.84rem', padding: '8px 14px' }}>
               Compare Alternatives
             </Link>
+            {mediumUrl ? (
+              <a
+                href={mediumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-brutal"
+                style={{ fontSize: '0.84rem', padding: '8px 14px', gap: '6px' }}
+              >
+                <BookOpen size={14} />
+                <span>Read it on Medium</span>
+                <ExternalLink size={12} />
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Medium edition coming soon"
+                className="btn-brutal"
+                style={{
+                  fontSize: '0.84rem',
+                  padding: '8px 14px',
+                  gap: '6px',
+                  opacity: 0.72,
+                  cursor: 'default',
+                }}
+              >
+                <BookOpen size={14} />
+                <span>Read it on Medium</span>
+              </button>
+            )}
           </div>
 
           {relatedPosts.length > 0 && (
