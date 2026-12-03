@@ -305,13 +305,20 @@ export default async function BlogArticlePage({ params }) {
               >
                 Related Guides:
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', width: '100%' }}>
                 {relatedPosts.map((rel) => (
                   <Link
                     key={rel.slug}
                     href={`/blog/${rel.slug}`}
                     className="btn-brutal"
-                    style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+                    style={{
+                      fontSize: '0.78rem',
+                      padding: '8px 12px',
+                      whiteSpace: 'normal',
+                      textAlign: 'left',
+                      lineHeight: 1.35,
+                      maxWidth: '100%',
+                    }}
                   >
                     {rel.title}
                   </Link>
