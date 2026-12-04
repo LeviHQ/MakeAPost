@@ -44,6 +44,68 @@
   }
 }
 
+/* Featured & Launched On Social Proof Strip */
+.featuredBar {
+  border-top: 2px solid var(--border-color);
+  padding: 22px;
+  background-color: var(--card-bg-subtle);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.featuredInfo {
+  display: flex;
+  flex-direction: column;
+  max-width: 540px;
+}
+
+.featuredDesc {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.launchBadges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.phBadgeLink {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.phBadgeLink:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.phBadgeImg {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .featuredBar {
+    padding: 18px;
+    gap: 16px;
+  }
+}
+
 /* AI Visibility / GEO & AEO Strip */
 .aiVisibilityBar {
   border-top: 2px solid var(--border-color);

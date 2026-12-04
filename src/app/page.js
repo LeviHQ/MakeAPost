@@ -88,6 +88,7 @@ export default function LandingPage() {
           url: 'https://makeapost.site/founder',
         },
         sameAs: [
+          'https://www.producthunt.com/products/makeapost',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',

@@ -14,6 +14,7 @@ import {
   BookOpen,
   Scale,
   Bot,
+  Rocket,
 } from 'lucide-react';
 import styles from './Footer.module.css';
 
@@ -196,6 +197,42 @@ export default function Footer({ className = '' }) {
             </ul>
           </div>
         </div>
+
+        {/* Featured & Launched On: Social Proof & Authority Strip */}
+        <section className={styles.featuredBar} aria-label="Featured and launched platforms">
+          <div className={styles.featuredInfo}>
+            <div className={styles.aiSectionHeader} style={{ marginBottom: '6px' }}>
+              <span className="badge-brutal badge-yellow" style={{ fontSize: '0.68rem', padding: '1px 7px' }}>
+                <Rocket size={11} />
+                <span>FEATURED &amp; LAUNCHED</span>
+              </span>
+              <span>Official Product Launches</span>
+            </div>
+            <p className={styles.featuredDesc}>
+              Publicly launched and verified on top maker platforms. Built with zero-storage
+              privacy for creators, developers, and SaaS founders.
+            </p>
+          </div>
+
+          <div className={styles.launchBadges}>
+            <a
+              href="https://www.producthunt.com/products/makeapost?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-makeapost"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost - Turn Raw Screenshots into Viral Social Posts in 10 Seconds | Product Hunt"
+            >
+              <img
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1341638&theme=light&t=1796389124610"
+                alt="MakeAPost - Turn Raw Screenshots into Viral Social Posts in 10 Seconds | Product Hunt"
+                width={250}
+                height={54}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
+          </div>
+        </section>
 
         {/* GEO / AEO Strip: Ask AI + Machine-Readable Crawler Endpoints */}
         <div className={styles.aiVisibilityBar}>
