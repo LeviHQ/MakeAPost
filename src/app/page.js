@@ -89,6 +89,7 @@ export default function LandingPage() {
         },
         sameAs: [
           'https://www.producthunt.com/products/makeapost',
+          'https://fazier.com/launches/makeapost.site',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',
