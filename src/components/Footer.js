@@ -246,6 +246,30 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://www.codehype.ai/product/makeapost?utm_source=codehype_badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on CodeHype"
+            >
+              <img
+                src="https://www.codehype.ai/badges/makeapost.svg?variant=find-us&v=20"
+                alt="Featured on CodeHype"
+                width={180}
+                height={65}
+                loading="lazy"
+                decoding="async"
+                style={{
+                  display: 'inline-block',
+                  border: 0,
+                  width: '100%',
+                  maxWidth: '180px',
+                  height: 'auto',
+                  maxHeight: '65px',
+                }}
+              />
+            </a>
           </div>
         </section>
 
