@@ -270,6 +270,23 @@ export default function Footer({ className = '' }) {
                 }}
               />
             </a>
+            <a
+              href="https://www.scrolllaunch.com/products/makeapost?ref=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on ScrollLaunch"
+            >
+              <img
+                src="https://www.scrolllaunch.com/api/badge/makeapost"
+                alt="Featured on ScrollLaunch"
+                width={220}
+                height={48}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '220px' }}
+              />
+            </a>
           </div>
         </section>
 

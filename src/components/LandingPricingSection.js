@@ -200,7 +200,7 @@ export default function LandingPricingSection() {
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                Default <code className={styles.inlineCodeWrap}>made with makeapost.site</code> badge
+                Default <strong>made with makeapost.site</strong> badge
               </span>
             </li>
           </ul>
