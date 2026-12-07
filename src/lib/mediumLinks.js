@@ -9,7 +9,7 @@
 export const MEDIUM_ARTICLE_LINKS = {
   // 1 - 10
   'how-to-beautify-screenshots-for-social-media': 'https://medium.com/ctrl-alt/how-to-beautify-raw-screenshots-for-higher-engagement-on-x-linkedin-153ead787302',
-  'mac-window-frames-vs-clean-cards': '',
+  'mac-window-frames-vs-clean-cards': 'https://medium.com/ctrl-alt/comparison-of-macos-window-frames-and-minimal-clean-screenshot-cards-for-social-media-content-e85c8e9048f0',
   'aspect-ratio-guide-x-linkedin-reddit': '',
   'galaxy-cosmic-backgrounds-for-code': '',
   'visual-hierarchy-arrows-spotlight-zoom': '',
