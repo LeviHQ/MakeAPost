@@ -138,7 +138,7 @@ export default function FounderPage() {
               <span className={styles.listBullet} />
               <span>
                 <strong>Client-First Speed &amp; Zero Storage:</strong> All canvas framing,
-                gradients, cosmic backgrounds, annotations, and blur boxes run locally in your
+                gradients, liquid &amp; neon backgrounds, annotations, and blur boxes run locally in your
                 browser&apos;s HTML5 <code>&lt;canvas&gt;</code>. Nothing is ever uploaded to
                 permanent cloud buckets.
               </span>

@@ -108,7 +108,7 @@ export default function LandingPage() {
           'Zero-storage Screenshot Beautifier and Multimodal AI Social Post Generator for X, LinkedIn, and Reddit in a 30/70 split workspace.',
         featureList: [
           '70% Client-Side HTML5 Canvas Screenshot Framing',
-          '30 Neon, Aura Mesh & Galaxy Cosmic Backgrounds',
+          '80+ Liquid, Studio Art, Neon Dark, AI Studio, Mesh Aura & Classic Gradient Backgrounds',
           '10-Tool Annotation & API Key Blur Redaction Suite',
           'Multimodal AI Post Generation for X, LinkedIn & Reddit',
           '0-Credit Built-In Sample Mode',

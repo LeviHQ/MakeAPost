@@ -35,7 +35,7 @@ const CATEGORY_PLAYBOOKS = {
       },
       {
         q: 'How many backgrounds and frames are available in MakeAPost?',
-        a: 'MakeAPost offers macOS, Dark, Browser, Minimal, and None frames alongside 65+ Studio Art, Galaxy Cosmic, Neon Dark, AI Studio, Mesh Aura, Pastel, and Classic backgrounds plus solids and transparent checkerboard.',
+        a: 'MakeAPost offers macOS, Dark, Browser, Minimal, and None frames alongside 80+ Liquid, Studio Art, Neon Dark, AI Studio, Mesh Aura, Pastel & Light, and Classic Gradient backgrounds plus solids and transparent checkerboard.',
       },
     ],
   },

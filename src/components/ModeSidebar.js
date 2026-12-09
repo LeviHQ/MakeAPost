@@ -710,7 +710,7 @@ export default function ModeSidebar({
                       border: '2px solid var(--border-color)',
                       boxShadow: '2px 2px 0px var(--shadow-color)',
                     }}
-                    title={`Browse ${AURA_BACKGROUND_PRESETS.length} Studio Art, Cosmic, Neon & Classic backgrounds`}
+                    title={`Browse ${AURA_BACKGROUND_PRESETS.length} Studio Art, Liquid, Neon & Classic backgrounds`}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <Sparkles size={14} />
@@ -1042,10 +1042,10 @@ export default function ModeSidebar({
                     id="bg-studio-modal-title"
                     style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: 'var(--ink)' }}
                   >
-                    Neon, Aura &amp; AI Backgrounds
+                    Studio Art, Liquid &amp; Aura Backgrounds
                   </h3>
                   <span style={{ fontSize: '0.72rem', color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
-                    20 studio-grade multi-layered mesh &amp; cyber presets
+                    {AURA_BACKGROUND_PRESETS.length} studio-grade liquid, mesh &amp; cyber presets
                   </span>
                 </div>
               </div>
@@ -1082,7 +1082,7 @@ export default function ModeSidebar({
                 borderBottom: '2px solid var(--border-color)',
               }}
             >
-              {['All', 'Studio Art', 'Galaxy & Cosmic', 'Neon Dark', 'AI Studio', 'Mesh Aura', 'Pastel & Light', 'Classic Gradients'].map((cat) => {
+              {['All', 'Liquid', 'Studio Art', 'Neon Dark', 'AI Studio', 'Mesh Aura', 'Pastel & Light', 'Classic Gradients'].map((cat) => {
                 const isActive = bgCategory === cat;
                 return (
                   <button

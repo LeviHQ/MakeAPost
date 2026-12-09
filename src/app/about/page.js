@@ -109,8 +109,8 @@ export default function AboutPage() {
               <span>
                 <strong>70% Client-Side HTML5 Canvas Engine:</strong> Instant framing with macOS /
                 browser window mockups, aspect ratios (<code>auto</code>, <code>16:9</code>,{' '}
-                <code>1:1</code>, <code>4:5</code>, <code>9:16</code>), 30 Studio &amp; Galaxy
-                Cosmic backgrounds, and a 10-tool annotation suite (Pointer, Box, Circle, Arrow,
+                <code>1:1</code>, <code>4:5</code>, <code>9:16</code>), 80+ Liquid, Studio Art,
+                Neon Dark, AI Studio, Mesh Aura &amp; Classic Gradient backgrounds, and a 10-tool annotation suite (Pointer, Box, Circle, Arrow,
                 Text, Blur Redaction, 2x Zoom Loupe, Highlighter, Spotlight, and Step Badges).
               </span>
             </li>

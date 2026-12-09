@@ -1,5 +1,5 @@
 /**
- * MakeAPost — 30 Creative Neon, Modern Aura, Mesh, AI-Style & Galaxy Cosmic Backgrounds
+ * MakeAPost — 81 Creative Neon, Modern Aura, Mesh, AI-Style, Studio Art, Liquid & Classic Backgrounds
  * Vector-rendered on HTML5 Canvas for infinite HD resolution and rendered in CSS
  * for crisp, zero-lag modal swatches.
  */
@@ -192,127 +192,10 @@ export const AURA_BACKGROUND_PRESETS = [
     ],
     pattern: 'none',
   },
-  // 4 Galaxy & Cosmic Backgrounds
-  {
-    id: 'aura_andromeda_nebula',
-    name: 'Andromeda',
-    category: 'Galaxy & Cosmic',
-    baseGradient: ['#050114', '#160738', '#090D28'],
-    orbs: [
-      { x: 0.25, y: 0.30, r: 0.72, color: 'rgba(168, 85, 247, 0.58)' },
-      { x: 0.78, y: 0.72, r: 0.68, color: 'rgba(236, 72, 153, 0.48)' },
-      { x: 0.65, y: 0.18, r: 0.52, color: 'rgba(56, 189, 248, 0.42)' },
-    ],
-    pattern: 'stars',
-    patternColor: 'rgba(255, 255, 255, 0.85)',
-  },
-  {
-    id: 'aura_supernova_core',
-    name: 'Supernova',
-    category: 'Galaxy & Cosmic',
-    baseGradient: ['#07030A', '#1B0718', '#090B1A'],
-    orbs: [
-      { x: 0.50, y: 0.48, r: 0.62, color: 'rgba(249, 115, 22, 0.64)' },
-      { x: 0.22, y: 0.22, r: 0.58, color: 'rgba(244, 63, 94, 0.48)' },
-      { x: 0.82, y: 0.78, r: 0.60, color: 'rgba(56, 189, 248, 0.44)' },
-    ],
-    pattern: 'stars',
-    patternColor: 'rgba(254, 243, 199, 0.85)',
-  },
-  {
-    id: 'aura_milky_way',
-    name: 'Milky Way',
-    category: 'Galaxy & Cosmic',
-    baseGradient: ['#020617', '#0B1120', '#1E1B4B'],
-    orbs: [
-      { x: 0.20, y: 0.80, r: 0.75, color: 'rgba(99, 102, 241, 0.52)' },
-      { x: 0.55, y: 0.45, r: 0.65, color: 'rgba(147, 197, 253, 0.36)' },
-      { x: 0.85, y: 0.15, r: 0.60, color: 'rgba(192, 132, 252, 0.42)' },
-    ],
-    pattern: 'stars',
-    patternColor: 'rgba(224, 242, 254, 0.90)',
-  },
-  {
-    id: 'aura_orion_veil',
-    name: 'Orion Veil',
-    category: 'Galaxy & Cosmic',
-    baseGradient: ['#020B18', '#042F2E', '#0F172A'],
-    orbs: [
-      { x: 0.18, y: 0.25, r: 0.70, color: 'rgba(20, 184, 166, 0.56)' },
-      { x: 0.78, y: 0.70, r: 0.68, color: 'rgba(59, 130, 246, 0.52)' },
-      { x: 0.52, y: 0.22, r: 0.50, color: 'rgba(167, 243, 208, 0.32)' },
-    ],
-    pattern: 'stars',
-    patternColor: 'rgba(204, 251, 241, 0.88)',
-  },
   // =========================================================================
-  // 25 Studio Art Backgrounds (5 Variants for Each of the 5 Custom Styles)
+  // 15 Studio Art Backgrounds (5 Variants for Each of the 3 Custom Styles)
   // =========================================================================
-  // Style 1: Diagonal Ribbons (5 variants, 2 featured in front)
-  {
-    id: 'art_ribbon_cobalt_gold',
-    name: 'Cobalt Gold',
-    category: 'Studio Art',
-    featuredFront: true,
-    baseGradient: ['#0047AB', '#1E3A8A', '#F5D042'],
-    orbs: [
-      { x: 0.25, y: 0.25, r: 0.60, color: 'rgba(0, 71, 171, 0.55)' },
-      { x: 0.78, y: 0.78, r: 0.65, color: 'rgba(250, 204, 21, 0.55)' },
-    ],
-    pattern: 'ribbons',
-    ribbonColors: ['#0047AB', '#F7D046', '#1D4ED8', '#FDE047'],
-  },
-  {
-    id: 'art_ribbon_crimson_ivory',
-    name: 'Crimson Ivory',
-    category: 'Studio Art',
-    featuredFront: true,
-    baseGradient: ['#991B1B', '#DC2626', '#FEF3C7'],
-    orbs: [
-      { x: 0.22, y: 0.22, r: 0.58, color: 'rgba(185, 28, 28, 0.50)' },
-      { x: 0.80, y: 0.80, r: 0.62, color: 'rgba(254, 240, 138, 0.55)' },
-    ],
-    pattern: 'ribbons',
-    ribbonColors: ['#991B1B', '#FDE68A', '#B91C1C', '#FEF3C7'],
-  },
-  {
-    id: 'art_ribbon_emerald_mint',
-    name: 'Emerald Mint',
-    category: 'Studio Art',
-    baseGradient: ['#064E3B', '#047857', '#6EE7B7'],
-    orbs: [
-      { x: 0.20, y: 0.25, r: 0.60, color: 'rgba(6, 95, 70, 0.50)' },
-      { x: 0.80, y: 0.78, r: 0.62, color: 'rgba(110, 231, 183, 0.55)' },
-    ],
-    pattern: 'ribbons',
-    ribbonColors: ['#064E3B', '#6EE7B7', '#059669', '#A7F3D0'],
-  },
-  {
-    id: 'art_ribbon_violet_amber',
-    name: 'Violet Amber',
-    category: 'Studio Art',
-    baseGradient: ['#312E81', '#4338CA', '#FBBF24'],
-    orbs: [
-      { x: 0.22, y: 0.24, r: 0.60, color: 'rgba(67, 56, 202, 0.52)' },
-      { x: 0.80, y: 0.80, r: 0.62, color: 'rgba(251, 191, 36, 0.55)' },
-    ],
-    pattern: 'ribbons',
-    ribbonColors: ['#312E81', '#FBBF24', '#4F46E5', '#FDE68A'],
-  },
-  {
-    id: 'art_ribbon_obsidian_cyan',
-    name: 'Obsidian Cyan',
-    category: 'Studio Art',
-    baseGradient: ['#09090B', '#0F172A', '#22D3EE'],
-    orbs: [
-      { x: 0.20, y: 0.25, r: 0.62, color: 'rgba(15, 23, 42, 0.60)' },
-      { x: 0.82, y: 0.78, r: 0.62, color: 'rgba(34, 211, 238, 0.55)' },
-    ],
-    pattern: 'ribbons',
-    ribbonColors: ['#09090B', '#22D3EE', '#1E293B', '#67E8F9'],
-  },
-
-  // Style 2: Pastel Silk Mesh (5 variants, 2 featured in front)
+  // Style 1: Pastel Silk Mesh (5 variants, 2 featured in front)
   {
     id: 'art_silk_prism',
     name: 'Silk Prism',
@@ -442,11 +325,13 @@ export const AURA_BACKGROUND_PRESETS = [
     pattern: 'none',
   },
 
-  // Style 4: Liquid Fluid Marble (15 variants, 2 featured in front)
+  // =========================================================================
+  // 31 Liquid Fluid Marble Backgrounds (4 featured in front)
+  // =========================================================================
   {
     id: 'art_fluid_electric',
     name: 'Liquid Neon',
-    category: 'Studio Art',
+    category: 'Liquid',
     featuredFront: true,
     baseGradient: ['#0284C7', '#2563EB', '#EC4899'],
     orbs: [
@@ -460,7 +345,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_lava',
     name: 'Liquid Lava',
-    category: 'Studio Art',
+    category: 'Liquid',
     featuredFront: true,
     baseGradient: ['#18181B', '#991B1B', '#F97316'],
     orbs: [
@@ -473,7 +358,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_emerald',
     name: 'Liquid Jade',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#042F2E', '#059669', '#A3E635'],
     orbs: [
       { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(16, 185, 129, 0.80)' },
@@ -485,7 +370,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_amethyst',
     name: 'Liquid Amethyst',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#1E1B4B', '#7C3AED', '#F472B6'],
     orbs: [
       { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(139, 92, 246, 0.82)' },
@@ -497,7 +382,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_oceanic',
     name: 'Liquid Ocean',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#0C4A6E', '#0284C7', '#5EEAD4'],
     orbs: [
       { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(56, 189, 248, 0.82)' },
@@ -509,7 +394,8 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_sunset',
     name: 'Liquid Sunset',
-    category: 'Studio Art',
+    category: 'Liquid',
+    featuredFront: true,
     baseGradient: ['#4C0519', '#E11D48', '#F59E0B'],
     orbs: [
       { x: 0.20, y: 0.25, r: 0.68, color: 'rgba(251, 113, 133, 0.80)' },
@@ -521,7 +407,8 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_aurora',
     name: 'Liquid Aurora',
-    category: 'Studio Art',
+    category: 'Liquid',
+    featuredFront: true,
     baseGradient: ['#022C22', '#0D9488', '#38BDF8'],
     orbs: [
       { x: 0.24, y: 0.22, r: 0.68, color: 'rgba(45, 212, 191, 0.80)' },
@@ -533,7 +420,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_rose_gold',
     name: 'Liquid Rose Gold',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#4A044E', '#DB2777', '#FDE68A'],
     orbs: [
       { x: 0.22, y: 0.28, r: 0.66, color: 'rgba(244, 114, 182, 0.80)' },
@@ -545,7 +432,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_midnight',
     name: 'Liquid Midnight',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#020617', '#1E3A8A', '#60A5FA'],
     orbs: [
       { x: 0.24, y: 0.24, r: 0.68, color: 'rgba(59, 130, 246, 0.80)' },
@@ -557,7 +444,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_mango',
     name: 'Liquid Mango',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#7C2D12', '#EA580C', '#FACC15'],
     orbs: [
       { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(249, 115, 22, 0.82)' },
@@ -569,7 +456,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_berry',
     name: 'Liquid Berry',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#2E1065', '#9333EA', '#F43F5E'],
     orbs: [
       { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(168, 85, 247, 0.82)' },
@@ -581,7 +468,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_arctic',
     name: 'Liquid Arctic',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#0F172A', '#0284C7', '#E0F2FE'],
     orbs: [
       { x: 0.24, y: 0.24, r: 0.68, color: 'rgba(125, 211, 252, 0.82)' },
@@ -593,7 +480,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_obsidian',
     name: 'Liquid Obsidian',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#09090B', '#27272A', '#D97706'],
     orbs: [
       { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(245, 158, 11, 0.74)' },
@@ -605,7 +492,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_mint',
     name: 'Liquid Mint',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#064E3B', '#10B981', '#A7F3D0'],
     orbs: [
       { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(52, 211, 153, 0.80)' },
@@ -617,7 +504,7 @@ export const AURA_BACKGROUND_PRESETS = [
   {
     id: 'art_fluid_crimson',
     name: 'Liquid Crimson',
-    category: 'Studio Art',
+    category: 'Liquid',
     baseGradient: ['#18020A', '#BE123C', '#FB7185'],
     orbs: [
       { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(225, 29, 72, 0.82)' },
@@ -625,6 +512,198 @@ export const AURA_BACKGROUND_PRESETS = [
     ],
     pattern: 'fluid',
     fluidColors: ['rgba(225, 29, 72, 0.78)', 'rgba(244, 63, 94, 0.72)', 'rgba(168, 85, 247, 0.56)'],
+  },
+  {
+    id: 'art_fluid_volcanic',
+    name: 'Liquid Volcanic',
+    category: 'Liquid',
+    baseGradient: ['#09090B', '#7F1D1D', '#F59E0B'],
+    orbs: [
+      { x: 0.20, y: 0.28, r: 0.68, color: 'rgba(239, 68, 68, 0.82)' },
+      { x: 0.80, y: 0.72, r: 0.68, color: 'rgba(245, 158, 11, 0.76)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(220, 38, 38, 0.78)', 'rgba(249, 115, 22, 0.74)', 'rgba(251, 191, 36, 0.58)'],
+  },
+  {
+    id: 'art_fluid_cyber_lime',
+    name: 'Liquid Cyber Lime',
+    category: 'Liquid',
+    baseGradient: ['#052E16', '#16A34A', '#D9F99D'],
+    orbs: [
+      { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(132, 204, 22, 0.84)' },
+      { x: 0.78, y: 0.74, r: 0.68, color: 'rgba(34, 211, 238, 0.72)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(163, 230, 53, 0.78)', 'rgba(16, 185, 129, 0.72)', 'rgba(6, 182, 212, 0.60)'],
+  },
+  {
+    id: 'art_fluid_royal_indigo',
+    name: 'Liquid Royal Indigo',
+    category: 'Liquid',
+    baseGradient: ['#1E1B4B', '#4338CA', '#38BDF8'],
+    orbs: [
+      { x: 0.24, y: 0.26, r: 0.68, color: 'rgba(99, 102, 241, 0.82)' },
+      { x: 0.76, y: 0.74, r: 0.68, color: 'rgba(56, 189, 248, 0.78)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(79, 70, 229, 0.78)', 'rgba(56, 189, 248, 0.74)', 'rgba(168, 85, 247, 0.62)'],
+  },
+  {
+    id: 'art_fluid_peach_fuzz',
+    name: 'Liquid Peach',
+    category: 'Liquid',
+    baseGradient: ['#7C2D12', '#FB7185', '#FDE68A'],
+    orbs: [
+      { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(253, 186, 116, 0.84)' },
+      { x: 0.78, y: 0.74, r: 0.68, color: 'rgba(251, 113, 133, 0.78)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(251, 146, 60, 0.76)', 'rgba(244, 114, 182, 0.72)', 'rgba(254, 240, 138, 0.65)'],
+  },
+  {
+    id: 'art_fluid_sapphire',
+    name: 'Liquid Sapphire',
+    category: 'Liquid',
+    baseGradient: ['#020617', '#1D4ED8', '#22D3EE'],
+    orbs: [
+      { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(37, 99, 235, 0.84)' },
+      { x: 0.78, y: 0.72, r: 0.68, color: 'rgba(34, 211, 238, 0.80)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(59, 130, 246, 0.78)', 'rgba(34, 211, 238, 0.75)', 'rgba(99, 102, 241, 0.62)'],
+  },
+  {
+    id: 'art_fluid_magma_gold',
+    name: 'Liquid Magma Gold',
+    category: 'Liquid',
+    baseGradient: ['#18181B', '#B45309', '#FDE047'],
+    orbs: [
+      { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(245, 158, 11, 0.82)' },
+      { x: 0.78, y: 0.76, r: 0.68, color: 'rgba(253, 224, 71, 0.74)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(217, 119, 6, 0.78)', 'rgba(251, 191, 36, 0.74)', 'rgba(239, 68, 68, 0.56)'],
+  },
+  {
+    id: 'art_fluid_northern_lights',
+    name: 'Liquid Borealis',
+    category: 'Liquid',
+    baseGradient: ['#020617', '#059669', '#A855F7'],
+    orbs: [
+      { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(52, 211, 153, 0.80)' },
+      { x: 0.78, y: 0.72, r: 0.68, color: 'rgba(168, 85, 247, 0.78)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(16, 185, 129, 0.76)', 'rgba(56, 189, 248, 0.70)', 'rgba(168, 85, 247, 0.64)'],
+  },
+  {
+    id: 'art_fluid_velvet_plum',
+    name: 'Liquid Velvet Plum',
+    category: 'Liquid',
+    baseGradient: ['#1A061C', '#701A75', '#E879F9'],
+    orbs: [
+      { x: 0.24, y: 0.24, r: 0.68, color: 'rgba(192, 38, 211, 0.80)' },
+      { x: 0.76, y: 0.74, r: 0.68, color: 'rgba(244, 114, 182, 0.76)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(162, 28, 175, 0.78)', 'rgba(232, 121, 249, 0.72)', 'rgba(124, 58, 237, 0.62)'],
+  },
+  {
+    id: 'art_fluid_tropical_teal',
+    name: 'Liquid Tropical',
+    category: 'Liquid',
+    baseGradient: ['#042F2E', '#0F766E', '#FB923C'],
+    orbs: [
+      { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(20, 184, 166, 0.82)' },
+      { x: 0.78, y: 0.72, r: 0.68, color: 'rgba(251, 146, 60, 0.76)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(45, 212, 191, 0.78)', 'rgba(251, 146, 60, 0.70)', 'rgba(56, 189, 248, 0.60)'],
+  },
+  {
+    id: 'art_fluid_electric_violet',
+    name: 'Liquid Violet',
+    category: 'Liquid',
+    baseGradient: ['#09021A', '#6D28D9', '#38BDF8'],
+    orbs: [
+      { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(139, 92, 246, 0.84)' },
+      { x: 0.78, y: 0.74, r: 0.68, color: 'rgba(56, 189, 248, 0.78)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(124, 58, 237, 0.78)', 'rgba(192, 132, 252, 0.72)', 'rgba(34, 211, 238, 0.62)'],
+  },
+  {
+    id: 'art_fluid_coral_reef',
+    name: 'Liquid Coral Reef',
+    category: 'Liquid',
+    baseGradient: ['#083344', '#06B6D4', '#FB7185'],
+    orbs: [
+      { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(34, 211, 238, 0.80)' },
+      { x: 0.78, y: 0.72, r: 0.68, color: 'rgba(251, 113, 133, 0.82)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(6, 182, 212, 0.76)', 'rgba(244, 63, 94, 0.74)', 'rgba(253, 186, 116, 0.60)'],
+  },
+  {
+    id: 'art_fluid_matcha_cream',
+    name: 'Liquid Matcha',
+    category: 'Liquid',
+    baseGradient: ['#14532D', '#4ADE80', '#FEF9C3'],
+    orbs: [
+      { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(74, 222, 128, 0.80)' },
+      { x: 0.78, y: 0.74, r: 0.68, color: 'rgba(254, 240, 138, 0.76)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(34, 197, 94, 0.74)', 'rgba(163, 230, 53, 0.70)', 'rgba(254, 249, 195, 0.60)'],
+  },
+  {
+    id: 'art_fluid_ruby_flare',
+    name: 'Liquid Ruby Flare',
+    category: 'Liquid',
+    baseGradient: ['#2A0410', '#E11D48', '#FBBF24'],
+    orbs: [
+      { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(225, 29, 72, 0.84)' },
+      { x: 0.78, y: 0.72, r: 0.68, color: 'rgba(251, 191, 36, 0.76)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(244, 63, 94, 0.78)', 'rgba(251, 146, 60, 0.72)', 'rgba(253, 224, 71, 0.58)'],
+  },
+  {
+    id: 'art_fluid_nebula_rose',
+    name: 'Liquid Rose Mist',
+    category: 'Liquid',
+    baseGradient: ['#3B0764', '#EC4899', '#A5F3FC'],
+    orbs: [
+      { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(236, 72, 153, 0.82)' },
+      { x: 0.78, y: 0.74, r: 0.68, color: 'rgba(103, 232, 249, 0.76)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(244, 114, 182, 0.78)', 'rgba(192, 132, 252, 0.72)', 'rgba(103, 232, 249, 0.60)'],
+  },
+  {
+    id: 'art_fluid_glacier_mint',
+    name: 'Liquid Glacier',
+    category: 'Liquid',
+    baseGradient: ['#082F49', '#0EA5E9', '#A7F3D0'],
+    orbs: [
+      { x: 0.22, y: 0.26, r: 0.68, color: 'rgba(56, 189, 248, 0.80)' },
+      { x: 0.78, y: 0.72, r: 0.68, color: 'rgba(110, 231, 183, 0.76)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(14, 165, 233, 0.76)', 'rgba(94, 234, 212, 0.72)', 'rgba(186, 230, 253, 0.62)'],
+  },
+  {
+    id: 'art_fluid_obsidian_emerald',
+    name: 'Liquid Jade Noir',
+    category: 'Liquid',
+    baseGradient: ['#09090B', '#065F46', '#34D399'],
+    orbs: [
+      { x: 0.22, y: 0.24, r: 0.68, color: 'rgba(16, 185, 129, 0.78)' },
+      { x: 0.78, y: 0.74, r: 0.68, color: 'rgba(52, 211, 153, 0.72)' },
+    ],
+    pattern: 'fluid',
+    fluidColors: ['rgba(5, 150, 105, 0.76)', 'rgba(52, 211, 153, 0.70)', 'rgba(39, 39, 42, 0.65)'],
   },
 
   // Style 5: Dusk Silk Diagonal (5 variants, 2 featured in front)
@@ -693,7 +772,7 @@ export const AURA_BACKGROUND_PRESETS = [
   },
 
   // =========================================================================
-  // 10 Classic Gradients (Moved from Front Grid into Background Popup)
+  // 20 Classic Gradients
   // =========================================================================
   {
     id: 'aurora',
@@ -772,6 +851,86 @@ export const AURA_BACKGROUND_PRESETS = [
     name: 'Hyper Pop',
     category: 'Classic Gradients',
     baseGradient: ['#EC4899', '#8B5CF6', '#3B82F6'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'sunsetGlow',
+    name: 'Sunset Glow',
+    category: 'Classic Gradients',
+    baseGradient: ['#FF512F', '#F09819', '#FDE047'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'cyberPulse',
+    name: 'Cyber Pulse',
+    category: 'Classic Gradients',
+    baseGradient: ['#06B6D4', '#3B82F6', '#9333EA'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'emeraldWave',
+    name: 'Emerald Wave',
+    category: 'Classic Gradients',
+    baseGradient: ['#022C22', '#059669', '#6EE7B7'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'royalVelvet',
+    name: 'Royal Velvet',
+    category: 'Classic Gradients',
+    baseGradient: ['#1E1B4B', '#4338CA', '#C084FC'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'peachHorizon',
+    name: 'Peach Horizon',
+    category: 'Classic Gradients',
+    baseGradient: ['#FB7185', '#FDBA74', '#FEF08A'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'nordicIce',
+    name: 'Nordic Ice',
+    category: 'Classic Gradients',
+    baseGradient: ['#0F172A', '#0284C7', '#BAE6FD'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'amberFlame',
+    name: 'Amber Flame',
+    category: 'Classic Gradients',
+    baseGradient: ['#450A0A', '#DC2626', '#F59E0B'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'magentaRush',
+    name: 'Magenta Rush',
+    category: 'Classic Gradients',
+    baseGradient: ['#701A75', '#DB2777', '#FB7185'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'tealAbyss',
+    name: 'Teal Abyss',
+    category: 'Classic Gradients',
+    baseGradient: ['#042F2E', '#0D9488', '#22D3EE'],
+    orbs: [],
+    pattern: 'none',
+  },
+  {
+    id: 'slateTitanium',
+    name: 'Slate Titanium',
+    category: 'Classic Gradients',
+    baseGradient: ['#09090B', '#27272A', '#71717A'],
     orbs: [],
     pattern: 'none',
   },

@@ -51,7 +51,7 @@ export const metadata = {
     template: '%s | MakeAPost',
   },
   description:
-    'Turn raw screenshots into viral X, LinkedIn & Reddit posts in 10 seconds. Client-side HTML5 Canvas editor (30 Cosmic & Neon themes, blur redaction) + Multimodal AI writer with zero storage.',
+    'Turn raw screenshots into viral X, LinkedIn & Reddit posts in 10 seconds. Client-side HTML5 Canvas editor (80+ Liquid, Studio Art, Neon & Classic themes, blur redaction) + Multimodal AI writer with zero storage.',
   keywords: [
     'screenshot beautifier',
     'AI social media post generator',

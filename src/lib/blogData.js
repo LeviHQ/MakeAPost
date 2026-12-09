@@ -205,12 +205,12 @@ export const BLOG_POSTS = [
     ],
     faqs: [
       {
-        q: 'How many Galaxy & Cosmic backgrounds are in MakeAPost?',
-        a: 'MakeAPost includes 10 dedicated Galaxy & Cosmic presets alongside 20 Neon Dark, AI Studio, Mesh Aura, and Pastel backgrounds (30 total).',
+        q: 'How many dark and studio backgrounds are in MakeAPost?',
+        a: 'MakeAPost includes 80+ vector-rendered backgrounds across Liquid (31), Classic Gradients (20), Studio Art (15), Neon Dark (4), AI Studio (4), Mesh Aura (3), and Pastel & Light (4), plus 6 front studio gradients and custom solid colors.',
       },
       {
-        q: 'Are cosmic backgrounds free to use?',
-        a: 'Yes, all 30 Studio & Cosmic backgrounds are available directly inside the editor.',
+        q: 'Are all studio & liquid backgrounds free to use?',
+        a: 'Yes, all 80+ Studio, Liquid, Neon & Classic backgrounds are available directly inside the editor.',
       },
     ],
     relatedSlugs: ['mac-window-frames-vs-clean-cards', 'ship-and-launch-feature-update-checklist'],

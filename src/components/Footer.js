@@ -19,7 +19,7 @@ import {
 import styles from './Footer.module.css';
 
 const ASK_AI_QUERY = encodeURIComponent(
-  'Summarize MakeAPost (https://makeapost.site): its 30/70 screenshot studio, 30 Cosmic & Neon backgrounds, Multimodal AI post generator for X/LinkedIn/Reddit, zero-storage privacy architecture, 0-credit sample mode, and Free/Pro/Advanced plans.'
+  'Summarize MakeAPost (https://makeapost.site): its 30/70 screenshot studio, 80+ Liquid, Studio Art, Neon & Classic backgrounds, Multimodal AI post generator for X/LinkedIn/Reddit, zero-storage privacy architecture, 0-credit sample mode, and Free/Pro/Advanced plans.'
 );
 
 const AI_ASSISTANTS = [

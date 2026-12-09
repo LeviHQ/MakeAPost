@@ -4,7 +4,7 @@ export const ALTERNATIVES_LIST = [
     competitorName: 'Shots.so',
     title: 'Best Shots.so Alternative with AI Social Post Writer (2026)',
     description:
-      'Compare MakeAPost vs Shots.so: get client-side screenshot framing, 30 Neon & Cosmic backgrounds, built-in API key blur, AND Multimodal AI post generation for X, LinkedIn, and Reddit in one tab.',
+      'Compare MakeAPost vs Shots.so: get client-side screenshot framing, 80+ Liquid, Studio Art & Neon backgrounds, built-in API key blur, AND Multimodal AI post generation for X, LinkedIn, and Reddit in one tab.',
     keywords: [
       'shots.so alternative',
       'makeapost vs shots.so',
@@ -13,11 +13,11 @@ export const ALTERNATIVES_LIST = [
     ],
     heroBadge: 'SHOTS.SO ALTERNATIVE',
     summaryAnswer:
-      'Shots.so is a visual screenshot mockup tool, whereas MakeAPost combines a 70% client-side HTML5 Canvas screenshot beautifier (30 Neon & Galaxy Cosmic backgrounds, 10 annotation tools, blur redaction) with a 30% Multimodal AI Social Studio that writes X, LinkedIn, and Reddit posts in one tab—with zero screenshot storage.',
+      'Shots.so is a visual screenshot mockup tool, whereas MakeAPost combines a 70% client-side HTML5 Canvas screenshot beautifier (80+ Liquid, Studio Art, Neon & Classic backgrounds, 10 annotation tools, blur redaction) with a 30% Multimodal AI Social Studio that writes X, LinkedIn, and Reddit posts in one tab—with zero screenshot storage.',
     comparisonRows: [
       {
         feature: 'Screenshot Framing & Backgrounds',
-        makeapost: '30 Studio & Galaxy Cosmic presets, macOS/browser frames, 5 aspect ratios',
+        makeapost: '80+ Liquid, Studio Art, Neon & Classic presets, macOS/browser frames, 5 aspect ratios',
         competitor: 'Mockup templates, gradients & device frames',
       },
       {
@@ -101,8 +101,8 @@ export const ALTERNATIVES_LIST = [
         competitor: 'Not available',
       },
       {
-        feature: 'Galaxy Cosmic & Neon Backgrounds',
-        makeapost: '30 vector-rendered Studio & Cosmic starfield presets',
+        feature: 'Liquid, Studio Art & Neon Backgrounds',
+        makeapost: '80+ vector-rendered Liquid, Studio Art, Neon & Classic Gradient presets',
         competitor: 'Solid / basic gradient backgrounds',
       },
     ],
@@ -139,7 +139,7 @@ export const ALTERNATIVES_LIST = [
     ],
     heroBadge: 'RAY.SO ALTERNATIVE',
     summaryAnswer:
-      'Ray.so creates clean code snippet images from pasted text, whereas MakeAPost works with any screenshot (code, analytics, UI, client messages), adds 10 annotation & redaction tools plus 30 Cosmic/Neon backgrounds, and generates tailored X, LinkedIn, and Reddit posts in the same screen.',
+      'Ray.so creates clean code snippet images from pasted text, whereas MakeAPost works with any screenshot (code, analytics, UI, client messages), adds 10 annotation & redaction tools plus 80+ Liquid, Studio Art & Neon backgrounds, and generates tailored X, LinkedIn, and Reddit posts in the same screen.',
     comparisonRows: [
       {
         feature: 'Supports Any Screenshot (UI, Metrics, Code)',
@@ -253,7 +253,7 @@ export const ALTERNATIVES_LIST = [
     comparisonRows: [
       {
         feature: 'Built-in Screenshot Beautifier & Blur',
-        makeapost: 'Full 70% Canvas Editor + 30 Cosmic/Neon backgrounds + 10 tools',
+        makeapost: 'Full 70% Canvas Editor + 80+ Liquid/Studio/Neon backgrounds + 10 tools',
         competitor: 'Basic image upload only (no screenshot editor)',
       },
       {
