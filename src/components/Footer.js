@@ -340,6 +340,23 @@ export default function Footer({ className = '' }) {
                 style={{ display: 'block', border: 0, width: '220px' }}
               />
             </a>
+            <a
+              href="https://twelve.tools"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on Twelve Tools"
+            >
+              <img
+                src="https://twelve.tools/badge3-white.svg"
+                alt="Featured on Twelve Tools"
+                width={148}
+                height={40}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '148px' }}
+              />
+            </a>
           </div>
         </section>
 
