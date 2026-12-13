@@ -92,6 +92,7 @@ export default function LandingPage() {
           'https://fazier.com/launches/makeapost.site',
           'https://www.codehype.ai/product/makeapost',
           'https://www.scrolllaunch.com/products/makeapost',
+          'https://launchbuff.com/products/makeapost-mbeav8',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',

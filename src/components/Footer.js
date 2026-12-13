@@ -287,6 +287,23 @@ export default function Footer({ className = '' }) {
                 style={{ width: '220px' }}
               />
             </a>
+            <a
+              href="https://launchbuff.com/products/makeapost-mbeav8"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Featured on LaunchBuff"
+              className={styles.phBadgeLink}
+              aria-label="Featured on LaunchBuff"
+            >
+              <img
+                src="https://launchbuff.com/badge-featured-light.svg"
+                alt="Featured on LaunchBuff"
+                width={256}
+                height={80}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
