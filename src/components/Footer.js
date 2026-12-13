@@ -304,6 +304,23 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://launchnest.io/p/makeapost"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost on LaunchNest"
+            >
+              <img
+                src="https://launchnest.io/badge/makeapost.svg?variant=featured&theme=light"
+                alt="MakeAPost on LaunchNest"
+                width={220}
+                height={56}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '220px' }}
+              />
+            </a>
           </div>
         </section>
 
