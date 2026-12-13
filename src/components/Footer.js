@@ -321,6 +321,25 @@ export default function Footer({ className = '' }) {
                 style={{ width: '220px' }}
               />
             </a>
+            <a
+              href="https://launchpadly.co/startup/makeapost?ref=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-launchpadly-badge="makeapost"
+              data-launchpadly-badge-variant="light"
+              className={styles.phBadgeLink}
+              aria-label="Launchpadly Startup Directory"
+            >
+              <img
+                src="https://launchpadly.co/embed/badges/startup/makeapost.svg?variant=light"
+                alt="Launchpadly Startup Directory"
+                width={220}
+                height={48}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ display: 'block', border: 0, width: '220px' }}
+              />
+            </a>
           </div>
         </section>
 
