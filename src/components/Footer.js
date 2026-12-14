@@ -424,6 +424,22 @@ export default function Footer({ className = '' }) {
                 style={{ width: '220px' }}
               />
             </a>
+            <a
+              href="https://frogdr.com/makeapost.site?utm_source=makeapost.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Monitor your Domain Rating with FrogDR"
+            >
+              <img
+                src="https://frogdr.com/makeapost.site/badge-white.svg?badge=1&round=1"
+                alt="Monitor your Domain Rating with FrogDR"
+                width={250}
+                height={54}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
