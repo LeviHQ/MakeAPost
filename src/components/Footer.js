@@ -357,6 +357,23 @@ export default function Footer({ className = '' }) {
                 style={{ width: '148px' }}
               />
             </a>
+            <a
+              href="https://findly.tools/makeapost?utm_source=makeapost&utm_medium=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on Findly.tools"
+            >
+              <img
+                src="https://findly.tools/badges/findly-tools-badge-dark.svg"
+                alt="Featured on Findly.tools"
+                width={175}
+                height={55}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '175px' }}
+              />
+            </a>
           </div>
         </section>
 
