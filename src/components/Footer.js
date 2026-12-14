@@ -374,6 +374,23 @@ export default function Footer({ className = '' }) {
                 style={{ width: '175px' }}
               />
             </a>
+            <a
+              href="https://startupfa.me/s/makeapost?utm_source=makeapost.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost - Featured on Startup Fame"
+            >
+              <img
+                src="https://startupfa.me/badge?t=classic&theme=fame&r=full"
+                alt="MakeAPost - Featured on Startup Fame"
+                width={171}
+                height={54}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '171px' }}
+              />
+            </a>
           </div>
         </section>
 
