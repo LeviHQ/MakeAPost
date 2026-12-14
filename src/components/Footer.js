@@ -391,6 +391,22 @@ export default function Footer({ className = '' }) {
                 style={{ width: '171px' }}
               />
             </a>
+            <a
+              href="https://ufind.best/products/makeapost"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on ufind.best"
+            >
+              <img
+                src="https://ufind.best/badges/ufind-best-badge-light.svg"
+                alt="Featured on ufind.best"
+                width={150}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '150px' }}
+              />
+            </a>
           </div>
         </section>
 
