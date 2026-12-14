@@ -407,6 +407,23 @@ export default function Footer({ className = '' }) {
                 style={{ width: '150px' }}
               />
             </a>
+            <a
+              href="https://verifieddr.com/website/makeapost-site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Verified DR - Verified Domain Rating for makeapost.site"
+            >
+              <img
+                src="https://verifieddr.com/badge/makeapost-site.svg"
+                alt="Verified DR - Verified Domain Rating for makeapost.site"
+                width={220}
+                height={68}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '220px' }}
+              />
+            </a>
           </div>
         </section>
 
