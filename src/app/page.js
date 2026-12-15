@@ -89,7 +89,7 @@ export default function LandingPage() {
         },
         sameAs: [
           'https://www.producthunt.com/products/makeapost',
-          'https://fazier.com/launches/makeapost.site',
+          'https://fazier.com/launches/makeapost-2',
           'https://www.codehype.ai/product/makeapost',
           'https://www.scrolllaunch.com/products/makeapost',
           'https://launchbuff.com/products/makeapost-mbeav8',

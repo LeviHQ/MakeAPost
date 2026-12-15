@@ -232,18 +232,19 @@ export default function Footer({ className = '' }) {
               />
             </a>
             <a
-              href="https://fazier.com/launches/makeapost.site"
+              href="https://fazier.com/launches/makeapost-2"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.phBadgeLink}
               aria-label="MakeAPost featured on Fazier"
             >
               <img
-                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light"
+                src="https://fazier.com/api/v1/public/badges/embed_image.svg?launch_id=21283&badge_type=featured&theme=light"
                 alt="Fazier badge"
-                width={250}
+                width={270}
                 loading="lazy"
                 className={styles.phBadgeImg}
+                style={{ width: '270px' }}
               />
             </a>
             <a
