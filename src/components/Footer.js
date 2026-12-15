@@ -468,18 +468,18 @@ export default function Footer({ className = '' }) {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '13px',
+                gap: '10px',
                 boxSizing: 'border-box',
-                width: '280px',
+                width: '215px',
                 maxWidth: '100%',
-                minHeight: '76px',
-                padding: '11px 16px 11px 12px',
+                height: '54px',
+                padding: '6px 14px 6px 8px',
                 border: '1px solid #E8E1F5',
-                borderRadius: '14px',
+                borderRadius: '10px',
                 background: 'linear-gradient(135deg,#FFFFFF 0%,#F8F6FF 100%)',
                 textDecoration: 'none',
                 fontFamily: 'Arial,Helvetica,sans-serif',
-                boxShadow: '0 3px 12px rgba(77,49,130,.07)',
+                boxShadow: '0 2px 8px rgba(77,49,130,.07)',
               }}
             >
               <span
@@ -487,10 +487,10 @@ export default function Footer({ className = '' }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '48px',
-                  height: '48px',
-                  flex: '0 0 48px',
-                  borderRadius: '11px',
+                  width: '38px',
+                  height: '38px',
+                  flex: '0 0 38px',
+                  borderRadius: '8px',
                   background: '#FFFFFF',
                   border: '1px solid #EEE8FA',
                   overflow: 'hidden',
@@ -499,13 +499,13 @@ export default function Footer({ className = '' }) {
                 <img
                   src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg"
                   alt="Newly Startup logo"
-                  width={42}
-                  height={42}
+                  width={32}
+                  height={32}
                   loading="lazy"
                   style={{
                     display: 'block',
-                    width: '42px',
-                    height: '42px',
+                    width: '32px',
+                    height: '32px',
                     objectFit: 'contain',
                     border: 0,
                   }}
@@ -516,15 +516,15 @@ export default function Footer({ className = '' }) {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center',
-                  gap: '5px',
+                  gap: '3px',
                   minWidth: 0,
-                  lineHeight: 1.15,
+                  lineHeight: 1.1,
                 }}
               >
                 <span
                   style={{
-                    fontSize: '9px',
-                    letterSpacing: '1.5px',
+                    fontSize: '8px',
+                    letterSpacing: '1.3px',
                     fontWeight: 700,
                     color: '#9186A8',
                     whiteSpace: 'nowrap',
@@ -534,9 +534,9 @@ export default function Footer({ className = '' }) {
                 </span>
                 <span
                   style={{
-                    fontSize: '17px',
+                    fontSize: '15px',
                     fontWeight: 800,
-                    letterSpacing: '-.4px',
+                    letterSpacing: '-.3px',
                     whiteSpace: 'nowrap',
                   }}
                 >
