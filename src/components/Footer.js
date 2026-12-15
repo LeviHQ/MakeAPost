@@ -441,6 +441,23 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://programmerneeds.com/tools/makeapost?utm_source=maker-site&utm_medium=badge&utm_campaign=makeapost"
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Find MakeAPost on ProgrammerNeeds"
+            >
+              <img
+                src="https://programmerneeds.com/api/badge/makeapost?v=10"
+                alt="Find MakeAPost on ProgrammerNeeds"
+                width={220}
+                height={54}
+                loading="lazy"
+                className={styles.phBadgeImg}
+                style={{ width: '220px' }}
+              />
+            </a>
           </div>
         </section>
 

@@ -100,6 +100,7 @@ export default function LandingPage() {
           'https://ufind.best/products/makeapost',
           'https://verifieddr.com/website/makeapost-site',
           'https://frogdr.com/makeapost.site',
+          'https://programmerneeds.com/tools/makeapost',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',
