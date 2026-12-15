@@ -458,6 +458,93 @@ export default function Footer({ className = '' }) {
                 style={{ width: '220px' }}
               />
             </a>
+            <a
+              href="https://newlystartup.com/"
+              data-ld="0f3af6456fa574ad02fa791c2a86b6cd"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on Newly Startup"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '13px',
+                boxSizing: 'border-box',
+                width: '280px',
+                maxWidth: '100%',
+                minHeight: '76px',
+                padding: '11px 16px 11px 12px',
+                border: '1px solid #E8E1F5',
+                borderRadius: '14px',
+                background: 'linear-gradient(135deg,#FFFFFF 0%,#F8F6FF 100%)',
+                textDecoration: 'none',
+                fontFamily: 'Arial,Helvetica,sans-serif',
+                boxShadow: '0 3px 12px rgba(77,49,130,.07)',
+              }}
+            >
+              <span
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '48px',
+                  height: '48px',
+                  flex: '0 0 48px',
+                  borderRadius: '11px',
+                  background: '#FFFFFF',
+                  border: '1px solid #EEE8FA',
+                  overflow: 'hidden',
+                }}
+              >
+                <img
+                  src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg"
+                  alt="Newly Startup logo"
+                  width={42}
+                  height={42}
+                  loading="lazy"
+                  style={{
+                    display: 'block',
+                    width: '42px',
+                    height: '42px',
+                    objectFit: 'contain',
+                    border: 0,
+                  }}
+                />
+              </span>
+              <span
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  gap: '5px',
+                  minWidth: 0,
+                  lineHeight: 1.15,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '9px',
+                    letterSpacing: '1.5px',
+                    fontWeight: 700,
+                    color: '#9186A8',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  FEATURED ON
+                </span>
+                <span
+                  style={{
+                    fontSize: '17px',
+                    fontWeight: 800,
+                    letterSpacing: '-.4px',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  <span style={{ color: '#30234F' }}>Newly</span>
+                  <span style={{ color: '#7650D8' }}>Startup</span>
+                </span>
+              </span>
+            </a>
           </div>
         </section>
 
