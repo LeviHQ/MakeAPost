@@ -557,13 +557,7 @@ export default function LandingPage() {
           <p className={styles.finalCtaDesc}>
             No credit card. Zero screenshots or post history stored. Open the studio and paste your first capture in seconds.
           </p>
-          <Link
-            href="/editor"
-            className={`btn-brutal btn-primary ${styles.heroBtn}`}
-          >
-            <Rocket size={17} />
-            <span>Open Studio Free — No Card Needed</span>
-          </Link>
+          <LandingHeroCta />
         </div>
       </section>
 
