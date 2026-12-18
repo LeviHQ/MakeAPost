@@ -57,7 +57,7 @@ export default function RefundPage() {
               <span>1. Try MakeAPost Free Before Upgrading</span>
             </h2>
             <p className={styles.sectionText}>
-              We want you to be 100% confident before purchasing a paid plan. Every Google Sign-In automatically starts on our monthly auto-renewing <strong>Free Plan</strong> (3 image edits/day + 1 AI post per platform/day), and our built-in <strong>Code Snippet</strong> and <strong>SaaS Analytics</strong> sample images let you test canvas editing and AI post previews unlimited times with <strong>0 credits used</strong>.
+              We want you to be 100% confident before purchasing a paid plan. Every Google Sign-In automatically starts on our monthly auto-renewing <strong>Free Plan</strong> (5 image edits/day + 1 AI post per platform/day), and our built-in <strong>Code Snippet</strong> and <strong>SaaS Analytics</strong> sample images let you test canvas editing and AI post previews unlimited times with <strong>0 credits used</strong>.
             </p>
             <div className={styles.callout}>
               <p className={styles.sectionText} style={{ fontWeight: 700, color: 'var(--ink)' }}>

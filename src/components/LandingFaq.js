@@ -11,7 +11,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How does the Free Plan work, and what are the daily limits on Pro and Advanced?',
-    a: 'Every user is automatically enrolled in our monthly auto-renewing Free Plan upon Google Sign-In—no credit card or setup needed. Free includes 3 image edits/day and 1 AI post per platform/day (X, LinkedIn, Reddit). Pro ($7/mo) unlocks 30 image edits/day, 10 AI posts per platform/day, and Hide Watermark. Advanced ($15/mo) unlocks 50 image edits/day, 15 AI posts per platform/day, Custom Brand Handle, and Bring Your Own Gemini API Key (BYOK) for a dedicated fast lane.',
+    a: 'Every user is automatically enrolled in our monthly auto-renewing Free Plan upon Google Sign-In—no credit card or setup needed. Free includes 5 image edits/day, 1 AI post per platform/day (X, LinkedIn, Reddit), 60 backgrounds, 6 core tools, and 1 Brand Kit. Pro ($7/mo) unlocks Unlimited image edits, 3 AI posts per platform/day, 150 backgrounds, all 10 tools, Custom Stickers, Frosted Blur, 3 Brand Kits, Hide Watermark, and BYOK. Advanced ($15/mo) unlocks Unlimited image edits, 5 AI posts per platform/day, all 180+ backgrounds, 5 Brand Kits with Auto-Apply, Custom Brand Handle, and BYOK.',
   },
   {
     q: 'Can I test the Studio and AI Post Mode without spending my daily credits?',

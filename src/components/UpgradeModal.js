@@ -182,15 +182,19 @@ export default function UpgradeModal({
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.84rem' }}>
               <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
-                <span><strong>900 Image Edits / month</strong> (30 / day)</span>
+                <span><strong>Unlimited Image Edits</strong> (Zero daily cap)</span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
-                <span><strong>900 AI Posts / month</strong> (10 per platform / day)</span>
+                <span><strong>3 AI Posts / platform / day</strong> (+ Unlimited with BYOK)</span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
-                <span><strong>Hide Watermark</strong> (Clean Exports)</span>
+                <span><strong>150 Backgrounds + All 10 Tools</strong> + Custom Stickers + Frosted Blur</span>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
+                <span><strong>Hide Watermark</strong> + 3 Brand Kits + <strong>BYOK Key</strong></span>
               </li>
             </ul>
             <button
@@ -248,19 +252,19 @@ export default function UpgradeModal({
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.84rem' }}>
               <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
-                <span><strong>1,500 Image Edits / month</strong> (50 / day)</span>
+                <span><strong>Unlimited Image Edits</strong> + <strong>5 AI Posts / platform / day</strong></span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
-                <span><strong>1,350 AI Posts / month</strong> (15 per platform / day)</span>
+                <span><strong>All 180+ Backgrounds</strong> + All 10 Tools + Custom Stickers + Frosted Blur</span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
-                <span><strong>Custom Brand Handle</strong> (@you / domain) + Clean Export</span>
+                <span><strong>5 Brand Kits + Auto-Apply</strong> + <strong>Custom Brand Handle</strong></span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Check size={15} style={{ color: '#16A34A', flexShrink: 0 }} />
-                <span><strong>Custom Gemini API Key (BYOK)</strong> — Dedicated fast lane</span>
+                <span><strong>Custom Gemini API Key (BYOK)</strong> — Unlimited AI</span>
               </li>
             </ul>
             <button

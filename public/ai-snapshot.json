@@ -38,24 +38,34 @@
       "id": "free",
       "name": "Free",
       "price_monthly_usd": 0,
-      "daily_image_edits": 3,
+      "daily_image_edits": 5,
       "daily_ai_posts_per_platform": 1,
+      "backgrounds_unlocked": 60,
+      "annotation_tools_unlocked": 6,
+      "brand_kits": 1,
       "watermark": "made with makeapost.site"
     },
     {
       "id": "pro",
       "name": "Pro",
       "price_monthly_usd": 7,
-      "daily_image_edits": 30,
-      "daily_ai_posts_per_platform": 10,
-      "watermark": "Hide Watermark (Clean Export)"
+      "daily_image_edits": "unlimited",
+      "daily_ai_posts_per_platform": 3,
+      "backgrounds_unlocked": 150,
+      "annotation_tools_unlocked": 10,
+      "brand_kits": 3,
+      "watermark": "Hide Watermark (Clean Export)",
+      "byok_custom_gemini_key": true
     },
     {
       "id": "advanced",
       "name": "Advanced",
       "price_monthly_usd": 15,
-      "daily_image_edits": 50,
-      "daily_ai_posts_per_platform": 15,
+      "daily_image_edits": "unlimited",
+      "daily_ai_posts_per_platform": 5,
+      "backgrounds_unlocked": 180,
+      "annotation_tools_unlocked": 10,
+      "brand_kits": "5 + Auto-Apply",
       "watermark": "Custom Brand Handle + Clean Export",
       "byok_custom_gemini_key": true
     }

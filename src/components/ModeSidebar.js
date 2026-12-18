@@ -8,6 +8,18 @@ import {
   FRONT_ART_PRESETS,
   getAuraCssStyle,
 } from '@/lib/backgroundPresets';
+import { getPlanConfig } from '@/lib/billing';
+
+const CATEGORY_INDEX_MAP = (() => {
+  const counts = {};
+  const map = {};
+  for (const p of AURA_BACKGROUND_PRESETS) {
+    const idx = counts[p.category] || 0;
+    counts[p.category] = idx + 1;
+    map[p.id] = idx;
+  }
+  return map;
+})();
 import AiStudio from './AiStudio';
 import {
   Palette,
@@ -29,6 +41,7 @@ import {
   Crop,
   Plus,
   Bookmark,
+  Lock,
 } from 'lucide-react';
 
 export default function ModeSidebar({
@@ -94,6 +107,7 @@ export default function ModeSidebar({
   const [bgCategory, setBgCategory] = useState('All');
   const [editorTab, setEditorTab] = useState('all');
   const [isAiGenerating, setIsAiGenerating] = useState(false);
+  const planCfg = getPlanConfig(planId);
   const [customStickers, setCustomStickers] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -112,6 +126,10 @@ export default function ModeSidebar({
 
   const handleCreateCustomSticker = (e) => {
     e.preventDefault();
+    if (!planCfg.canCustomStickers) {
+      onLockedFeatureClick?.('custom_stickers');
+      return;
+    }
     const label = newStickerText.trim();
     if (!label || !onAddSticker) return;
     const exists = customStickers.some((s) => s.label.toLowerCase() === label.toLowerCase());
@@ -397,7 +415,7 @@ export default function ModeSidebar({
                       My Brand Kits
                     </span>
                     <span className="tag-mono" style={{ fontSize: '0.68rem' }}>
-                      {brandKits.length}/{planId === 'free' ? 1 : 5}
+                      {brandKits.length}/{planCfg.maxBrandKits || 1}
                     </span>
                   </div>
                   <button
@@ -526,6 +544,12 @@ export default function ModeSidebar({
                     </div>
 
                     <label
+                      onClick={(e) => {
+                        if (!planCfg.canAutoApplyBrandKit) {
+                          e.preventDefault();
+                          onLockedFeatureClick?.('auto_apply_kit');
+                        }
+                      }}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -538,11 +562,23 @@ export default function ModeSidebar({
                     >
                       <input
                         type="checkbox"
-                        checked={autoApplyBrandKit}
-                        onChange={() => onToggleAutoApplyBrandKit?.()}
+                        checked={Boolean(planCfg.canAutoApplyBrandKit && autoApplyBrandKit)}
+                        onChange={() => {
+                          if (!planCfg.canAutoApplyBrandKit) {
+                            onLockedFeatureClick?.('auto_apply_kit');
+                            return;
+                          }
+                          onToggleAutoApplyBrandKit?.();
+                        }}
                         style={{ accentColor: 'var(--accent-yellow)', cursor: 'pointer' }}
                       />
                       <span>Auto-apply active kit on new screenshot</span>
+                      {!planCfg.canAutoApplyBrandKit && (
+                        <span className="badge-brutal badge-yellow" style={{ fontSize: '0.58rem', padding: '0px 4px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                          <Lock size={8} />
+                          <span>ADV</span>
+                        </span>
+                      )}
                     </label>
                   </>
                 ) : (
@@ -741,32 +777,59 @@ export default function ModeSidebar({
                       { id: 'spotlight', label: 'Spotlight', renderIcon: () => <Focus size={15} /> },
                       { id: 'badge', label: 'Step 123', renderIcon: () => <ListOrdered size={15} /> },
                     ]
-                ).map((tool) => (
+                ).map((tool, toolIdx) => {
+                  const isToolLocked = !isDemo && toolIdx >= (planCfg.unlockedToolCount ?? 6);
+                  return (
                   <button
                     key={tool.id}
                     type="button"
                     className="btn-brutal"
-                    title={tool.label}
+                    title={isToolLocked ? `${tool.label} (Pro / Advanced)` : tool.label}
                     style={{
                       minWidth: 0,
+                      position: 'relative',
                       padding: '7px 2px',
                       fontSize: '0.72rem',
-                      backgroundColor: activeTool === tool.id ? 'var(--accent-yellow)' : 'var(--card-bg-subtle)',
-                      color: activeTool === tool.id ? '#09090B' : 'var(--ink)',
-                      boxShadow: activeTool === tool.id ? '2px 2px 0px var(--shadow-color)' : 'none',
+                      backgroundColor: activeTool === tool.id && !isToolLocked ? 'var(--accent-yellow)' : 'var(--card-bg-subtle)',
+                      color: activeTool === tool.id && !isToolLocked ? '#09090B' : 'var(--ink)',
+                      boxShadow: activeTool === tool.id && !isToolLocked ? '2px 2px 0px var(--shadow-color)' : 'none',
                       border: '1.5px solid var(--border-color)',
+                      opacity: isToolLocked ? 0.72 : 1,
                       flexDirection: 'column',
                       gap: '3px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
-                    onClick={() => onToolChange(tool.id)}
+                    onClick={() => {
+                      if (isToolLocked) {
+                        onLockedFeatureClick?.('pro_annotations');
+                        return;
+                      }
+                      onToolChange(tool.id);
+                    }}
                   >
+                    {isToolLocked && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '2px',
+                          right: '2px',
+                          backgroundColor: '#FFD93D',
+                          color: '#09090B',
+                          borderRadius: '3px',
+                          padding: '1px',
+                          display: 'flex',
+                        }}
+                      >
+                        <Lock size={8} />
+                      </span>
+                    )}
                     <span>{tool.renderIcon()}</span>
                     <span style={{ fontSize: '0.62rem', fontWeight: 700, whiteSpace: 'nowrap' }}>{tool.label}</span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Dynamic Micro-Hint for Active Tool */}
@@ -803,25 +866,39 @@ export default function ModeSidebar({
                     {[
                       { id: 'pixelate', label: 'Pixelate' },
                       { id: 'frosted', label: 'Frosted' },
-                    ].map((st) => (
+                    ].map((st) => {
+                      const isLockedBlur = st.id === 'frosted' && !planCfg.canFrostedBlur;
+                      return (
                       <button
                         key={st.id}
                         type="button"
                         className="btn-brutal"
-                        onClick={() => onBlurStyleChange(st.id)}
+                        onClick={() => {
+                          if (isLockedBlur) {
+                            onLockedFeatureClick?.('frosted_blur');
+                            return;
+                          }
+                          onBlurStyleChange(st.id);
+                        }}
                         style={{
                           padding: '3px 10px',
                           fontSize: '0.72rem',
                           fontWeight: 700,
-                          backgroundColor: blurStyle === st.id ? 'var(--accent-yellow)' : 'var(--card-bg-subtle)',
-                          color: blurStyle === st.id ? '#09090B' : 'var(--ink)',
+                          backgroundColor: blurStyle === st.id && !isLockedBlur ? 'var(--accent-yellow)' : 'var(--card-bg-subtle)',
+                          color: blurStyle === st.id && !isLockedBlur ? '#09090B' : 'var(--ink)',
                           border: '1.5px solid var(--border-color)',
-                          boxShadow: blurStyle === st.id ? '1.5px 1.5px 0 var(--shadow-color)' : 'none',
+                          boxShadow: blurStyle === st.id && !isLockedBlur ? '1.5px 1.5px 0 var(--shadow-color)' : 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          opacity: isLockedBlur ? 0.78 : 1,
                         }}
                       >
-                        {st.label}
+                        {isLockedBlur && <Lock size={10} />}
+                        <span>{st.label}</span>
                       </button>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -942,6 +1019,11 @@ export default function ModeSidebar({
                   {/* Custom Sticker Builder */}
                   <form
                     onSubmit={handleCreateCustomSticker}
+                    onClick={() => {
+                      if (!planCfg.canCustomStickers) {
+                        onLockedFeatureClick?.('custom_stickers');
+                      }
+                    }}
                     style={{
                       display: 'flex',
                       flexDirection: 'column',
@@ -950,8 +1032,20 @@ export default function ModeSidebar({
                       backgroundColor: 'var(--card-bg-subtle)',
                       border: '1.5px solid var(--border-color)',
                       borderRadius: 'var(--radius-xs)',
+                      opacity: planCfg.canCustomStickers ? 1 : 0.78,
                     }}
                   >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--muted)' }}>
+                        Custom Sticker Builder
+                      </span>
+                      {!planCfg.canCustomStickers && (
+                        <span className="badge-brutal badge-yellow" style={{ fontSize: '0.58rem', padding: '0px 5px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                          <Lock size={8} />
+                          <span>PRO</span>
+                        </span>
+                      )}
+                    </div>
                     <div style={{ display: 'flex', gap: '6px' }}>
                       <input
                         type="text"
@@ -1605,12 +1699,20 @@ export default function ModeSidebar({
               {filteredAuraPresets.map((preset) => {
                 const isSelected = background === preset.id;
                 const cssStyle = getAuraCssStyle(preset);
+                const catIdx = CATEGORY_INDEX_MAP[preset.id] ?? 0;
+                const unlockedLimit = planCfg.unlockedBgPerCategory ?? 10;
+                const isLockedBg = !isDemo && catIdx >= unlockedLimit;
+                const lockTierLabel = catIdx >= 25 ? 'ADV' : 'PRO';
 
                 return (
                   <button
                     key={preset.id}
                     type="button"
                     onClick={() => {
+                      if (isLockedBg) {
+                        onLockedFeatureClick?.(catIdx >= 25 ? 'advanced_backgrounds' : 'pro_backgrounds');
+                        return;
+                      }
                       onBackgroundChange(preset.id);
                       setShowBgModal(false);
                     }}
@@ -1624,6 +1726,7 @@ export default function ModeSidebar({
                       border: isSelected ? '2.5px solid var(--ink)' : '2px solid var(--border-color)',
                       boxShadow: isSelected ? '3px 3px 0px var(--shadow-color)' : '1.5px 1.5px 0px var(--shadow-color)',
                       cursor: 'pointer',
+                      opacity: isLockedBg ? 0.8 : 1,
                       transition: 'transform 0.12s ease',
                     }}
                   >
@@ -1638,6 +1741,30 @@ export default function ModeSidebar({
                         ...cssStyle,
                       }}
                     >
+                      {isLockedBg && (
+                        <div
+                          style={{
+                            position: 'absolute',
+                            top: '5px',
+                            right: '5px',
+                            zIndex: 4,
+                            backgroundColor: '#09090B',
+                            color: '#FFD93D',
+                            border: '1.5px solid #FFD93D',
+                            borderRadius: '4px',
+                            padding: '1px 5px',
+                            fontSize: '0.6rem',
+                            fontFamily: 'var(--font-mono)',
+                            fontWeight: 800,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '3px',
+                          }}
+                        >
+                          <Lock size={9} />
+                          <span>{lockTierLabel}</span>
+                        </div>
+                      )}
                       {/* Pattern overlay for grid / dots presets */}
                       {preset.pattern === 'grid' && (
                         <div

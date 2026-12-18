@@ -122,7 +122,7 @@ export default function LandingPage() {
           'Multimodal AI Post Generation for X, LinkedIn & Reddit',
           '0-Credit Built-In Sample Mode',
           'Zero-Token Clipboard PNG & Native Composer Intents',
-          'Custom Gemini API Key (BYOK) Fast Lane on Advanced',
+          'Custom Gemini API Key (BYOK) Unlimited AI on Pro & Advanced',
         ],
         offers: [
           {
@@ -130,21 +130,21 @@ export default function LandingPage() {
             name: 'Free Plan',
             price: '0',
             priceCurrency: 'USD',
-            description: '3 image edits/day and 1 AI post per platform/day, auto-renewed monthly',
+            description: '5 image edits/day, 1 AI post per platform/day, 60 backgrounds, 6 core tools, 1 Brand Kit, auto-renewed monthly',
           },
           {
             '@type': 'Offer',
             name: 'Pro Plan',
             price: '7',
             priceCurrency: 'USD',
-            description: '30 image edits/day, 10 AI posts per platform/day, Hide Watermark',
+            description: 'Unlimited image edits, 3 AI posts per platform/day, 150 backgrounds, all 10 tools, Custom Stickers, Frosted Blur, 3 Brand Kits, Hide Watermark, and BYOK',
           },
           {
             '@type': 'Offer',
             name: 'Advanced Plan',
             price: '15',
             priceCurrency: 'USD',
-            description: '50 image edits/day, 15 AI posts per platform/day, Custom Brand Handle, and Custom Gemini API Key (BYOK)',
+            description: 'Unlimited image edits, 5 AI posts per platform/day, all 180+ backgrounds, 5 Brand Kits + Auto-Apply, Custom Brand Handle, and BYOK',
           },
         ],
       },
@@ -164,7 +164,7 @@ export default function LandingPage() {
             name: 'How does the Free Plan work, and what are the daily limits on Pro and Advanced?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Every Google Sign-In starts on the monthly Free Plan (3 image edits/day + 1 AI post per platform/day). Pro ($7/mo) unlocks 30 image edits/day and 10 AI posts per platform/day; Advanced ($15/mo) unlocks 50 image edits/day and 15 AI posts per platform/day.',
+              text: 'Every Google Sign-In starts on the monthly Free Plan (5 image edits/day + 1 AI post per platform/day + 60 backgrounds + 6 core tools + 1 Brand Kit). Pro ($7/mo) unlocks Unlimited image edits, 3 AI posts per platform/day, 150 backgrounds, all 10 tools, Custom Stickers, Frosted Blur, 3 Brand Kits, Hide Watermark, and BYOK; Advanced ($15/mo) unlocks Unlimited image edits, 5 AI posts per platform/day, all 180+ backgrounds, 5 Brand Kits + Auto-Apply, Custom Brand Handle, and BYOK.',
             },
           },
           {

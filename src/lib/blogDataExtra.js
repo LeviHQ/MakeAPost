@@ -115,7 +115,7 @@ function buildExtraPost([slug, title, category, keywords, directAnswer]) {
     faqs: [
       {
         q: `Can I apply "${title.split(':')[0]}" on the MakeAPost Free Plan?`,
-        a: 'Yes! Every Google Sign-In automatically starts on our monthly Free Plan (3 image edits/day + 1 AI post per platform/day), and built-in Sample images are 100% free with 0 credits used.',
+        a: 'Yes! Every Google Sign-In automatically starts on our monthly Free Plan (5 image edits/day + 1 AI post per platform/day), and built-in Sample images are 100% free with 0 credits used.',
       },
       {
         q: 'Does MakeAPost store my screenshots or drafts when I use this workflow?',

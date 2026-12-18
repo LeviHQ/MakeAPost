@@ -152,42 +152,10 @@ export async function POST(req) {
     const planConfig = getPlanConfig(planId);
     const normalized = normalizeDailyCredits(userRow);
 
-    for (const p of targetPlatforms) {
-      const usedCount = normalized.aiCreditsUsed[p] || 0;
-      if (usedCount >= planConfig.dailyAiPerPlatform) {
-        return NextResponse.json(
-          {
-            error: `Daily ${p.toUpperCase()} AI post limit (${planConfig.dailyAiPerPlatform}/day) reached on your ${planConfig.name} plan.`,
-            code: 'AI_LIMIT_REACHED',
-            platform: p,
-            planId,
-            used: usedCount,
-            limit: planConfig.dailyAiPerPlatform,
-          },
-          { status: 429 }
-        );
-      }
-    }
-
-    /* [FUTURE FEATURE - COMMENTED OUT FOR BUDGET]: Fetch Project Memory
-    try {
-      const { data: userRow, error: projErr } = await supabase
-        .from('users')
-        .select('projects')
-        .eq('id', user.id)
-        .single();
-      if (!projErr && userRow?.projects) {
-        savedProjects = sanitizeProjectsList(userRow.projects);
-      }
-    } catch (projFetchErr) {
-      console.warn('Project memory fetch skipped:', projFetchErr?.message || projFetchErr);
-    }
-    */
-
-    // 3. Validation & Sanitization: Strictly One Active Gemini API Key (Custom BYOK for Advanced OR Platform Default)
+    // 3. Validation & Sanitization: Strictly One Active Gemini API Key (Custom BYOK for Pro/Advanced OR Platform Default)
     let usingCustomKey = false;
     let customKeyValue = '';
-    if (planId === 'advanced') {
+    if (planConfig.canCustomGeminiKey) {
       try {
         const { data: byokRow } = await admin
           .from('users')
@@ -199,6 +167,26 @@ export async function POST(req) {
           customKeyValue = byokRow.custom_gemini_api_key.trim();
         }
       } catch {}
+    }
+
+    // Platform Key Strict Daily Quota (BYOK bypasses platform key cap at $0 cost to MakeAPost)
+    if (!usingCustomKey) {
+      for (const p of targetPlatforms) {
+        const usedCount = normalized.aiCreditsUsed[p] || 0;
+        if (usedCount >= planConfig.dailyAiPerPlatform) {
+          return NextResponse.json(
+            {
+              error: `Daily ${p.toUpperCase()} AI post limit (${planConfig.dailyAiPerPlatform}/day) reached on your ${planConfig.name} plan.`,
+              code: 'AI_LIMIT_REACHED',
+              platform: p,
+              planId,
+              used: usedCount,
+              limit: planConfig.dailyAiPerPlatform,
+            },
+            { status: 429 }
+          );
+        }
+      }
     }
 
     const rawApiKey = usingCustomKey ? customKeyValue : process.env.GEMINI_API_KEY;

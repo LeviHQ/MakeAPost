@@ -12,7 +12,7 @@ import UpgradeModal from '@/components/UpgradeModal';
 import StudioExitModal from '@/components/StudioExitModal';
 import QuickCropModal from '@/components/QuickCropModal';
 import { createClient } from '@/lib/supabase/client';
-import { PLANS, DEFAULT_WATERMARK_TEXT, enforceWatermarkForPlan } from '@/lib/billing';
+import { PLANS, DEFAULT_WATERMARK_TEXT, enforceWatermarkForPlan, getPlanConfig } from '@/lib/billing';
 import { RotateCcw, Copy, Download, Image as ImageIcon, Sliders, Zap, ArrowRight, Menu, X, Home, Undo2, Redo2, ZoomIn, ZoomOut, Hand } from 'lucide-react';
 import styles from './editor.module.css';
 
@@ -138,7 +138,7 @@ export default function EditorPage() {
               planId: data.planId || 'free',
               planName: data.planName || 'Free',
               imageCreditsUsed: data.imageCreditsUsed || 0,
-              imageLimit: data.imageLimit || PLANS.free.dailyImages,
+              imageLimit: data.imageLimit === undefined ? PLANS.free.dailyImages : data.imageLimit,
               aiCreditsUsed: data.aiCreditsUsed || { x: 0, linkedin: 0, reddit: 0 },
               aiLimitPerPlatform: data.aiLimitPerPlatform || PLANS.free.dailyAiPerPlatform,
             });
@@ -317,13 +317,17 @@ export default function EditorPage() {
     (rawName) => {
       const name = (rawName || '').trim();
       if (!name) return false;
-      const maxKits = usage.planId === 'free' ? 1 : 5;
+      const maxKits = getPlanConfig(usage.planId).maxBrandKits || 1;
       if (brandKits.length >= maxKits) {
         setUpgradeModal({
           open: true,
-          title: 'Save Up to 5 Brand Kits on Pro or Advanced',
-          desc: 'Free accounts include 1 saved Brand Kit. Upgrade to Pro ($7/mo) or Advanced ($15/mo) to save up to 5 signature looks!',
-          plansToShow: ['pro', 'advanced'],
+          title: usage.planId === 'free'
+            ? 'Save Up to 3 Brand Kits on Pro or 5 on Advanced'
+            : 'Save Up to 5 Brand Kits on Advanced',
+          desc: usage.planId === 'free'
+            ? 'Free accounts include 1 saved Brand Kit. Upgrade to Pro ($7/mo) for 3 kits or Advanced ($15/mo) for 5 kits + Auto-Apply!'
+            : 'Pro accounts include 3 saved Brand Kits. Upgrade to Advanced ($15/mo) for 5 kits + Auto-Apply!',
+          plansToShow: usage.planId === 'free' ? ['pro', 'advanced'] : ['advanced'],
         });
         return false;
       }
@@ -383,6 +387,15 @@ export default function EditorPage() {
   );
 
   const handleToggleAutoApplyBrandKit = useCallback(() => {
+    if (!getPlanConfig(usage.planId).canAutoApplyBrandKit) {
+      setUpgradeModal({
+        open: true,
+        title: 'Auto-Apply Brand Kit Requires Advanced',
+        desc: 'Automatically apply your signature Brand Kit to every new screenshot with the Advanced Plan ($15/mo).',
+        plansToShow: ['advanced'],
+      });
+      return;
+    }
     setAutoApplyBrandKit((prev) => {
       const next = !prev;
       try {
@@ -391,7 +404,7 @@ export default function EditorPage() {
       showToast(next ? 'Auto-apply Brand Kit enabled' : 'Auto-apply Brand Kit disabled');
       return next;
     });
-  }, [showToast]);
+  }, [usage.planId, showToast]);
 
   // 1-Tap Launch Sticker Drop
   const handleAddSticker = useCallback(
@@ -607,12 +620,16 @@ export default function EditorPage() {
       setZoomScale(1);
       setPanOffset({ x: 0, y: 0 });
       setIsPanMode(false);
-      if (autoApplyBrandKit && brandKits.length > 0) {
+      if (getPlanConfig(usage.planId).canAutoApplyBrandKit && autoApplyBrandKit && brandKits.length > 0) {
         const targetKit = brandKits.find((k) => k.id === activeBrandKitId) || brandKits[0];
         handleApplyBrandKit(targetKit, true);
       }
       setMobileTab('canvas');
-      showToast(`1 Image Credit used (${data.remaining} of ${data.imageLimit} left today)`);
+      if (data.isUnlimitedImages || data.imageLimit === null) {
+        showToast('Screenshot loaded (Unlimited edits active)');
+      } else {
+        showToast(`1 Image Credit used (${data.remaining} of ${data.imageLimit} left today)`);
+      }
     } catch (err) {
       console.error('Image credit check error:', err);
       showToast('Network error verifying image credit.');
@@ -669,7 +686,7 @@ export default function EditorPage() {
             Sign In to Open MakeAPost Studio
           </h1>
           <p style={{ fontSize: '0.88rem', color: 'var(--muted)', margin: 0, lineHeight: 1.55 }}>
-            Every account automatically starts on the <strong>Free Plan</strong> (<strong>3 image edits/day</strong> +{' '}
+            Every account automatically starts on the <strong>Free Plan</strong> (<strong>5 image edits/day</strong> +{' '}
             <strong>1 AI post per platform/day</strong>, auto-renewed monthly)—no setup required.
           </p>
           <button
@@ -711,7 +728,7 @@ export default function EditorPage() {
             }}
           />
           <div className={`${styles.headerStudioBadge} badge-brutal badge-yellow`} style={{ fontSize: '0.65rem', padding: '2px 8px' }}>
-            {usage.planName.toUpperCase()} • {Math.max(0, usage.imageLimit - usage.imageCreditsUsed)}/{usage.imageLimit} EDITS
+            {usage.planName.toUpperCase()} • {usage.imageLimit === null ? 'UNLIMITED EDITS' : `${Math.max(0, usage.imageLimit - usage.imageCreditsUsed)}/${usage.imageLimit} EDITS`}
           </div>
         </div>
 
@@ -944,21 +961,49 @@ export default function EditorPage() {
             onWatermarkChange={setWatermark}
             planId={usage.planId}
             onLockedFeatureClick={(featureKey) => {
-              if (featureKey === 'custom_watermark') {
-                setUpgradeModal({
-                  open: true,
+              const modalMap = {
+                custom_watermark: {
                   title: 'Custom Brand Handle Requires Advanced',
                   desc: 'Promote your personal handle (@you) or project domain on every exported image with the Advanced Plan ($15/mo).',
                   plansToShow: ['advanced'],
-                });
-              } else {
-                setUpgradeModal({
-                  open: true,
-                  title: 'Hide Watermark Requires Pro or Advanced',
-                  desc: 'Remove the MakeAPost badge for clean, unbranded exports by upgrading to Pro ($7/mo) or Advanced ($15/mo).',
+                },
+                advanced_backgrounds: {
+                  title: 'Unlock All 180+ Studio Backgrounds on Advanced',
+                  desc: 'Pro unlocks 25 backgrounds per category (150 total). Upgrade to Advanced ($15/mo) to unlock the final 30 exclusive presets!',
+                  plansToShow: ['advanced'],
+                },
+                auto_apply_kit: {
+                  title: 'Auto-Apply Brand Kit Requires Advanced',
+                  desc: 'Automatically apply your signature Brand Kit to every new screenshot with the Advanced Plan ($15/mo).',
+                  plansToShow: ['advanced'],
+                },
+                pro_backgrounds: {
+                  title: 'Unlock More Studio Backgrounds on Pro & Advanced',
+                  desc: 'Free includes 10 starter backgrounds per category (60 total). Upgrade to Pro ($7/mo) for 150 backgrounds or Advanced ($15/mo) for all 180+!',
                   plansToShow: ['pro', 'advanced'],
-                });
-              }
+                },
+                pro_annotations: {
+                  title: 'Unlock All 10 Annotation Tools on Pro & Advanced',
+                  desc: 'Zoom 2x Loupe, Highlighter, Spotlight Focus, and Step Badges unlock on Pro ($7/mo) and Advanced ($15/mo).',
+                  plansToShow: ['pro', 'advanced'],
+                },
+                custom_stickers: {
+                  title: 'Custom Sticker Builder Requires Pro or Advanced',
+                  desc: 'Create and save unlimited custom launch stickers on Pro ($7/mo) and Advanced ($15/mo).',
+                  plansToShow: ['pro', 'advanced'],
+                },
+                frosted_blur: {
+                  title: 'Frosted Glass Blur Requires Pro or Advanced',
+                  desc: 'Free includes Pixelate redaction. Upgrade to Pro ($7/mo) or Advanced ($15/mo) for smooth Frosted Blur!',
+                  plansToShow: ['pro', 'advanced'],
+                },
+              };
+              const cfg = modalMap[featureKey] || {
+                title: 'Hide Watermark Requires Pro or Advanced',
+                desc: 'Remove the MakeAPost badge for clean, unbranded exports by upgrading to Pro ($7/mo) or Advanced ($15/mo).',
+                plansToShow: ['pro', 'advanced'],
+              };
+              setUpgradeModal({ open: true, ...cfg });
             }}
             aiProps={{
               usage,
@@ -975,7 +1020,7 @@ export default function EditorPage() {
                   setUpgradeModal({
                     open: true,
                     title: `All Daily AI Post Credits Used (${limitData.used}/${limitData.limit})`,
-                    desc: `You have used all ${limitData.limit} daily AI post generations across X, LinkedIn, and Reddit. Upgrade to unlock up to 15 posts per platform daily!`,
+                    desc: `You have used all ${limitData.limit} daily AI post generations across X, LinkedIn, and Reddit. Upgrade for up to 5 posts per platform daily—or Unlimited AI with BYOK!`,
                   });
                   return;
                 }
@@ -990,7 +1035,7 @@ export default function EditorPage() {
                 setUpgradeModal({
                   open: true,
                   title: `Daily ${platformLabel} Post Limit Reached (${limitData.used}/${limitData.limit})`,
-                  desc: `You have used all ${limitData.limit} ${platformLabel} AI generations for today. Upgrade to unlock up to 15 posts per platform daily!`,
+                  desc: `You have used all ${limitData.limit} ${platformLabel} AI generations for today. Upgrade for up to 5 posts per platform daily—or Unlimited AI with BYOK!`,
                 });
               },
               onImageExported: () => setHasExportedImage(true),

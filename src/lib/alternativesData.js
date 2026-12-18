@@ -52,7 +52,7 @@ export const ALTERNATIVES_LIST = [
     faqs: [
       {
         q: 'Is MakeAPost a free Shots.so alternative?',
-        a: 'Yes. Every Google Sign-In automatically starts on the monthly Free Plan (3 image edits/day + 1 AI post per platform/day), and built-in Sample images use 0 credits.',
+        a: 'Yes. Every Google Sign-In automatically starts on the monthly Free Plan (5 image edits/day + 1 AI post per platform/day + 60 studio backgrounds), and built-in Sample images use 0 credits.',
       },
       {
         q: 'Does MakeAPost store my screenshots?',

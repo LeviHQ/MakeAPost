@@ -764,11 +764,11 @@ export const BLOG_POSTS = [
     faqs: [
       {
         q: 'Is MakeAPost Free Plan enough to start posting consistently?',
-        a: 'Yes, Free gives 3 image edits/day and 1 AI post per platform/day (3 posts/day across X, LinkedIn, and Reddit), renewed monthly.',
+        a: 'Yes, Free gives 5 image edits/day and 1 AI post per platform/day (3 posts/day across X, LinkedIn, and Reddit), renewed monthly.',
       },
       {
         q: 'When should I upgrade to Pro or Advanced?',
-        a: 'Upgrade when you want 10–15 AI posts per platform daily, 30–50 image edits/day, clean unbranded exports, or a Custom Brand Handle.',
+        a: 'Upgrade when you want Unlimited image edits, 3–5 AI posts per platform daily (or Unlimited with BYOK), all 180+ backgrounds, Custom Stickers, Frosted Blur, Hide Watermark, or a Custom Brand Handle.',
       },
     ],
     relatedSlugs: ['10-second-screenshot-to-social-workflow', 'stop-juggling-figma-chatgpt-and-schedulers'],

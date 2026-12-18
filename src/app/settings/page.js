@@ -153,7 +153,7 @@ export default function SettingsPage() {
                   cycleEnd: usageData.cycleEnd || null,
                   hasBillingCustomer: Boolean(usageData.hasBillingCustomer),
                   imageCreditsUsed: usageData.imageCreditsUsed || 0,
-                  imageLimit: usageData.imageLimit || PLANS.free.dailyImages,
+                  imageLimit: usageData.imageLimit === undefined ? PLANS.free.dailyImages : usageData.imageLimit,
                   aiCreditsUsed: usageData.aiCreditsUsed || { x: 0, linkedin: 0, reddit: 0 },
                   aiLimitPerPlatform: usageData.aiLimitPerPlatform || PLANS.free.dailyAiPerPlatform,
                 });
@@ -530,10 +530,10 @@ export default function SettingsPage() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--ink)' }}>
                 {usage.planId === 'free'
-                  ? 'Free Tier • 3 Image Edits & 1 AI Post / Platform Daily'
+                  ? 'Free Tier • 5 Image Edits & 1 AI Post / Platform Daily'
                   : usage.planId === 'pro'
-                  ? 'Pro Plan ($7/mo) • 30 Image Edits & 10 AI Posts / Platform Daily'
-                  : 'Advanced Plan ($15/mo) • 50 Image Edits & 15 AI Posts / Platform Daily'}
+                  ? 'Pro Plan ($7/mo) • Unlimited Edits & 3 AI Posts / Platform Daily (+ BYOK)'
+                  : 'Advanced Plan ($15/mo) • Unlimited Edits & 5 AI Posts / Platform Daily (+ BYOK)'}
               </div>
             </div>
 
@@ -585,15 +585,22 @@ export default function SettingsPage() {
                 <span>Daily Image Editing Credits</span>
               </span>
               <span className="tag-mono" style={{ fontSize: '0.78rem' }}>
-                {usage.imageCreditsUsed} / {usage.imageLimit} used today
+                {usage.imageLimit === null
+                  ? `${usage.imageCreditsUsed} used today • Unlimited`
+                  : `${usage.imageCreditsUsed} / ${usage.imageLimit} used today`}
               </span>
             </div>
             <div style={{ width: '100%', height: '10px', backgroundColor: 'var(--card-bg-subtle)', border: '1.5px solid var(--border-color)', borderRadius: '999px', overflow: 'hidden' }}>
               <div
                 style={{
-                  width: `${Math.min(100, (usage.imageCreditsUsed / Math.max(1, usage.imageLimit)) * 100)}%`,
+                  width: usage.imageLimit === null
+                    ? '100%'
+                    : `${Math.min(100, (usage.imageCreditsUsed / Math.max(1, usage.imageLimit)) * 100)}%`,
                   height: '100%',
-                  backgroundColor: usage.imageCreditsUsed >= usage.imageLimit ? '#EF4444' : 'var(--accent-yellow)',
+                  backgroundColor:
+                    usage.imageLimit !== null && usage.imageCreditsUsed >= usage.imageLimit
+                      ? '#EF4444'
+                      : 'var(--accent-yellow)',
                   transition: 'width 0.25s ease',
                 }}
               />
@@ -660,7 +667,7 @@ export default function SettingsPage() {
                     setUpgradeModal({
                       open: true,
                       title: 'Upgrade Your MakeAPost Plan',
-                      desc: 'Get up to 1,500 monthly image edits, 1,350 AI posts/month, Clean Exports, and Custom Brand Handles.',
+                      desc: 'Get Unlimited image edits, up to 5 AI posts per platform/day, BYOK Gemini key support, all 180+ backgrounds, and Custom Brand Handles.',
                     })
                   }
                   className="btn-brutal btn-primary"
@@ -1099,7 +1106,7 @@ export default function SettingsPage() {
           </div>
         </section>
 
-        {/* Card 5: Bring Your Own Gemini API Key (BYOK — Advanced Plan Only) */}
+        {/* Card 5: Bring Your Own Gemini API Key (BYOK — Pro & Advanced Plans) */}
         <section className={styles.cardSection}>
           <div className={styles.cardHeader}>
             <div className={styles.cardTitle}>
@@ -1107,15 +1114,15 @@ export default function SettingsPage() {
               <span>AI Engine &amp; Gemini API Key (BYOK)</span>
             </div>
             <div
-              className={`badge-brutal ${usage.planId === 'advanced' ? 'badge-yellow' : 'badge-blue'}`}
+              className={`badge-brutal ${usage.planId === 'pro' || usage.planId === 'advanced' ? 'badge-yellow' : 'badge-blue'}`}
               style={{ fontSize: '0.7rem', padding: '2px 8px' }}
             >
-              {usage.planId === 'advanced' ? 'ADVANCED UNLOCKED' : 'ADVANCED ONLY'}
+              {usage.planId === 'pro' || usage.planId === 'advanced' ? 'PRO / ADV UNLOCKED' : 'PRO & ADVANCED'}
             </div>
           </div>
 
           <p style={{ fontSize: '0.86rem', color: 'var(--muted)', margin: 0, lineHeight: 1.5 }}>
-            Developers and power users on the <strong>Advanced Plan</strong> can connect their own Google Gemini API key for a dedicated, faster generation lane—or switch back to MakeAPost&apos;s default platform key anytime. Only <strong>one key</strong> is active at a time.
+            Developers and creators on <strong>Pro &amp; Advanced Plans</strong> can connect their own Google Gemini API key for unlimited AI generations—or switch back to MakeAPost&apos;s default platform key anytime. Only <strong>one key</strong> is active at a time.
           </p>
 
           {/* 2-Way Mutually Exclusive Key Selector */}
@@ -1165,7 +1172,7 @@ export default function SettingsPage() {
               </span>
             </div>
 
-            {/* Option B: Custom Gemini API Key (Advanced Only) */}
+            {/* Option B: Custom Gemini API Key (Pro & Advanced) */}
             <div
               className="card-brutal"
               style={{
@@ -1178,16 +1185,16 @@ export default function SettingsPage() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px',
-                opacity: usage.planId === 'advanced' ? 1 : 0.78,
+                opacity: usage.planId === 'pro' || usage.planId === 'advanced' ? 1 : 0.78,
               }}
               onClick={async () => {
                 if (savingByok) return;
-                if (usage.planId !== 'advanced') {
+                if (usage.planId !== 'pro' && usage.planId !== 'advanced') {
                   setUpgradeModal({
                     open: true,
-                    title: 'Custom Gemini API Key Requires Advanced',
-                    desc: 'Bring your own Google Gemini API key for dedicated high-speed post generation on the Advanced Plan ($15/mo).',
-                    plansToShow: ['advanced'],
+                    title: 'Custom Gemini API Key Requires Pro or Advanced',
+                    desc: 'Bring your own Google Gemini API key for unlimited high-speed post generation on Pro ($7/mo) and Advanced ($15/mo).',
+                    plansToShow: ['pro', 'advanced'],
                   });
                   return;
                 }
@@ -1218,23 +1225,23 @@ export default function SettingsPage() {
                 <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.88rem' }}>
                   Use Custom Gemini API Key
                 </span>
-                {usage.planId !== 'advanced' ? (
+                {usage.planId !== 'pro' && usage.planId !== 'advanced' ? (
                   <span className="badge-brutal badge-yellow" style={{ fontSize: '0.6rem', padding: '1px 6px' }}>
                     <Lock size={10} />
-                    <span>ADVANCED</span>
+                    <span>PRO / ADV</span>
                   </span>
                 ) : (
                   byokMode === 'custom' && <Check size={16} />
                 )}
               </div>
               <span style={{ fontSize: '0.74rem', opacity: 0.85, lineHeight: 1.4 }}>
-                Dedicated fast lane using your own Google AI Studio key (bypass shared load).
+                Unlimited AI generations using your own Google AI Studio key (bypass shared load).
               </span>
             </div>
           </div>
 
-          {/* Custom Key Input & Status (Shown for Advanced users when Custom selected or saved) */}
-          {usage.planId === 'advanced' && (byokMode === 'custom' || byokHasSavedKey) && (
+          {/* Custom Key Input & Status (Shown for Pro & Advanced users when Custom selected or saved) */}
+          {(usage.planId === 'pro' || usage.planId === 'advanced') && (byokMode === 'custom' || byokHasSavedKey) && (
             <div
               style={{
                 padding: '14px',

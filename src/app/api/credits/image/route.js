@@ -48,7 +48,7 @@ export async function POST() {
     const planConfig = getPlanConfig(planId);
     const normalized = normalizeDailyCredits(userRow);
 
-    if (normalized.imageCreditsUsed >= planConfig.dailyImages) {
+    if (!planConfig.isUnlimitedImages && planConfig.dailyImages !== null && normalized.imageCreditsUsed >= planConfig.dailyImages) {
       return NextResponse.json(
         {
           error: `Daily image editing limit (${planConfig.dailyImages}/day) reached for your ${planConfig.name} plan.`,
@@ -88,7 +88,10 @@ export async function POST() {
       planId,
       imageCreditsUsed: nextCount,
       imageLimit: planConfig.dailyImages,
-      remaining: Math.max(0, planConfig.dailyImages - nextCount),
+      isUnlimitedImages: Boolean(planConfig.isUnlimitedImages),
+      remaining: planConfig.isUnlimitedImages || planConfig.dailyImages === null
+        ? null
+        : Math.max(0, planConfig.dailyImages - nextCount),
     });
   } catch (err) {
     console.error('Image credit endpoint error:', err);

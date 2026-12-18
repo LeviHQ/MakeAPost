@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient as createServerClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { getEffectivePlanId } from '@/lib/billing';
+import { getEffectivePlanId, getPlanConfig } from '@/lib/billing';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -37,7 +37,7 @@ export async function GET() {
     }
 
     const planId = getEffectivePlanId(userRow);
-    const canUseCustomKey = planId === 'advanced';
+    const canUseCustomKey = Boolean(getPlanConfig(planId).canCustomGeminiKey);
     const hasCustomKey = Boolean(userRow.custom_gemini_api_key?.trim());
 
     return NextResponse.json({
@@ -85,6 +85,7 @@ export async function POST(req) {
     }
 
     const planId = getEffectivePlanId(userRow);
+    const canUseCustomKey = Boolean(getPlanConfig(planId).canCustomGeminiKey);
 
     if (mode === 'default') {
       const updates = {
@@ -99,19 +100,19 @@ export async function POST(req) {
       const nextSavedKey = clearKey ? null : userRow.custom_gemini_api_key;
       return NextResponse.json({
         success: true,
-        canUseCustomKey: planId === 'advanced',
+        canUseCustomKey,
         useCustomGeminiKey: false,
         hasCustomKey: Boolean(nextSavedKey?.trim()),
         maskedKey: maskApiKey(nextSavedKey),
       });
     }
 
-    // mode === 'custom' (Strict Advanced Plan Gate)
-    if (planId !== 'advanced') {
+    // mode === 'custom' (Strict Pro & Advanced Plan Gate)
+    if (!canUseCustomKey) {
       return NextResponse.json(
         {
-          error: 'Custom Gemini API Key (BYOK) is exclusively available on the Advanced Plan ($15/mo).',
-          code: 'ADVANCED_REQUIRED',
+          error: 'Custom Gemini API Key (BYOK) is available on Pro ($7/mo) and Advanced ($15/mo) plans.',
+          code: 'PRO_OR_ADVANCED_REQUIRED',
         },
         { status: 403 }
       );

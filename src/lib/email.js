@@ -172,7 +172,7 @@ export async function sendWelcomeEmail({ to, name }) {
       intro:
         'Your MakeAPost account is active. You have been automatically enrolled in our monthly auto-renewing <strong>Free Plan</strong> — zero setup required.',
       bullets: [
-        '<strong>3 Image Edits / day</strong> with 10+ annotation tools, blur redaction &amp; studio frames',
+        '<strong>5 Image Edits / day</strong> with 60 studio backgrounds, 6 core tools &amp; Pixelate blur',
         '<strong>1 AI Post per platform / day</strong> across X, LinkedIn, and Reddit',
         '<strong>100% Zero-Storage Privacy:</strong> screenshots and drafts are never saved on our servers',
       ],
@@ -181,7 +181,7 @@ export async function sendWelcomeEmail({ to, name }) {
       footerNote:
         'You received this one-time welcome email because you signed in to MakeAPost (https://makeapost.site).',
     }),
-    text: `Hi ${displayName},\n\nWelcome to MakeAPost! Your Free Plan is active (3 image edits/day + 1 AI post per platform/day, auto-renewed monthly).\n\nOpen Studio: ${appUrl}/editor`,
+    text: `Hi ${displayName},\n\nWelcome to MakeAPost! Your Free Plan is active (5 image edits/day + 1 AI post per platform/day, auto-renewed monthly).\n\nOpen Studio: ${appUrl}/editor`,
   });
 }
 
@@ -191,9 +191,18 @@ export async function sendPlanUpgradedEmail({ to, name, planId, nextBillingDate 
   const displayName = name || 'Creator';
   const renewalStr = formatReadableDate(nextBillingDate);
 
+  const imageLimitLabel =
+    plan.isUnlimitedImages || plan.dailyImages === null
+      ? '<strong>Unlimited Image Edits</strong> (Zero daily cap)'
+      : `<strong>${plan.dailyImages} Image Edits / day</strong> (${plan.dailyImages * 30} / month)`;
+  const imageLimitText =
+    plan.isUnlimitedImages || plan.dailyImages === null
+      ? 'Unlimited Image Edits'
+      : `${plan.dailyImages} Image Edits/day`;
+
   const perks = [
-    `<strong>${plan.dailyImages} Image Edits / day</strong> (${plan.dailyImages * 30} / month)`,
-    `<strong>${plan.dailyAiPerPlatform} AI Posts per platform / day</strong> (${plan.dailyAiPerPlatform * 90} / month across X, LinkedIn &amp; Reddit)`,
+    imageLimitLabel,
+    `<strong>${plan.dailyAiPerPlatform} AI Posts per platform / day</strong> (+ Unlimited with BYOK)`,
     plan.canCustomWatermark
       ? '<strong>Custom Brand Handle + Clean Export</strong> unlocked in Account Settings'
       : '<strong>Hide Watermark (Clean Export)</strong> unlocked in Account Settings',
@@ -216,7 +225,7 @@ export async function sendPlanUpgradedEmail({ to, name, planId, nextBillingDate 
       footerNote:
         'Billing confirmation from MakeAPost (https://makeapost.site). Payments are securely processed by Dodo Payments.',
     }),
-    text: `Hi ${displayName},\n\nYour MakeAPost ${plan.name} Plan ($${plan.priceMonthly}/mo) is now active!\n- ${plan.dailyImages} Image Edits/day\n- ${plan.dailyAiPerPlatform} AI Posts per platform/day\n${renewalStr ? `Next Renewal: ${renewalStr}\n` : ''}\nManage settings: ${appUrl}/settings`,
+    text: `Hi ${displayName},\n\nYour MakeAPost ${plan.name} Plan ($${plan.priceMonthly}/mo) is now active!\n- ${imageLimitText}\n- ${plan.dailyAiPerPlatform} AI Posts per platform/day (+ Unlimited with BYOK)\n${renewalStr ? `Next Renewal: ${renewalStr}\n` : ''}\nManage settings: ${appUrl}/settings`,
   });
 }
 
@@ -228,7 +237,7 @@ export async function sendSubscriptionRenewedEmail({ to, name, planId, nextBilli
 
   const bullets = [
     `<strong>Plan:</strong> ${escapeHtml(plan.name)} ($${plan.priceMonthly}/mo)`,
-    `<strong>Daily Quotas:</strong> ${plan.dailyImages} Image Edits &amp; ${plan.dailyAiPerPlatform} AI Posts / platform`,
+    `<strong>Daily Quotas:</strong> ${plan.isUnlimitedImages || plan.dailyImages === null ? 'Unlimited' : plan.dailyImages} Image Edits &amp; ${plan.dailyAiPerPlatform} AI Posts / platform`,
   ];
   if (renewalStr) {
     bullets.push(`<strong>Next Billing Date:</strong> ${escapeHtml(renewalStr)}`);
@@ -266,7 +275,7 @@ export async function sendPaymentIssueEmail({ to, name, eventType, planId }) {
       title: isExpired ? 'Your Paid Subscription Ended' : 'Payment Needs Attention',
       greeting: `Hi ${displayName},`,
       intro: isExpired
-        ? `Your ${escapeHtml(planLabel)} subscription could not be renewed, so your account has been moved back to the <strong>Free Plan</strong> (3 image edits/day + 1 AI post/platform/day).`
+        ? `Your ${escapeHtml(planLabel)} subscription could not be renewed, so your account has been moved back to the <strong>Free Plan</strong> (5 image edits/day + 1 AI post/platform/day).`
         : `We couldn't complete your latest ${escapeHtml(planLabel)} subscription payment, so your plan is currently <strong>on hold</strong>.`,
       bullets: [
         'All your account settings remain safe.',

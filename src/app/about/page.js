@@ -197,24 +197,27 @@ export default function AboutPage() {
               <span className={styles.listBullet} />
               <span>
                 <strong>Free Plan ($0/mo):</strong> Automatically activated on first Google Sign-In
-                (auto-renewed monthly). Includes 3 image edits/day, 1 AI post per platform/day, and
-                the default MakeAPost watermark badge.
+                (auto-renewed monthly). Includes 5 image edits/day, 1 AI post per platform/day, 60
+                studio backgrounds (10 per category), 6 core annotation tools, Pixelate blur, 1 saved
+                Brand Kit, and the default MakeAPost watermark badge.
               </span>
             </li>
             <li className={styles.listItem}>
               <span className={styles.listBullet} />
               <span>
-                <strong>Pro Plan ($7/mo):</strong> 30 image edits/day (900/month), 10 AI posts per
-                platform/day (900/month), and Hide Watermark for clean unbranded exports.
+                <strong>Pro Plan ($7/mo):</strong> Unlimited image edits, 3 AI posts per
+                platform/day (plus Unlimited AI with BYOK), 150 backgrounds (25 per category), all 10
+                annotation tools, Custom Sticker Builder, Frosted &amp; Pixelate blur, 3 Brand Kits,
+                and Hide Watermark for clean unbranded exports.
               </span>
             </li>
             <li className={styles.listItem}>
               <span className={styles.listBullet} />
               <span>
-                <strong>Advanced Plan ($15/mo):</strong> 50 image edits/day (1,500/month), 15 AI
-                posts per platform/day (1,350/month), Hide Watermark, Custom Brand Handle
-                (<code>@handle</code> or domain badge), and Bring Your Own Gemini API Key (BYOK)
-                for a dedicated fast generation lane.
+                <strong>Advanced Plan ($15/mo):</strong> Unlimited image edits, 5 AI posts per
+                platform/day (plus Unlimited AI with BYOK), all 180+ backgrounds (30 per category),
+                5 Brand Kits with Auto-Apply, Custom Brand Handle (<code>@handle</code> or domain
+                badge), and priority BYOK support.
               </span>
             </li>
           </ul>

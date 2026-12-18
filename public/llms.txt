@@ -7,9 +7,9 @@
 - **Founder & Operator:** Adarsh Jayprakash Mishra (India)
 - **Contact Email:** adarshmishra70931@gmail.com
 - **Pricing:**
-  - **Free ($0/mo, auto-renewed monthly on Google Sign-In):** 3 image edits/day, 1 AI post per platform/day (X, LinkedIn, Reddit), default MakeAPost watermark.
-  - **Pro ($7/mo):** 30 image edits/day (900/mo), 10 AI posts per platform/day (900/mo), Hide Watermark (Clean Export).
-  - **Advanced ($15/mo):** 50 image edits/day (1,500/mo), 15 AI posts per platform/day (1,350/mo), Hide Watermark + Custom Brand Handle + Custom Gemini API Key (BYOK).
+  - **Free ($0/mo, auto-renewed monthly on Google Sign-In):** 5 image edits/day, 1 AI post per platform/day (X, LinkedIn, Reddit), 60 backgrounds (10/category), 6 core tools, Pixelate blur, 1 Brand Kit, default MakeAPost watermark.
+  - **Pro ($7/mo):** Unlimited image edits, 3 AI posts per platform/day (+ Unlimited with BYOK), 150 backgrounds (25/category), all 10 tools, Custom Stickers, Frosted & Pixelate blur, 3 Brand Kits, Hide Watermark, and Custom Gemini API Key (BYOK).
+  - **Advanced ($15/mo):** Unlimited image edits, 5 AI posts per platform/day (+ Unlimited with BYOK), all 180+ backgrounds (30/category), 5 Brand Kits + Auto-Apply, Custom Brand Handle, and Custom Gemini API Key (BYOK).
 - **Sample Mode:** Built-in Code Snippet Sample and SaaS Analytics Sample use 0 image credits and 0 AI credits for unlimited free testing.
 - **Privacy Architecture:** 100% client-side HTML5 Canvas editing; zero screenshots and zero generated post drafts are stored in any database.
 - **Social Sharing:** Zero-token native web intents + device clipboard PNG copy (never asks for X, LinkedIn, or Reddit passwords or OAuth tokens).

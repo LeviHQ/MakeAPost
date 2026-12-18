@@ -10,7 +10,7 @@ MakeAPost uses **Resend** (`https://api.resend.com/emails`) for strictly transac
 1. **One-Time Welcome Email (`src/app/auth/callback/route.js`)**
    - Triggered on first Google OAuth sign-in when `public.users.welcome_email_sent === false`.
    - Marks `welcome_email_sent = true` after Resend accepts the message (`supabase/email.sql`).
-   - Explains the auto-enrolled monthly Free Plan (`3 image edits/day` + `1 AI post per platform/day`).
+   - Explains the auto-enrolled monthly Free Plan (`5 image edits/day` + `1 AI post per platform/day`).
 
 2. **Billing & Subscription Lifecycle (`src/app/api/billing/webhook/route.js`)**
    - `subscription.active`: Sends `sendPlanUpgradedEmail` with Pro/Advanced daily limits, watermark perks, and next renewal date.

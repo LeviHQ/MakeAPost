@@ -87,8 +87,8 @@ const CATEGORY_PLAYBOOKS = {
       {
         heading: 'Matching Plans & Branding to Your Growth Stage',
         paragraphs: [
-          'Every Google Sign-In automatically starts on MakeAPost’s monthly auto-renewing Free Plan (3 image edits/day + 1 AI post per platform/day across X, LinkedIn, and Reddit), plus unlimited 0-credit Sample Mode testing using our built-in Code Snippet and SaaS Analytics samples.',
-          'As your shipping cadence grows, Pro ($7/mo) unlocks 30 daily edits, 10 AI posts per platform/day, and Hide Watermark for clean exports, while Advanced ($15/mo) unlocks 50 daily edits, 15 AI posts per platform/day, Custom Brand Handle (@you or your domain), and Bring Your Own Gemini API Key (BYOK).',
+          'Every Google Sign-In automatically starts on MakeAPost’s monthly auto-renewing Free Plan (5 image edits/day + 1 AI post per platform/day across X, LinkedIn, and Reddit), plus unlimited 0-credit Sample Mode testing using our built-in Code Snippet and SaaS Analytics samples.',
+          'As your shipping cadence grows, Pro ($7/mo) unlocks Unlimited image edits, 3 AI posts per platform/day, 150 backgrounds, all 10 tools, Custom Stickers, Frosted Blur, 3 Brand Kits, Hide Watermark, and BYOK, while Advanced ($15/mo) unlocks Unlimited image edits, 5 AI posts per platform/day, all 180+ backgrounds, 5 Brand Kits + Auto-Apply, Custom Brand Handle (@you or your domain), and BYOK.',
         ],
       },
     ],
@@ -122,7 +122,7 @@ const CATEGORY_PLAYBOOKS = {
         heading: 'Database Isolation, BYOK Security & Data Deletion Rights',
         paragraphs: [
           'Supabase PostgreSQL stores only minimal operational account metadata: Google OAuth profile, Light/Dark theme, watermark preference, daily credit counters, and Dodo Payments subscription status—protected by Row Level Security (RLS) and tamper-proof SQL triggers (`prevent_user_plan_tampering`).',
-          'For Advanced Plan developers using Bring Your Own Gemini API Key (BYOK), keys are stored server-side, never returned in full to the browser (masked as `AIza••••1234` or `AQ.••••`), and isolated strictly so only one key runs per request. Under GDPR, CCPA, and India DPDP, you can revoke Google OAuth anytime or request full account erasure within 48 hours via /contact.',
+          'For Pro & Advanced Plan creators using Bring Your Own Gemini API Key (BYOK), keys are stored server-side, never returned in full to the browser (masked as `AIza••••1234` or `AQ.••••`), and isolated strictly so only one key runs per request. Under GDPR, CCPA, and India DPDP, you can revoke Google OAuth anytime or request full account erasure within 48 hours via /contact.',
         ],
       },
     ],
@@ -156,7 +156,7 @@ const CATEGORY_PLAYBOOKS = {
         heading: 'Power Features: PWA, Single-Platform Credits & BYOK Fast Lane',
         paragraphs: [
           'Install MakeAPost as a standalone Progressive Web App (PWA) on desktop or mobile for instant launch, responsive Canvas/Controls tabs, and native mobile Share Sheet support. On mobile viewports, Studio previews default cleanly to the 30% Controls tab for fast adjustments.',
-          'Advanced Plan creators can also enable Custom Gemini API Key (BYOK) in /settings to route generations through their own Google AI Studio key—bypassing shared platform load—and switch back to the Default Platform Key anytime in one click.',
+          'Pro & Advanced Plan creators can also enable Custom Gemini API Key (BYOK) in /settings to route unlimited AI generations through their own Google AI Studio key—bypassing shared platform load—and switch back to the Default Platform Key anytime in one click.',
         ],
       },
     ],
@@ -168,7 +168,7 @@ const CATEGORY_PLAYBOOKS = {
     extraFaqs: [
       {
         q: 'Can I switch between Default Platform Key and my Custom Gemini Key anytime?',
-        a: 'Yes! Advanced Plan users can toggle between Use Default Platform Key and Use Custom Gemini API Key in Account Settings (/settings); only one key is active at a time.',
+        a: 'Yes! Pro and Advanced Plan users can toggle between Use Default Platform Key and Use Custom Gemini API Key in Account Settings (/settings); only one key is active at a time.',
       },
       {
         q: 'Does MakeAPost work on mobile browsers?',

@@ -25,10 +25,10 @@ MakeAPost eliminates switching between screenshot beautifiers, AI writing tabs, 
 - **Per-Platform Control:** Generate for X (`<260` chars with live `280` char counter), LinkedIn, and Reddit selectively or on-demand. Exhausted platforms lock cleanly with an upgrade prompt.
 - **Zero-Token 1-Click Social Publishing:** Auto-copies your framed HD PNG to clipboard and launches the native X, LinkedIn, or Reddit composer with generated copy pre-filled (plus Web Share API on mobile).
 
-### 3. Plans, Dodo Payments Billing & Advanced BYOK
-- **Free Plan (`$0/mo`, auto-renewed monthly on Google Sign-In):** 3 image edits/day, 1 AI post per platform/day, default `made with makeapost.site` watermark.
-- **Pro Plan (`$7/mo`):** 30 image edits/day (`900/mo`), 10 AI posts per platform/day (`900/mo`), **Hide Watermark** (clean exports).
-- **Advanced Plan (`$15/mo`):** 50 image edits/day (`1,500/mo`), 15 AI posts per platform/day (`1,350/mo`), Hide Watermark + **Custom Brand Handle** (`@handle` or domain) + **Bring Your Own Gemini API Key (BYOK)** in `/settings` (mutually exclusive toggle between Default Platform Key and masked Custom Key).
+### 3. Plans, Dodo Payments Billing & BYOK (Pro + Advanced)
+- **Free Plan (`$0/mo`, auto-renewed monthly on Google Sign-In):** 5 image edits/day, 1 AI post per platform/day, 60 starter backgrounds (10/category), 6 core annotation tools, Pixelate blur, 6 example stickers, 1 Brand Kit, default `made with makeapost.site` watermark.
+- **Pro Plan (`$7/mo`):** **Unlimited** image edits, 3 AI posts per platform/day (+ Unlimited AI with BYOK), 150 backgrounds (25/category), all 10 annotation tools, Custom Sticker Builder, Frosted & Pixelate blur, 3 Brand Kits, **Hide Watermark**, and **Bring Your Own Gemini API Key (BYOK)**.
+- **Advanced Plan (`$15/mo`):** **Unlimited** image edits, 5 AI posts per platform/day (+ Unlimited AI with BYOK), all 180+ backgrounds (30/category), **5 Brand Kits + Auto-Apply**, **Custom Brand Handle** (`@handle` or domain), and **BYOK** in `/settings`.
 - **Dodo Payments Integration:** Hosted checkout (`/api/billing/checkout`), Standard Webhooks verification (`/api/billing/webhook`), and Launch/New Year `GET50` 50% OFF promo banner for Free & Pro users.
 
 ### 4. Transactional Emails (Resend) & Contact Form

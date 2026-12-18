@@ -114,7 +114,7 @@ export async function GET() {
     }
 
     let byokRow = null;
-    if (planId === 'advanced') {
+    if (planConfig.canCustomGeminiKey) {
       try {
         const admin = createAdminClient();
         const { data: keyData } = await admin
@@ -128,7 +128,7 @@ export async function GET() {
 
     const hasCustomGeminiKey = Boolean(byokRow?.custom_gemini_api_key?.trim());
     const useCustomGeminiKey =
-      planId === 'advanced' && Boolean(byokRow?.use_custom_gemini_key) && hasCustomGeminiKey;
+      planConfig.canCustomGeminiKey && Boolean(byokRow?.use_custom_gemini_key) && hasCustomGeminiKey;
 
     return NextResponse.json({
       authenticated: true,
@@ -145,6 +145,7 @@ export async function GET() {
       hasCustomGeminiKey,
       imageCreditsUsed: normalized.imageCreditsUsed,
       imageLimit: planConfig.dailyImages,
+      isUnlimitedImages: Boolean(planConfig.isUnlimitedImages),
       aiCreditsUsed: normalized.aiCreditsUsed,
       aiLimitPerPlatform: planConfig.dailyAiPerPlatform,
     });

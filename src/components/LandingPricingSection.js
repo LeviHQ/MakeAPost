@@ -174,7 +174,7 @@ export default function LandingPricingSection() {
               $0<span className={styles.pricingPeriod}>/month</span>
             </div>
             <div className={styles.pricingMonthlyPill}>
-              90 Edits + 90 AI Posts / mo
+              5 Edits/day • 1 AI/platform/day
             </div>
             {isAuthenticated && planId === 'free' && cycleDates.end && (
               <div className={styles.pricingCycleNote}>
@@ -188,13 +188,25 @@ export default function LandingPricingSection() {
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>90 Image Edits / month</strong> (3 edits / day)
+                <strong>5 Image Edits / day</strong> (150 edits / month)
               </span>
             </li>
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>90 AI Posts / month</strong> (1 / platform / day across X, LinkedIn &amp; Reddit)
+                <strong>1 AI Post / platform / day</strong> (X, LinkedIn &amp; Reddit)
+              </span>
+            </li>
+            <li>
+              <Check size={16} className={styles.privacyIconYes} />
+              <span>
+                <strong>60 Studio Backgrounds</strong> (10 per category) + 6 Core Tools
+              </span>
+            </li>
+            <li>
+              <Check size={16} className={styles.privacyIconYes} />
+              <span>
+                <strong>1 Saved Brand Kit</strong> • Pixelate Blur • 6 Fixed Stickers
               </span>
             </li>
             <li>
@@ -251,7 +263,7 @@ export default function LandingPricingSection() {
               $7<span className={styles.pricingPeriod}>/month</span>
             </div>
             <div className={styles.pricingMonthlyPill}>
-              900 Edits + 900 AI Posts / mo
+              Unlimited Edits • 3 AI/platform/day + BYOK
             </div>
           </div>
 
@@ -259,19 +271,31 @@ export default function LandingPricingSection() {
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>900 Image Edits / month</strong> (30 edits / day)
+                <strong>Unlimited Image Edits</strong> (Zero daily cap)
               </span>
             </li>
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>900 AI Posts / month</strong> (10 / platform / day across X, LinkedIn &amp; Reddit)
+                <strong>3 AI Posts / platform / day</strong> (or Unlimited with BYOK)
               </span>
             </li>
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>Hide Watermark</strong> (Clean unbranded HD PNG exports)
+                <strong>150 Backgrounds</strong> (25/category) + All 10 Annotation Tools
+              </span>
+            </li>
+            <li>
+              <Check size={16} className={styles.privacyIconYes} />
+              <span>
+                <strong>Custom Stickers</strong> + Frosted &amp; Pixelate Blur + <strong>3 Brand Kits</strong>
+              </span>
+            </li>
+            <li>
+              <Check size={16} className={styles.privacyIconYes} />
+              <span>
+                <strong>Hide Watermark</strong> + Custom Gemini API Key (BYOK)
               </span>
             </li>
           </ul>
@@ -331,7 +355,7 @@ export default function LandingPricingSection() {
               $15<span className={styles.pricingPeriod}>/month</span>
             </div>
             <div className={styles.pricingMonthlyPill}>
-              1,500 Edits + 1,350 AI Posts / mo
+              Unlimited Edits • 5 AI/platform/day + BYOK
             </div>
           </div>
 
@@ -339,25 +363,31 @@ export default function LandingPricingSection() {
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>1,500 Image Edits / month</strong> (50 edits / day)
+                <strong>Unlimited Image Edits</strong> + <strong>5 AI Posts / platform / day</strong>
               </span>
             </li>
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>1,350 AI Posts / month</strong> (15 / platform / day across X, LinkedIn &amp; Reddit)
+                <strong>All 180+ Backgrounds</strong> (Full 30/category unlocked)
               </span>
             </li>
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>Custom Brand Handle</strong> (@you / domain) + Clean Export
+                <strong>All 10 Tools</strong> + Custom Stickers + Frosted &amp; Pixelate Blur
               </span>
             </li>
             <li>
               <Check size={16} className={styles.privacyIconYes} />
               <span>
-                <strong>Custom Gemini API Key (BYOK)</strong> — Dedicated fast lane
+                <strong>5 Saved Brand Kits + Auto-Apply</strong> on new screenshots
+              </span>
+            </li>
+            <li>
+              <Check size={16} className={styles.privacyIconYes} />
+              <span>
+                <strong>Custom Brand Handle</strong> (@you / domain) + <strong>BYOK Unlimited AI</strong>
               </span>
             </li>
           </ul>
@@ -390,6 +420,96 @@ export default function LandingPricingSection() {
               </button>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Full 3-Plan Feature Comparison Table */}
+      <div
+        className="card-brutal"
+        style={{
+          marginTop: '28px',
+          backgroundColor: 'var(--surface)',
+          overflow: 'hidden',
+          padding: 0,
+        }}
+      >
+        <div
+          style={{
+            padding: '16px 20px',
+            borderBottom: 'var(--border)',
+            backgroundColor: 'var(--card-bg-subtle)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '8px',
+          }}
+        >
+          <div>
+            <h3 style={{ margin: 0, fontFamily: 'var(--font-heading)', fontSize: '1.08rem', fontWeight: 800 }}>
+              Complete Plan Comparison
+            </h3>
+            <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>
+              Transparent limits built for speed, reliability, and zero hidden charges.
+            </p>
+          </div>
+          <span className="badge-brutal badge-yellow" style={{ fontSize: '0.68rem' }}>
+            NO AUTO-SURPRISES
+          </span>
+        </div>
+
+        <div style={{ overflowX: 'auto' }}>
+          <table
+            style={{
+              width: '100%',
+              minWidth: '640px',
+              borderCollapse: 'collapse',
+              fontSize: '0.84rem',
+              textAlign: 'left',
+            }}
+          >
+            <thead>
+              <tr style={{ borderBottom: 'var(--border)', backgroundColor: 'var(--bg-secondary)' }}>
+                <th style={{ padding: '12px 16px', fontWeight: 800, fontFamily: 'var(--font-heading)' }}>Feature</th>
+                <th style={{ padding: '12px 16px', fontWeight: 800, fontFamily: 'var(--font-heading)' }}>Free ($0/mo)</th>
+                <th style={{ padding: '12px 16px', fontWeight: 800, fontFamily: 'var(--font-heading)', backgroundColor: 'rgba(56, 189, 248, 0.14)' }}>
+                  Pro ($7/mo)
+                </th>
+                <th style={{ padding: '12px 16px', fontWeight: 800, fontFamily: 'var(--font-heading)', backgroundColor: 'rgba(255, 217, 61, 0.22)' }}>
+                  Advanced ($15/mo)
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Daily Image Edits', '5 / day', 'Unlimited', 'Unlimited'],
+                ['AI Posts (Platform Key)', '1 / platform / day', '3 / platform / day', '5 / platform / day'],
+                ['Custom Gemini API Key (BYOK)', 'Not included', 'Included (Unlimited AI)', 'Included (Unlimited AI)'],
+                ['Studio Backgrounds (180+)', '10 / category (60 total)', '25 / category (150 total)', 'All 30 / category (180+ total)'],
+                ['Annotation Tools', '6 Core Tools', 'All 10 Tools', 'All 10 Tools'],
+                ['Blur Redaction Style', 'Pixelate Only', 'Pixelate + Frosted', 'Pixelate + Frosted'],
+                ['Launch Stickers', '6 Fixed Examples', 'Fixed + Custom Builder', 'Fixed + Custom Builder'],
+                ['Saved Brand Kits', '1 Kit', '3 Kits', '5 Kits + Auto-Apply'],
+                ['Export Watermark', 'Default makeapost.site', 'Hide Watermark', 'Custom Brand Handle (@you)'],
+              ].map(([label, freeVal, proVal, advVal], idx) => (
+                <tr
+                  key={label}
+                  style={{
+                    borderBottom: idx < 8 ? '1px solid var(--border-color)' : 'none',
+                  }}
+                >
+                  <td style={{ padding: '11px 16px', fontWeight: 700, color: 'var(--ink)' }}>{label}</td>
+                  <td style={{ padding: '11px 16px', color: 'var(--muted)' }}>{freeVal}</td>
+                  <td style={{ padding: '11px 16px', fontWeight: 700, backgroundColor: 'rgba(56, 189, 248, 0.06)' }}>
+                    {proVal}
+                  </td>
+                  <td style={{ padding: '11px 16px', fontWeight: 800, backgroundColor: 'rgba(255, 217, 61, 0.10)' }}>
+                    {advVal}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
