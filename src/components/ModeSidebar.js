@@ -710,11 +710,11 @@ export default function ModeSidebar({
                       border: '2px solid var(--border-color)',
                       boxShadow: '2px 2px 0px var(--shadow-color)',
                     }}
-                    title={`Browse ${AURA_BACKGROUND_PRESETS.length} Studio Art, Liquid, Neon & Classic backgrounds`}
+                    title={`Browse ${AURA_BACKGROUND_PRESETS.length} Liquid, Classic, Holographic, Cyber Grid, Glass Prisms & Retro Halftone backgrounds`}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <Sparkles size={14} />
-                      <span>Show More ({AURA_BACKGROUND_PRESETS.length} Studio &amp; Art)</span>
+                      <span>Show More ({AURA_BACKGROUND_PRESETS.length} Backgrounds)</span>
                     </span>
                     <ArrowRight size={14} />
                   </button>
@@ -1042,10 +1042,10 @@ export default function ModeSidebar({
                     id="bg-studio-modal-title"
                     style={{ margin: 0, fontSize: '1.02rem', fontWeight: 800, color: 'var(--ink)' }}
                   >
-                    Studio Art, Liquid &amp; Aura Backgrounds
+                    Studio Background Gallery
                   </h3>
                   <span style={{ fontSize: '0.72rem', color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
-                    {AURA_BACKGROUND_PRESETS.length} studio-grade liquid, mesh &amp; cyber presets
+                    {AURA_BACKGROUND_PRESETS.length} vector-rendered presets across 6 curated categories
                   </span>
                 </div>
               </div>
@@ -1082,7 +1082,7 @@ export default function ModeSidebar({
                 borderBottom: '2px solid var(--border-color)',
               }}
             >
-              {['All', 'Liquid', 'Studio Art', 'Neon Dark', 'AI Studio', 'Mesh Aura', 'Pastel & Light', 'Classic Gradients'].map((cat) => {
+              {['All', 'Liquid', 'Classic Gradients', 'Holographic', 'Cyber Grid', 'Glass Prisms', 'Retro Halftone'].map((cat) => {
                 const isActive = bgCategory === cat;
                 return (
                   <button

@@ -241,7 +241,7 @@ export default async function AlternativeComparisonPage({ params }) {
             Try MakeAPost Free (No Credit Card Required)
           </h3>
           <p style={{ fontSize: '0.88rem', margin: '0 0 14px 0', color: 'var(--text-secondary)' }}>
-            Test framing, blur redaction, 80+ Liquid, Studio Art &amp; Neon backgrounds, and AI post generation in one tab.
+            Test framing, blur redaction, 180+ Liquid, Holographic, Cyber Grid &amp; Classic backgrounds, and AI post generation in one tab.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
             <Link href="/editor" className="btn-brutal btn-primary" style={{ fontSize: '0.84rem', padding: '8px 16px', gap: '6px' }}>

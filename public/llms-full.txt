@@ -13,7 +13,7 @@ MakeAPost eliminates switching between screenshot beautifiers (such as Shots.so,
    - Paste screenshots directly with `Ctrl+V`, drag-and-drop, or load 0-credit Sample images (`Code Snippet Sample`, `SaaS Analytics Sample`).
    - Aspect ratios: `auto`, `16:9`, `1:1`, `4:5`, `9:16`.
    - Window frames: macOS, Dark macOS, Browser, Minimal, None.
-   - 80+ Studio & Liquid Backgrounds: Liquid (31), Classic Gradients (20), Studio Art (15), Neon Dark (4), AI Studio (4), Mesh Aura (3), and Pastel & Light (4), plus 6 front curated gradients and custom solid/transparent canvas options.
+   - 180+ Studio Backgrounds across 6 Categories (30 each): Liquid, Classic Gradients, Holographic, Cyber Grid, Glass Prisms, and Retro Halftone, plus 6 front curated gradients and custom solid/transparent canvas options.
    - 10-Tool Annotation Suite: Pointer, Box, Circle, Arrow, Text, Blur/Redaction (hide API keys, emails, MRR figures), 2x Zoom Loupe, Highlighter, Spotlight Focus, and Step Badges (`1, 2, 3`).
    - Interactive 2-finger pinch-to-zoom, pan mode, undo/redo, and HD PNG download / clipboard copy.
 

@@ -206,11 +206,11 @@ export const BLOG_POSTS = [
     faqs: [
       {
         q: 'How many dark and studio backgrounds are in MakeAPost?',
-        a: 'MakeAPost includes 80+ vector-rendered backgrounds across Liquid (31), Classic Gradients (20), Studio Art (15), Neon Dark (4), AI Studio (4), Mesh Aura (3), and Pastel & Light (4), plus 6 front studio gradients and custom solid colors.',
+        a: 'MakeAPost includes 180 vector-rendered backgrounds across 6 categories (30 each): Liquid, Classic Gradients, Holographic, Cyber Grid, Glass Prisms, and Retro Halftone, plus 6 front studio gradients and custom solid colors.',
       },
       {
         q: 'Are all studio & liquid backgrounds free to use?',
-        a: 'Yes, all 80+ Studio, Liquid, Neon & Classic backgrounds are available directly inside the editor.',
+        a: 'Yes, all 180+ Liquid, Holographic, Cyber Grid, Glass Prisms, Retro Halftone & Classic backgrounds are available directly inside the editor.',
       },
     ],
     relatedSlugs: ['mac-window-frames-vs-clean-cards', 'ship-and-launch-feature-update-checklist'],
