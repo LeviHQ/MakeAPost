@@ -32,8 +32,8 @@ function hitTestAnnotation(pt, ann) {
     return (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1.25;
   }
   if (ann.type === 'text') {
-    const estW = Math.max(60, (ann.text || '').length * 9 + 24);
-    return pt.x >= ann.x - 4 && pt.x <= ann.x + estW && pt.y >= ann.y - 4 && pt.y <= ann.y + 32;
+    const estW = Math.max(72, (ann.text || '').length * 12 + 28);
+    return pt.x >= ann.x - 10 && pt.x <= ann.x + estW + 10 && pt.y >= ann.y - 10 && pt.y <= ann.y + 38;
   }
   const bx = Math.min(ann.x, ann.x + ann.w);
   const by = Math.min(ann.y, ann.y + ann.h);
@@ -138,6 +138,7 @@ export default function CanvasEditor({
   ambientGlow = false,
   canvasBorder = 'none',
   verticalAlign = 'center',
+  blurStyle = 'pixelate',
   watermark = 'made with makeapost.app',
   activeTool = 'select',
   annotationColor = '#EF4444',
@@ -647,7 +648,6 @@ export default function CanvasEditor({
       ctx.save();
 
       if (ann.type === 'blur') {
-        // True Pixelation Redaction
         const bx = Math.min(ann.x, ann.x + ann.w);
         const by = Math.min(ann.y, ann.y + ann.h);
         const bw = Math.abs(ann.w);
@@ -655,19 +655,34 @@ export default function CanvasEditor({
 
         if (bw > 2 && bh > 2) {
           try {
-            const blockSize = Math.max(6, Math.floor(Math.min(bw, bh) / 6));
-            const smallW = Math.max(1, Math.floor(bw / blockSize));
-            const smallH = Math.max(1, Math.floor(bh / blockSize));
+            if (blurStyle === 'frosted') {
+              const offCanvas = document.createElement('canvas');
+              offCanvas.width = Math.max(1, Math.round(bw * scale));
+              offCanvas.height = Math.max(1, Math.round(bh * scale));
+              const offCtx = offCanvas.getContext('2d');
+              if (offCtx) {
+                offCtx.filter = 'blur(10px)';
+                offCtx.drawImage(canvas, bx * scale, by * scale, bw * scale, bh * scale, 0, 0, offCanvas.width, offCanvas.height);
+                ctx.drawImage(offCanvas, 0, 0, offCanvas.width, offCanvas.height, bx, by, bw, bh);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+                ctx.fillRect(bx, by, bw, bh);
+              }
+            } else {
+              // True Pixelation Redaction
+              const blockSize = Math.max(6, Math.floor(Math.min(bw, bh) / 6));
+              const smallW = Math.max(1, Math.floor(bw / blockSize));
+              const smallH = Math.max(1, Math.floor(bh / blockSize));
 
-            const offCanvas = document.createElement('canvas');
-            offCanvas.width = smallW;
-            offCanvas.height = smallH;
-            const offCtx = offCanvas.getContext('2d');
-            if (offCtx) {
-              offCtx.drawImage(canvas, bx * scale, by * scale, bw * scale, bh * scale, 0, 0, smallW, smallH);
-              ctx.imageSmoothingEnabled = false;
-              ctx.drawImage(offCanvas, 0, 0, smallW, smallH, bx, by, bw, bh);
-              ctx.imageSmoothingEnabled = true;
+              const offCanvas = document.createElement('canvas');
+              offCanvas.width = smallW;
+              offCanvas.height = smallH;
+              const offCtx = offCanvas.getContext('2d');
+              if (offCtx) {
+                offCtx.drawImage(canvas, bx * scale, by * scale, bw * scale, bh * scale, 0, 0, smallW, smallH);
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(offCanvas, 0, 0, smallW, smallH, bx, by, bw, bh);
+                ctx.imageSmoothingEnabled = true;
+              }
             }
           } catch {
             ctx.fillStyle = 'rgba(9, 9, 11, 0.85)';
@@ -1001,6 +1016,7 @@ export default function CanvasEditor({
     ambientGlow,
     canvasBorder,
     verticalAlign,
+    blurStyle,
     watermark,
     annotations,
     currentShape,
@@ -1013,24 +1029,40 @@ export default function CanvasEditor({
     renderCanvas();
   }, [renderCanvas]);
 
-  // 3. Mouse & Touch Annotation Coordinate Math with Inverse Tilt Support
+  // 3. Mouse & Touch Annotation Coordinate Math with object-fit:contain & Inverse Tilt Support
   const getCanvasPoint = (e) => {
     const canvas = canvasRef?.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
     const touch = e.touches?.[0] || e.changedTouches?.[0];
     const clientX = e.clientX ?? touch?.clientX ?? 0;
     const clientY = e.clientY ?? touch?.clientY ?? 0;
-    const scaleX = parseFloat(canvas.style.width) / rect.width;
-    const scaleY = parseFloat(canvas.style.height) / rect.height;
 
-    let x = (clientX - rect.left) * scaleX;
-    let y = (clientY - rect.top) * scaleY;
+    const logicalW = parseFloat(canvas.style.width) || canvas.width;
+    const logicalH = parseFloat(canvas.style.height) || canvas.height;
+    const boxRatio = rect.width / rect.height;
+    const imgRatio = logicalW / logicalH;
+
+    let renderW = rect.width;
+    let renderH = rect.height;
+    let offsetX = 0;
+    let offsetY = 0;
+    if (imgRatio > boxRatio) {
+      renderH = rect.width / imgRatio;
+      offsetY = (rect.height - renderH) / 2;
+    } else {
+      renderW = rect.height * imgRatio;
+      offsetX = (rect.width - renderW) / 2;
+    }
+
+    let x = ((clientX - rect.left) - offsetX) * (logicalW / renderW);
+    let y = ((clientY - rect.top) - offsetY) * (logicalH / renderH);
 
     // If canvas has tilt rotation, apply inverse rotation to point
     if (tilt !== 0) {
-      const centerX = parseFloat(canvas.style.width) / 2;
-      const centerY = parseFloat(canvas.style.height) / 2;
+      const centerX = logicalW / 2;
+      const centerY = logicalH / 2;
       const rad = (-tilt * Math.PI) / 180;
       const cos = Math.cos(rad);
       const sin = Math.sin(rad);
@@ -1097,8 +1129,8 @@ export default function CanvasEditor({
     const pt = getCanvasPoint(e);
     const now = Date.now();
     const isDoubleClick =
-      now - lastClickRef.current.time < 350 &&
-      Math.hypot(e.clientX - lastClickRef.current.x, e.clientY - lastClickRef.current.y) < 12;
+      now - lastClickRef.current.time < 480 &&
+      Math.hypot(e.clientX - lastClickRef.current.x, e.clientY - lastClickRef.current.y) < 18;
     lastClickRef.current = { time: now, x: e.clientX, y: e.clientY };
 
     const clicked = findTopAnnotationAt(pt, annotations);
@@ -1131,6 +1163,19 @@ export default function CanvasEditor({
       if (isDoubleClick) {
         showMoveHint('Selected — drag to reposition');
       }
+      return;
+    }
+
+    // Clicking an existing text/sticker while Text tool is active selects & drags it directly
+    if (clicked && activeTool === 'text' && clicked.type === 'text') {
+      setIsDrawing(false);
+      setCurrentShape(null);
+      if (onSelectAnnotation) onSelectAnnotation(clicked.id);
+      setDragState({
+        id: clicked.id,
+        startPt: pt,
+        origAnn: { ...clicked },
+      });
       return;
     }
 
@@ -1799,6 +1844,17 @@ export default function CanvasEditor({
           <canvas
             ref={canvasRef}
             onMouseDown={handleMouseDown}
+            onDoubleClick={(e) => {
+              if (!image) return;
+              const pt = getCanvasPoint(e);
+              const hit = findTopAnnotationAt(pt, annotations);
+              if (hit) {
+                setIsDrawing(false);
+                setCurrentShape(null);
+                onSelectAnnotation?.(hit.id);
+                showMoveHint('Selected — drag to reposition');
+              }
+            }}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}

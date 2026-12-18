@@ -26,6 +26,9 @@ import {
   ArrowRight,
   X,
   Check,
+  Crop,
+  Plus,
+  Bookmark,
 } from 'lucide-react';
 
 export default function ModeSidebar({
@@ -54,6 +57,15 @@ export default function ModeSidebar({
   onClearAnnotations,
   selectedAnnotationId,
   onDeleteSelectedAnnotation,
+  onAddSticker,
+  onOpenCrop,
+  brandKits = [],
+  activeBrandKitId = null,
+  autoApplyBrandKit = false,
+  onSaveBrandKit,
+  onApplyBrandKit,
+  onDeleteBrandKit,
+  onToggleAutoApplyBrandKit,
   // Section 4: Backgrounds
   background,
   onBackgroundChange,
@@ -68,6 +80,8 @@ export default function ModeSidebar({
   onCanvasBorderChange,
   verticalAlign,
   onVerticalAlignChange,
+  blurStyle = 'pixelate',
+  onBlurStyleChange,
   watermark = 'made with makeapost.site',
   onWatermarkChange,
   customAiNode = null,
@@ -78,7 +92,47 @@ export default function ModeSidebar({
 }) {
   const [showBgModal, setShowBgModal] = useState(false);
   const [bgCategory, setBgCategory] = useState('All');
+  const [editorTab, setEditorTab] = useState('all');
   const [isAiGenerating, setIsAiGenerating] = useState(false);
+  const [customStickers, setCustomStickers] = useState(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('makeapost_custom_stickers_v1');
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  });
+  const [newStickerText, setNewStickerText] = useState('');
+  const [newStickerColor, setNewStickerColor] = useState('#FFD93D');
+  const [showKitForm, setShowKitForm] = useState(false);
+  const [kitNameInput, setKitNameInput] = useState('');
+
+  const handleCreateCustomSticker = (e) => {
+    e.preventDefault();
+    const label = newStickerText.trim();
+    if (!label || !onAddSticker) return;
+    const exists = customStickers.some((s) => s.label.toLowerCase() === label.toLowerCase());
+    if (!exists) {
+      const updated = [...customStickers, { label, color: newStickerColor }].slice(-12);
+      setCustomStickers(updated);
+      try {
+        localStorage.setItem('makeapost_custom_stickers_v1', JSON.stringify(updated));
+      } catch {}
+    }
+    onAddSticker(label, newStickerColor);
+    setNewStickerText('');
+  };
+
+  const handleDeleteCustomSticker = (labelToDelete) => {
+    const updated = customStickers.filter((s) => s.label !== labelToDelete);
+    setCustomStickers(updated);
+    try {
+      localStorage.setItem('makeapost_custom_stickers_v1', JSON.stringify(updated));
+    } catch {}
+  };
 
   useEffect(() => {
     if (!showBgModal) return;
@@ -176,6 +230,47 @@ export default function ModeSidebar({
             <span>2. AI Mode</span>
           </button>
         </div>
+
+        {/* Quick Section Tabs (Desktop & Mobile Zero-Scroll Navigation) */}
+        {!isDemo && activeMode === 'editor' && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(5, 1fr)',
+              gap: '4px',
+              marginTop: '10px',
+            }}
+          >
+            {[
+              { id: 'all', label: 'All' },
+              { id: 'frame', label: 'Frame' },
+              { id: 'bg', label: 'BG' },
+              { id: 'tools', label: 'Tools' },
+              { id: 'pro', label: 'Pro' },
+            ].map((tab) => {
+              const isTabActive = editorTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className="btn-brutal"
+                  onClick={() => setEditorTab(tab.id)}
+                  style={{
+                    padding: '4px 2px',
+                    fontSize: '0.7rem',
+                    fontWeight: 800,
+                    backgroundColor: isTabActive ? 'var(--accent-blue)' : 'var(--card-bg-subtle)',
+                    color: isTabActive ? '#09090B' : 'var(--ink)',
+                    border: '1.5px solid var(--border-color)',
+                    boxShadow: isTabActive ? '1.5px 1.5px 0 var(--shadow-color)' : 'none',
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* 2. Body Area Based on State */}
@@ -283,14 +378,213 @@ export default function ModeSidebar({
 
         {/* State C: Active Image Editor Controls (Reordered & Enhanced) */}
         <div style={{ display: activeMode === 'editor' ? 'flex' : 'none', flexDirection: 'column', gap: '18px' }}>
+            {/* 0. My Brand Kits (1-Click Signature Look) */}
+            {!isDemo && onSaveBrandKit && (
+              <div
+                className="card-brutal"
+                style={{
+                  padding: '12px 14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                  backgroundColor: 'var(--card-bg-subtle)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <Bookmark size={14} />
+                    <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.8rem', textTransform: 'uppercase' }}>
+                      My Brand Kits
+                    </span>
+                    <span className="tag-mono" style={{ fontSize: '0.68rem' }}>
+                      {brandKits.length}/{planId === 'free' ? 1 : 5}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-brutal"
+                    onClick={() => setShowKitForm((p) => !p)}
+                    style={{
+                      padding: '3px 8px',
+                      fontSize: '0.7rem',
+                      fontWeight: 800,
+                      backgroundColor: 'var(--accent-yellow)',
+                      color: '#09090B',
+                      border: '1.5px solid var(--border-color)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '3px',
+                    }}
+                  >
+                    <Plus size={11} />
+                    <span>Save Look</span>
+                  </button>
+                </div>
+
+                {showKitForm && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (onSaveBrandKit(kitNameInput)) {
+                        setKitNameInput('');
+                        setShowKitForm(false);
+                      }
+                    }}
+                    style={{ display: 'flex', gap: '6px' }}
+                  >
+                    <input
+                      type="text"
+                      maxLength={22}
+                      value={kitNameInput}
+                      onChange={(e) => setKitNameInput(e.target.value)}
+                      placeholder="e.g. X Dark, LinkedIn"
+                      autoFocus
+                      style={{
+                        flex: 1,
+                        minWidth: 0,
+                        padding: '5px 8px',
+                        fontSize: '0.74rem',
+                        fontFamily: 'var(--font-mono)',
+                        fontWeight: 700,
+                        backgroundColor: 'var(--surface)',
+                        color: 'var(--ink)',
+                        border: '1.5px solid var(--border-color)',
+                        borderRadius: 'var(--radius-xs)',
+                      }}
+                    />
+                    <button
+                      type="submit"
+                      className="btn-brutal"
+                      disabled={!kitNameInput.trim()}
+                      style={{
+                        padding: '5px 10px',
+                        fontSize: '0.72rem',
+                        fontWeight: 800,
+                        backgroundColor: 'var(--accent-blue)',
+                        color: '#09090B',
+                        border: '1.5px solid var(--border-color)',
+                      }}
+                    >
+                      Save
+                    </button>
+                  </form>
+                )}
+
+                {brandKits.length > 0 ? (
+                  <>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {brandKits.map((kit) => {
+                        const isActive = activeBrandKitId === kit.id;
+                        return (
+                          <div
+                            key={kit.id}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              backgroundColor: isActive ? 'var(--accent-yellow)' : 'var(--surface)',
+                              border: '1.5px solid var(--border-color)',
+                              borderRadius: 'var(--radius-xs)',
+                              boxShadow: isActive ? '2px 2px 0 var(--shadow-color)' : 'none',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => onApplyBrandKit?.(kit)}
+                              style={{
+                                padding: '4px 8px',
+                                fontSize: '0.72rem',
+                                fontWeight: 800,
+                                background: 'none',
+                                border: 'none',
+                                color: isActive ? '#09090B' : 'var(--ink)',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {kit.name}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onDeleteBrandKit?.(kit.id)}
+                              aria-label={`Delete ${kit.name}`}
+                              style={{
+                                padding: '4px 6px',
+                                background: 'rgba(9, 9, 11, 0.08)',
+                                border: 'none',
+                                borderLeft: '1px solid var(--border-color)',
+                                color: isActive ? '#09090B' : 'var(--muted)',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                              }}
+                            >
+                              <X size={11} />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <label
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '0.7rem',
+                        fontWeight: 700,
+                        color: 'var(--muted)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={autoApplyBrandKit}
+                        onChange={() => onToggleAutoApplyBrandKit?.()}
+                        style={{ accentColor: 'var(--accent-yellow)', cursor: 'pointer' }}
+                      />
+                      <span>Auto-apply active kit on new screenshot</span>
+                    </label>
+                  </>
+                ) : (
+                  <div style={{ fontSize: '0.72rem', color: 'var(--muted)', lineHeight: 1.4 }}>
+                    Save your favorite Background + Frame + Ratio + Watermark to apply in 1 tap.
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* 1. Aspect Ratio */}
-            <div className="card-brutal" style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div className="card-brutal" style={{ padding: '14px', display: (isDemo || editorTab === 'all' || editorTab === 'frame') ? 'flex' : 'none', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>
                   1. Aspect Ratio
                 </span>
                 <span className="tag-mono">{aspectRatio}</span>
               </div>
+
+              {!isDemo && image && onOpenCrop && (
+                <button
+                  type="button"
+                  className="btn-brutal"
+                  onClick={onOpenCrop}
+                  style={{
+                    width: '100%',
+                    padding: '6px 10px',
+                    fontSize: '0.76rem',
+                    fontWeight: 800,
+                    backgroundColor: 'var(--card-bg-subtle)',
+                    color: 'var(--ink)',
+                    border: '1.5px solid var(--border-color)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <Crop size={13} />
+                  <span>Quick Crop Screenshot</span>
+                </button>
+              )}
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '4px' }}>
                 {['auto', '16:9', '1:1', '4:5', '9:16'].map((ratio) => (
@@ -316,7 +610,7 @@ export default function ModeSidebar({
             </div>
 
             {/* 2. Frame & Styling (Moved Up) */}
-            <div className="card-brutal" style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div className="card-brutal" style={{ padding: '14px', display: (isDemo || editorTab === 'all' || editorTab === 'frame') ? 'flex' : 'none', flexDirection: 'column', gap: '14px' }}>
               <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>
                 2. Frame &amp; Styling
               </div>
@@ -397,7 +691,7 @@ export default function ModeSidebar({
             </div>
 
             {/* 3. Annotation Tools (Draw directly on canvas) */}
-            <div className="card-brutal" style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="card-brutal" style={{ padding: '14px', display: (isDemo || editorTab === 'all' || editorTab === 'tools') ? 'flex' : 'none', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>
                   3. Annotations ({annotations.length})
@@ -501,6 +795,37 @@ export default function ModeSidebar({
                 {activeTool === 'select' && <><MousePointer size={13} style={{ flexShrink: 0 }} /><span><strong>Pointer:</strong> Click and drag any annotation to reposition, or select to delete.</span></>}
               </div>
 
+              {/* Blur Redaction Style Toggle (Shown when Blur tool is active) */}
+              {!isDemo && activeTool === 'blur' && onBlurStyleChange && (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700 }}>Blur Style:</span>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    {[
+                      { id: 'pixelate', label: 'Pixelate' },
+                      { id: 'frosted', label: 'Frosted' },
+                    ].map((st) => (
+                      <button
+                        key={st.id}
+                        type="button"
+                        className="btn-brutal"
+                        onClick={() => onBlurStyleChange(st.id)}
+                        style={{
+                          padding: '3px 10px',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          backgroundColor: blurStyle === st.id ? 'var(--accent-yellow)' : 'var(--card-bg-subtle)',
+                          color: blurStyle === st.id ? '#09090B' : 'var(--ink)',
+                          border: '1.5px solid var(--border-color)',
+                          boxShadow: blurStyle === st.id ? '1.5px 1.5px 0 var(--shadow-color)' : 'none',
+                        }}
+                      >
+                        {st.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Color Picker for Annotations (6 Vibrant Neobrutal Presets) */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: 700 }}>Tool Color:</span>
@@ -530,6 +855,167 @@ export default function ModeSidebar({
                 Tip: Double-click (desktop) or long-press (mobile) any annotation to move it anytime.
               </div>
 
+              {/* 1-Tap Launch Stickers + Custom Sticker Creator */}
+              {!isDemo && onAddSticker && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '2px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--ink)' }}>
+                      Launch Stickers (Examples):
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                    {[
+                      { label: 'NEW', color: '#FFD93D' },
+                      { label: 'SHIPPED', color: '#10B981' },
+                      { label: 'v2.0', color: '#38BDF8' },
+                      { label: 'FIXED', color: '#EF4444' },
+                      { label: 'LIVE', color: '#8B5CF6' },
+                      { label: 'PRO TIP', color: '#FB923C' },
+                    ].map((stk) => (
+                      <button
+                        key={stk.label}
+                        type="button"
+                        className="btn-brutal"
+                        onClick={() => onAddSticker(stk.label, stk.color)}
+                        style={{
+                          padding: '3px 8px',
+                          fontSize: '0.68rem',
+                          fontWeight: 800,
+                          backgroundColor: stk.color,
+                          color: '#09090B',
+                          border: '1.5px solid var(--border-color)',
+                          boxShadow: '1.5px 1.5px 0 var(--shadow-color)',
+                        }}
+                      >
+                        + {stk.label}
+                      </button>
+                    ))}
+                    {customStickers.map((stk) => (
+                      <div
+                        key={stk.label}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          backgroundColor: stk.color,
+                          border: '1.5px solid var(--border-color)',
+                          borderRadius: 'var(--radius-xs)',
+                          boxShadow: '1.5px 1.5px 0 var(--shadow-color)',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onAddSticker(stk.label, stk.color)}
+                          style={{
+                            padding: '3px 6px',
+                            fontSize: '0.68rem',
+                            fontWeight: 800,
+                            background: 'none',
+                            border: 'none',
+                            color: '#09090B',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          + {stk.label}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCustomSticker(stk.label)}
+                          aria-label={`Remove ${stk.label}`}
+                          style={{
+                            padding: '3px 5px',
+                            background: 'rgba(9, 9, 11, 0.12)',
+                            border: 'none',
+                            borderLeft: '1px solid rgba(9, 9, 11, 0.2)',
+                            color: '#09090B',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                          }}
+                        >
+                          <X size={10} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Custom Sticker Builder */}
+                  <form
+                    onSubmit={handleCreateCustomSticker}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '6px',
+                      padding: '8px',
+                      backgroundColor: 'var(--card-bg-subtle)',
+                      border: '1.5px solid var(--border-color)',
+                      borderRadius: 'var(--radius-xs)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', gap: '6px' }}>
+                      <input
+                        type="text"
+                        maxLength={24}
+                        value={newStickerText}
+                        onChange={(e) => setNewStickerText(e.target.value)}
+                        placeholder="Create your own (e.g. 50% OFF)"
+                        style={{
+                          flex: 1,
+                          minWidth: 0,
+                          padding: '5px 8px',
+                          fontSize: '0.72rem',
+                          fontFamily: 'var(--font-mono)',
+                          fontWeight: 700,
+                          backgroundColor: 'var(--surface)',
+                          color: 'var(--ink)',
+                          border: '1.5px solid var(--border-color)',
+                          borderRadius: 'var(--radius-xs)',
+                        }}
+                      />
+                      <button
+                        type="submit"
+                        className="btn-brutal"
+                        disabled={!newStickerText.trim()}
+                        style={{
+                          padding: '5px 10px',
+                          fontSize: '0.72rem',
+                          fontWeight: 800,
+                          backgroundColor: 'var(--accent-yellow)',
+                          color: '#09090B',
+                          border: '1.5px solid var(--border-color)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '3px',
+                          opacity: newStickerText.trim() ? 1 : 0.5,
+                        }}
+                      >
+                        <Plus size={12} />
+                        <span>Add</span>
+                      </button>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span style={{ fontSize: '0.68rem', color: 'var(--muted)', fontWeight: 700 }}>Color:</span>
+                      {['#FFD93D', '#10B981', '#38BDF8', '#EF4444', '#8B5CF6', '#FB923C'].map((col) => (
+                        <button
+                          key={col}
+                          type="button"
+                          onClick={() => setNewStickerColor(col)}
+                          style={{
+                            width: '16px',
+                            height: '16px',
+                            borderRadius: '50%',
+                            backgroundColor: col,
+                            border: newStickerColor === col ? '2px solid var(--ink)' : '1px solid var(--muted-light)',
+                            transform: newStickerColor === col ? 'scale(1.18)' : 'none',
+                            cursor: 'pointer',
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </form>
+                </div>
+              )}
+
               {/* Delete Selected Annotation */}
               {selectedAnnotationId && (
                 <button
@@ -554,8 +1040,8 @@ export default function ModeSidebar({
               )}
             </div>
 
-            {/* 4. Backgrounds (5 Normal Presets in Demo, Full 16+8+20 in Studio) */}
-            <div className="card-brutal" style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {/* 4. Backgrounds */}
+            <div className="card-brutal" style={{ padding: '14px', display: (isDemo || editorTab === 'all' || editorTab === 'bg') ? 'flex' : 'none', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>
                   4. Backgrounds
@@ -724,7 +1210,7 @@ export default function ModeSidebar({
 
             {/* 5. Core & Pro Configurations (Underrated Studio Settings — Hidden in Demo) */}
             {!isDemo && (
-            <div className="card-brutal" style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div className="card-brutal" style={{ padding: '14px', display: (editorTab === 'all' || editorTab === 'pro') ? 'flex' : 'none', flexDirection: 'column', gap: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase' }}>
                   5. Pro &amp; Niche Settings

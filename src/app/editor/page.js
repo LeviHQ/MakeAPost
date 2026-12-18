@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Logo from '@/components/Logo';
 import NavbarAuth, { GoogleIcon } from '@/components/NavbarAuth';
-import CanvasEditor from '@/components/CanvasEditor';
+import CanvasEditor, { GRADIENT_PRESETS } from '@/components/CanvasEditor';
+import { AURA_PRESETS_MAP } from '@/lib/backgroundPresets';
 import ModeSidebar from '@/components/ModeSidebar';
 import UpgradeModal from '@/components/UpgradeModal';
 import StudioExitModal from '@/components/StudioExitModal';
+import QuickCropModal from '@/components/QuickCropModal';
 import { createClient } from '@/lib/supabase/client';
 import { PLANS, DEFAULT_WATERMARK_TEXT, enforceWatermarkForPlan } from '@/lib/billing';
 import { RotateCcw, Copy, Download, Image as ImageIcon, Sliders, Zap, ArrowRight, Menu, X, Home, Undo2, Redo2, ZoomIn, ZoomOut, Hand } from 'lucide-react';
@@ -43,6 +45,32 @@ export default function EditorPage() {
   const [ambientGlow, setAmbientGlow] = useState(false);
   const [canvasBorder, setCanvasBorder] = useState('none');
   const [verticalAlign, setVerticalAlign] = useState('center');
+  const [blurStyle, setBlurStyle] = useState('pixelate');
+  const [showCropModal, setShowCropModal] = useState(false);
+
+  // Brand Kit State (1-Click Signature Look in localStorage)
+  const [brandKits, setBrandKits] = useState(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('makeapost_brand_kits_v1');
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  });
+  const [activeBrandKitId, setActiveBrandKitId] = useState(null);
+  const [autoApplyBrandKit, setAutoApplyBrandKit] = useState(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        return localStorage.getItem('makeapost_brand_kit_auto_v1') === 'true';
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  });
   const [watermark, setWatermark] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('makeapost-default-watermark') || 'made with makeapost.app';
@@ -252,6 +280,149 @@ export default function EditorPage() {
     }
   }, [annotations, showToast]);
 
+  // 1-Click Brand Kit Handlers
+  const handleApplyBrandKit = useCallback(
+    (kit, silent = false) => {
+      if (!kit) return;
+      const validBg =
+        kit.background === 'transparent' ||
+        kit.background?.startsWith('#') ||
+        AURA_PRESETS_MAP[kit.background] ||
+        GRADIENT_PRESETS[kit.background]
+          ? kit.background
+          : 'cyber';
+
+      setBackground(validBg);
+      if (kit.frameStyle) setFrameStyle(kit.frameStyle);
+      if (kit.aspectRatio) setAspectRatio(kit.aspectRatio);
+      if (typeof kit.padding === 'number') setPadding(kit.padding);
+      if (typeof kit.borderRadius === 'number') setBorderRadius(kit.borderRadius);
+      if (typeof kit.shadow === 'number') setShadow(kit.shadow);
+      if (typeof kit.tilt === 'number') setTilt(kit.tilt);
+      if (typeof kit.ambientGlow === 'boolean') setAmbientGlow(kit.ambientGlow);
+      if (kit.canvasBorder) setCanvasBorder(kit.canvasBorder);
+      if (kit.verticalAlign) setVerticalAlign(kit.verticalAlign);
+      if (kit.watermark !== undefined) {
+        setWatermark(enforceWatermarkForPlan(kit.watermark, usage.planId));
+      }
+      setActiveBrandKitId(kit.id);
+      if (!silent) {
+        showToast(`Applied "${kit.name}" Brand Kit`);
+      }
+    },
+    [usage.planId, showToast]
+  );
+
+  const handleSaveBrandKit = useCallback(
+    (rawName) => {
+      const name = (rawName || '').trim();
+      if (!name) return false;
+      const maxKits = usage.planId === 'free' ? 1 : 5;
+      if (brandKits.length >= maxKits) {
+        setUpgradeModal({
+          open: true,
+          title: 'Save Up to 5 Brand Kits on Pro or Advanced',
+          desc: 'Free accounts include 1 saved Brand Kit. Upgrade to Pro ($7/mo) or Advanced ($15/mo) to save up to 5 signature looks!',
+          plansToShow: ['pro', 'advanced'],
+        });
+        return false;
+      }
+      const newKit = {
+        id: `kit_${Date.now()}`,
+        name,
+        background,
+        frameStyle,
+        aspectRatio,
+        padding,
+        borderRadius,
+        shadow,
+        tilt,
+        ambientGlow,
+        canvasBorder,
+        verticalAlign,
+        watermark,
+      };
+      const updated = [...brandKits, newKit];
+      setBrandKits(updated);
+      setActiveBrandKitId(newKit.id);
+      try {
+        localStorage.setItem('makeapost_brand_kits_v1', JSON.stringify(updated));
+      } catch {}
+      showToast(`Saved "${name}" Brand Kit`);
+      return true;
+    },
+    [
+      usage.planId,
+      brandKits,
+      background,
+      frameStyle,
+      aspectRatio,
+      padding,
+      borderRadius,
+      shadow,
+      tilt,
+      ambientGlow,
+      canvasBorder,
+      verticalAlign,
+      watermark,
+      showToast,
+    ]
+  );
+
+  const handleDeleteBrandKit = useCallback(
+    (kitId) => {
+      const updated = brandKits.filter((k) => k.id !== kitId);
+      setBrandKits(updated);
+      if (activeBrandKitId === kitId) setActiveBrandKitId(null);
+      try {
+        localStorage.setItem('makeapost_brand_kits_v1', JSON.stringify(updated));
+      } catch {}
+      showToast('Brand Kit deleted');
+    },
+    [brandKits, activeBrandKitId, showToast]
+  );
+
+  const handleToggleAutoApplyBrandKit = useCallback(() => {
+    setAutoApplyBrandKit((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('makeapost_brand_kit_auto_v1', String(next));
+      } catch {}
+      showToast(next ? 'Auto-apply Brand Kit enabled' : 'Auto-apply Brand Kit disabled');
+      return next;
+    });
+  }, [showToast]);
+
+  // 1-Tap Launch Sticker Drop
+  const handleAddSticker = useCallback(
+    (label, color) => {
+      if (!image) {
+        showToast('Paste or load a screenshot first');
+        return;
+      }
+      const textCount = annotations.filter((a) => a.type === 'text').length;
+      const newSticker = {
+        id: `ann_${Date.now()}`,
+        type: 'text',
+        text: label,
+        x: 42 + ((textCount * 28) % 140),
+        y: 42 + ((textCount * 24) % 96),
+        color: color || '#FFD93D',
+      };
+      setUndoStack((prev) => [...prev, annotations]);
+      setRedoStack([]);
+      setAnnotations((prev) => [...prev, newSticker]);
+      setSelectedAnnotationId(newSticker.id);
+      setActiveTool('select');
+      setIsPanMode(false);
+      if (mobileTab === 'controls') {
+        setMobileTab('canvas');
+      }
+      showToast(`Dropped "${label}" sticker — drag to position`);
+    },
+    [image, annotations, mobileTab, showToast]
+  );
+
   // Canvas Action 1: Reset / New Image
   const handleReset = useCallback(() => {
     setImage(null);
@@ -397,6 +568,10 @@ export default function EditorPage() {
       setZoomScale(1);
       setPanOffset({ x: 0, y: 0 });
       setIsPanMode(false);
+      if (autoApplyBrandKit && brandKits.length > 0) {
+        const targetKit = brandKits.find((k) => k.id === activeBrandKitId) || brandKits[0];
+        handleApplyBrandKit(targetKit, true);
+      }
       setMobileTab('canvas');
       showToast('Sample loaded (0 credits used — free to test!)');
       return;
@@ -432,6 +607,10 @@ export default function EditorPage() {
       setZoomScale(1);
       setPanOffset({ x: 0, y: 0 });
       setIsPanMode(false);
+      if (autoApplyBrandKit && brandKits.length > 0) {
+        const targetKit = brandKits.find((k) => k.id === activeBrandKitId) || brandKits[0];
+        handleApplyBrandKit(targetKit, true);
+      }
       setMobileTab('canvas');
       showToast(`1 Image Credit used (${data.remaining} of ${data.imageLimit} left today)`);
     } catch (err) {
@@ -738,6 +917,15 @@ export default function EditorPage() {
             onClearAnnotations={handleClearAnnotations}
             selectedAnnotationId={selectedAnnotationId}
             onDeleteSelectedAnnotation={handleDeleteSelectedAnnotation}
+            onAddSticker={handleAddSticker}
+            onOpenCrop={() => setShowCropModal(true)}
+            brandKits={brandKits}
+            activeBrandKitId={activeBrandKitId}
+            autoApplyBrandKit={autoApplyBrandKit}
+            onSaveBrandKit={handleSaveBrandKit}
+            onApplyBrandKit={handleApplyBrandKit}
+            onDeleteBrandKit={handleDeleteBrandKit}
+            onToggleAutoApplyBrandKit={handleToggleAutoApplyBrandKit}
             background={background}
             onBackgroundChange={setBackground}
             tilt={tilt}
@@ -750,6 +938,8 @@ export default function EditorPage() {
             onCanvasBorderChange={setCanvasBorder}
             verticalAlign={verticalAlign}
             onVerticalAlignChange={setVerticalAlign}
+            blurStyle={blurStyle}
+            onBlurStyleChange={setBlurStyle}
             watermark={watermark}
             onWatermarkChange={setWatermark}
             planId={usage.planId}
@@ -825,6 +1015,7 @@ export default function EditorPage() {
             ambientGlow={ambientGlow}
             canvasBorder={canvasBorder}
             verticalAlign={verticalAlign}
+            blurStyle={blurStyle}
             watermark={watermark}
             activeTool={activeTool}
             annotationColor={annotationColor}
@@ -1010,6 +1201,18 @@ export default function EditorPage() {
       )}
 
       {/* Exit-Guard Warning Modal */}
+      {showCropModal && image && (
+        <QuickCropModal
+          image={image}
+          onApplyCrop={(croppedImg) => {
+            setImage(croppedImg);
+            setHasExportedImage(false);
+            showToast(`Cropped to ${croppedImg.width}×${croppedImg.height}px`);
+          }}
+          onClose={() => setShowCropModal(false)}
+        />
+      )}
+
       <StudioExitModal
         isOpen={exitModal.open}
         onClose={() => setExitModal({ open: false, targetHref: '/' })}

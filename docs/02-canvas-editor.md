@@ -108,13 +108,13 @@ To allow users to inspect and annotate high-density screenshots and UI details w
 
 ---
 
-## 8. 20 Neon, Aura Mesh & AI-Style Studio Backgrounds (`src/lib/backgroundPresets.js`)
+## 8. 180 Vector-Rendered Studio Backgrounds Across 6 Categories (`src/lib/backgroundPresets.js`)
 
 To give creators dramatic lighting and SaaS-grade aesthetics without cluttering the 30% sidebar:
 
-- **Uncluttered Sidebar Trigger:** Underneath the 16 curated gradients and 8 solids in `4. Backgrounds` (`ModeSidebar.js`), a tactile **"Show More (20 Neon & Aura)"** button opens a responsive gallery modal. It illuminates in `#FFD93D` whenever an Aura preset is active.
-- **20 Vector-Rendered Presets (`AURA_BACKGROUND_PRESETS`):** Organized into 4 filterable categories (`Neon Dark`, `AI Studio`, `Mesh Aura`, and `Pastel & Light`), featuring presets such as *Cyber Neon*, *Quantum Grid*, *Acid Volt*, *Synthwave*, *Matrix Pulse*, *Solar Plasma*, *Obsidian Gold*, *Arctic Aurora*, *Holo Prism*, and *Studio Frost*.
-- **Infinite HD Canvas Vector Rendering (`drawAuraBackground`):** Rather than static raster images, `CanvasEditor.js` paints multi-stop diagonal bases, layered `createRadialGradient` glowing aura orbs, and crisp geometric grid/dot/beam overlays directly onto the canvas context — scaling cleanly to any export resolution.
+- **Uncluttered Sidebar Trigger:** Underneath the 16 curated studio backgrounds (`6` front gradients + `10` featured presets) and 8 solids in `4. Backgrounds` (`ModeSidebar.js`), a tactile **"Show More (180 Backgrounds)"** button opens a responsive gallery modal. It illuminates in `#FFD93D` whenever a gallery preset is active.
+- **180 Vector-Rendered Presets (`AURA_BACKGROUND_PRESETS`):** Organized into **6 filterable categories with 30 presets each** (`Liquid`, `Classic Gradients`, `Holographic`, `Cyber Grid`, `Glass Prisms`, and `Retro Halftone`), featuring presets such as *Liquid Neon*, *Liquid Lava*, *Holo Iridescent*, *Holo Pearl*, *Quantum Grid*, *Synthwave Grid*, *Crystal Blue*, *Neon Shard*, *Brutal Pop*, and *Cyber Comic*.
+- **Infinite HD Canvas Vector Rendering (`drawAuraBackground`):** Rather than static raster images, `CanvasEditor.js` paints multi-stop diagonal bases, layered `createRadialGradient` glowing aura orbs, and 5 custom vector pattern renderers (`fluid` waves, `holo` iridescent sheen, `cybergrid` blueprint grids, `prisms` faceted glass shards, and `halftone` pop-art dot matrices) directly onto the canvas context — scaling cleanly to any export resolution.
 - **Responsive Gallery Popup:** Uses CSS Grid (`repeat(auto-fill, minmax(128px, 1fr))`) for automatic 2-column mobile / 4-column desktop layout, complete with category pills, backdrop-click / Escape dismissal, and live 1-click selection.
 
 ---

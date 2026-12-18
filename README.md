@@ -11,11 +11,10 @@ MakeAPost eliminates switching between screenshot beautifiers, AI writing tabs, 
 
 ### 1. 70% Client-Side HTML5 Canvas Studio (`/editor`)
 - **Instant Ingestion:** `Ctrl+V` clipboard paste, drag-and-drop, file picker, plus **2 zero-credit Sample images** (`Code Snippet Sample` and `SaaS Analytics Sample`).
-- **65+ Studio, Art & Cosmic Backgrounds:**
-  - **6 Curated Front Gradients:** `Cyber`, `Sunset`, `Sunbeam`, `Neon Lime`, `Rose Gold`, `Lavender`
-  - **25 Studio Art Presets:** Diagonal Ribbons, Pastel Silk Mesh, Velvet Prism Dark, Liquid Fluid Marble, Dusk Silk Diagonal (10 featured on the front grid, all 25 in the modal)
-  - **10 Galaxy & Cosmic Presets:** Vector-rendered starfields (`Andromeda`, `Supernova`, `Milky Way`, `Event Horizon`, `Orion Veil`, etc.)
-  - **Neon Dark, AI Studio, Mesh Aura, Pastel, Classic Gradients, Solids & Transparent Checkerboard**
+- **180+ Vector-Rendered Studio Backgrounds:**
+  - **6 Curated Front Gradients:** `Cyber`, `Sunset`, `Sunbeam`, `Neon Lime`, `Rose Gold`, `Lavender` (plus 10 featured presets in the 16-slot front studio grid)
+  - **6 Gallery Categories (30 Presets Each = 180 Total):** `Liquid` (fluid marble waves), `Classic Gradients`, `Holographic` (iridescent foil sheen), `Cyber Grid` (blueprint & synthwave grids), `Glass Prisms` (faceted crystal shards), and `Retro Halftone` (pop-art dot matrices)
+  - **Solids & Transparent Checkerboard:** 8 quick solid swatches, custom color picker, and transparent export mode
 - **Window Frames & Controls:** `macOS`, `Dark`, `Browser`, `Minimal`, `None`, custom window titles, aspect ratios (`auto`, `16:9`, `1:1`, `4:5`, `9:16`), padding, corner radius, drop shadows, tilt, ambient glow, and watermark branding.
 - **10-Tool Annotation & Redaction Suite:** Pointer, Box, Circle, Arrow, Text, **Blur/Redact** (pixelates API keys/emails before export & AI), **2x Zoom Loupe**, Highlighter, Spotlight Focus, and numbered Step Badges (`1, 2, 3`).
 - **Navigation & Safety:** `0.4x`–`3.0x` zoom, trackpad pinch-to-zoom, Pan Mode, Undo/Redo, lossless HD PNG export / clipboard copy, and **Exit-Guard** warning modal to protect image credits.
