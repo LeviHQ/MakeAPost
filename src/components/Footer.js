@@ -201,16 +201,14 @@ export default function Footer({ className = '' }) {
         {/* Featured & Launched On: Social Proof & Authority Strip */}
         <section className={styles.featuredBar} aria-label="Featured and launched platforms">
           <div className={styles.featuredInfo}>
-            <div className={styles.aiSectionHeader} style={{ marginBottom: '6px' }}>
+            <div className={styles.aiSectionHeader} style={{ marginBottom: '2px', justifyContent: 'center' }}>
               <span className="badge-brutal badge-yellow" style={{ fontSize: '0.68rem', padding: '1px 7px' }}>
                 <Rocket size={11} />
-                <span>FEATURED &amp; LAUNCHED</span>
+                <span>FEATURED &amp; RECOGNIZED ON</span>
               </span>
-              <span>Official Product Launches</span>
             </div>
             <p className={styles.featuredDesc}>
-              Publicly launched and verified on top maker platforms. Built with zero-storage
-              privacy for creators, developers, and SaaS founders.
+              Independently verified and listed across premier developer platforms and product launch directories.
             </p>
           </div>
 
@@ -244,7 +242,6 @@ export default function Footer({ className = '' }) {
                 width={270}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '270px' }}
               />
             </a>
             <a
@@ -261,14 +258,7 @@ export default function Footer({ className = '' }) {
                 height={65}
                 loading="lazy"
                 decoding="async"
-                style={{
-                  display: 'inline-block',
-                  border: 0,
-                  width: '100%',
-                  maxWidth: '180px',
-                  height: 'auto',
-                  maxHeight: '65px',
-                }}
+                className={styles.phBadgeImg}
               />
             </a>
             <a
@@ -285,7 +275,6 @@ export default function Footer({ className = '' }) {
                 height={48}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '220px' }}
               />
             </a>
             <a
@@ -319,7 +308,6 @@ export default function Footer({ className = '' }) {
                 height={56}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '220px' }}
               />
             </a>
             <a
@@ -338,7 +326,6 @@ export default function Footer({ className = '' }) {
                 height={48}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ display: 'block', border: 0, width: '220px' }}
               />
             </a>
             <a
@@ -355,7 +342,6 @@ export default function Footer({ className = '' }) {
                 height={40}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '148px' }}
               />
             </a>
             <a
@@ -372,7 +358,6 @@ export default function Footer({ className = '' }) {
                 height={55}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '175px' }}
               />
             </a>
             <a
@@ -389,7 +374,6 @@ export default function Footer({ className = '' }) {
                 height={54}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '171px' }}
               />
             </a>
             <a
@@ -405,7 +389,6 @@ export default function Footer({ className = '' }) {
                 width={150}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '150px' }}
               />
             </a>
             <a
@@ -422,7 +405,6 @@ export default function Footer({ className = '' }) {
                 height={68}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '220px' }}
               />
             </a>
             <a
@@ -455,7 +437,6 @@ export default function Footer({ className = '' }) {
                 height={54}
                 loading="lazy"
                 className={styles.phBadgeImg}
-                style={{ width: '220px' }}
               />
             </a>
             <a
@@ -463,34 +444,18 @@ export default function Footer({ className = '' }) {
               data-ld="0f3af6456fa574ad02fa791c2a86b6cd"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.phBadgeLink}
+              className={`${styles.phBadgeLink} ${styles.newlyStartupBadge}`}
               aria-label="Featured on Newly Startup"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                boxSizing: 'border-box',
-                width: '215px',
-                maxWidth: '100%',
-                height: '54px',
-                padding: '6px 14px 6px 8px',
-                border: '1px solid #E8E1F5',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg,#FFFFFF 0%,#F8F6FF 100%)',
-                textDecoration: 'none',
-                fontFamily: 'Arial,Helvetica,sans-serif',
-                boxShadow: '0 2px 8px rgba(77,49,130,.07)',
-              }}
             >
               <span
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '38px',
-                  height: '38px',
-                  flex: '0 0 38px',
-                  borderRadius: '8px',
+                  width: '26px',
+                  height: '26px',
+                  flex: '0 0 26px',
+                  borderRadius: '6px',
                   background: '#FFFFFF',
                   border: '1px solid #EEE8FA',
                   overflow: 'hidden',
@@ -499,13 +464,13 @@ export default function Footer({ className = '' }) {
                 <img
                   src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg"
                   alt="Newly Startup logo"
-                  width={32}
-                  height={32}
+                  width={22}
+                  height={22}
                   loading="lazy"
                   style={{
                     display: 'block',
-                    width: '32px',
-                    height: '32px',
+                    width: '22px',
+                    height: '22px',
                     objectFit: 'contain',
                     border: 0,
                   }}
@@ -516,15 +481,16 @@ export default function Footer({ className = '' }) {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center',
-                  gap: '3px',
+                  gap: '1px',
                   minWidth: 0,
-                  lineHeight: 1.1,
+                  lineHeight: 1.05,
+                  textAlign: 'left',
                 }}
               >
                 <span
                   style={{
-                    fontSize: '8px',
-                    letterSpacing: '1.3px',
+                    fontSize: '7px',
+                    letterSpacing: '1.1px',
                     fontWeight: 700,
                     color: '#9186A8',
                     whiteSpace: 'nowrap',
@@ -534,7 +500,7 @@ export default function Footer({ className = '' }) {
                 </span>
                 <span
                   style={{
-                    fontSize: '15px',
+                    fontSize: '12px',
                     fontWeight: 800,
                     letterSpacing: '-.3px',
                     whiteSpace: 'nowrap',

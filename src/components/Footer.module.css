@@ -47,27 +47,29 @@
 /* Featured & Launched On Social Proof Strip */
 .featuredBar {
   border-top: 2px solid var(--border-color);
-  padding: 22px;
+  padding: 24px 20px;
   background-color: var(--card-bg-subtle);
   border: 2px solid var(--border-color);
   border-radius: var(--radius-md);
   box-shadow: 3px 3px 0 var(--shadow-color);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  text-align: center;
+  gap: 18px;
 }
 
 .featuredInfo {
   display: flex;
   flex-direction: column;
-  max-width: 540px;
+  align-items: center;
+  max-width: 560px;
+  gap: 6px;
 }
 
 .featuredDesc {
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: var(--muted);
   line-height: 1.5;
   margin: 0;
@@ -76,14 +78,16 @@
 .launchBadges {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px 14px;
+  width: 100%;
 }
 
 .phBadgeLink {
   display: inline-flex;
   align-items: center;
-  border-radius: 10px;
+  border-radius: 8px;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
@@ -94,15 +98,45 @@
 
 .phBadgeImg {
   display: block;
-  width: 250px;
+  height: 38px;
+  width: auto;
   max-width: 100%;
-  height: auto;
+  object-fit: contain;
 }
 
-@media (max-width: 720px) {
+.newlyStartupBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 4px 12px 4px 6px;
+  border: 1px solid #E8E1F5;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F8F6FF 100%);
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0 2px 6px rgba(77, 49, 130, 0.07);
+}
+
+@media (max-width: 600px) {
   .featuredBar {
-    padding: 18px;
-    gap: 16px;
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  .launchBadges {
+    gap: 10px;
+  }
+
+  .phBadgeImg {
+    height: 32px;
+  }
+
+  .newlyStartupBadge {
+    height: 32px;
+    padding: 3px 10px 3px 5px;
+    gap: 6px;
   }
 }
 
