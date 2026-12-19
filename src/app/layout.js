@@ -1,4 +1,5 @@
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import PwaRegister from '@/components/PwaRegister';
 import UserThemeSync from '@/components/UserThemeSync';
 import './globals.css';
@@ -163,6 +164,7 @@ export default function RootLayout({ children }) {
         <PwaRegister />
         <UserThemeSync />
         {children}
+        <Analytics />
       </body>
     </html>
   );
