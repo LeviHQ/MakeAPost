@@ -511,6 +511,21 @@ export default function Footer({ className = '' }) {
                 </span>
               </span>
             </a>
+            <a
+              href="https://startupbase.io/products/makeapost?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-light"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Launched on StartupBase"
+            >
+              <img
+                src="https://statics.startupbase.io/site/badges/launched-on-sb.svg"
+                alt="Launched on StartupBase"
+                height={55}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
