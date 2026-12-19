@@ -637,6 +637,11 @@ export default function Footer({ className = '' }) {
           </div>
         </div>
       </div>
+
+      {/* Giant Architectural Brand Wordmark */}
+      <div className={styles.brandWordmarkWrap} aria-hidden="true">
+        <span className={styles.brandWordmark}>MakeAPost</span>
+      </div>
     </footer>
   );
 }
