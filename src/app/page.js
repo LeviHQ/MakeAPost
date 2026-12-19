@@ -202,45 +202,86 @@ export default function LandingPage() {
 
       {/* 2. Hero Section */}
       <section className={styles.heroSection}>
-        <div className={`${styles.heroTag} badge-brutal badge-yellow`}>
-          <Sparkles size={13} />
-          <span>SCREENSHOT STUDIO + AI POST WRITER IN ONE TAB</span>
-        </div>
+        <div className={styles.heroSplitGrid}>
+          {/* Left Column: Value Prop, Details & CTAs */}
+          <div className={styles.heroLeft}>
+            <div className={`${styles.heroTag} badge-brutal badge-yellow`}>
+              <Sparkles size={13} />
+              <span>SCREENSHOT STUDIO + AI POST WRITER IN ONE TAB</span>
+            </div>
 
-        <h1 className={styles.headline}>
-          Stop Posting Raw Screenshots.{' '}
-          <span className={styles.headlineHighlight}>
-            Turn Every Win Into a Viral Post
-          </span>{' '}
-          in 10 Seconds.
-        </h1>
+            <h1 className={styles.headline}>
+              Stop Posting Raw Screenshots.{' '}
+              <span className={styles.headlineHighlight}>
+                Turn Every Win Into a Viral Post
+              </span>{' '}
+              in 10 Seconds.
+            </h1>
 
-        <p className={styles.subheadline}>
-          Paste any screenshot—a coding milestone, client message, email win, or
-          study note—polish it inside a crisp Neobrutalist frame, generate
-          native hooks for X, LinkedIn &amp; Reddit with AI, and share in 1
-          click. No tab-switching. Zero screenshots or post history ever stored.
-        </p>
+            <p className={styles.subheadline}>
+              Paste any screenshot—a coding milestone, client message, email win, or
+              study note—polish it inside a crisp Neobrutalist frame, generate
+              native hooks for X, LinkedIn &amp; Reddit with AI, and share in 1
+              click. No tab-switching. Zero screenshots or post history ever stored.
+            </p>
 
-        <div className={styles.heroCtaGroup}>
-          <div className={styles.heroCtaButtons}>
-            <LandingHeroCta />
+            <div className={styles.heroCtaGroup}>
+              <div className={styles.heroCtaButtons}>
+                <LandingHeroCta />
 
-            <a
-              href="#before-after"
-              className={`btn-brutal ${styles.heroSecondaryBtn}`}
-            >
-              <span>See Before &amp; After</span>
-              <ArrowDown size={15} />
-            </a>
+                <a
+                  href="#before-after"
+                  className={`btn-brutal ${styles.heroSecondaryBtn}`}
+                >
+                  <span>See Before &amp; After</span>
+                  <ArrowDown size={15} />
+                </a>
+              </div>
+
+              <div className={styles.microCopy}>
+                <span>Ctrl+V Paste Ready</span>
+                <span className={styles.dotSep}>•</span>
+                <span>Zero Post History Stored</span>
+                <span className={styles.dotSep}>•</span>
+                <span>X, LinkedIn &amp; Reddit</span>
+              </div>
+            </div>
           </div>
 
-          <div className={styles.microCopy}>
-            <span>Ctrl+V Paste Ready</span>
-            <span className={styles.dotSep}>•</span>
-            <span>Zero Post History Stored</span>
-            <span className={styles.dotSep}>•</span>
-            <span>X, LinkedIn &amp; Reddit</span>
+          {/* Right Column: Above-the-Fold Product Demo Video (#hero-demo) */}
+          <div id="hero-demo" className={styles.heroDemoWrapper}>
+            <div className={styles.heroDemoCard}>
+              <div className={styles.heroDemoTopbar}>
+                <div className={styles.heroDemoDots} aria-hidden="true">
+                  <span style={{ backgroundColor: '#EF4444' }} />
+                  <span style={{ backgroundColor: '#F59E0B' }} />
+                  <span style={{ backgroundColor: '#10B981' }} />
+                </div>
+                <div className={styles.heroDemoUrl}>
+                  makeapost.site/editor — Product Demo
+                </div>
+                <span className="badge-brutal badge-yellow" style={{ fontSize: '0.62rem', padding: '1px 6px' }}>
+                  LIVE DEMO
+                </span>
+              </div>
+
+              <div className={styles.heroDemoVideoWrap}>
+                <video
+                  className={styles.heroDemoVideo}
+                  src="/Demo.mp4"
+                  poster="/opengraph-image"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                  aria-label="MakeAPost 10-second product demo video"
+                >
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
           </div>
         </div>
 
