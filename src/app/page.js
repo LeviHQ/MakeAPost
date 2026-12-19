@@ -207,23 +207,36 @@ export default function LandingPage() {
           <div className={styles.heroLeft}>
             <div className={`${styles.heroTag} badge-brutal badge-yellow`}>
               <Sparkles size={13} />
-              <span>SCREENSHOT STUDIO + AI POST WRITER IN ONE TAB</span>
+              <span>SCREENSHOT STUDIO + AI WRITER IN ONE TAB</span>
             </div>
 
             <h1 className={styles.headline}>
-              Stop Posting Raw Screenshots.{' '}
+              Turn Raw Screenshots Into{' '}
               <span className={styles.headlineHighlight}>
-                Turn Every Win Into a Viral Post
+                Viral Social Posts
               </span>{' '}
               in 10 Seconds.
             </h1>
 
             <p className={styles.subheadline}>
-              Paste any screenshot—a coding milestone, client message, email win, or
-              study note—polish it inside a crisp Neobrutalist frame, generate
-              native hooks for X, LinkedIn &amp; Reddit with AI, and share in 1
-              click. No tab-switching. Zero screenshots or post history ever stored.
+              Frame &amp; blur sensitive keys locally on HTML5 Canvas, then generate
+              tailored X, LinkedIn &amp; Reddit posts in one tab.
             </p>
+
+            <div className={styles.heroQuickPills}>
+              <span className={styles.heroQuickPill}>
+                <Palette size={13} />
+                <span>180+ Themes &amp; Blur</span>
+              </span>
+              <span className={styles.heroQuickPill}>
+                <Wand2 size={13} />
+                <span>X, LinkedIn &amp; Reddit AI</span>
+              </span>
+              <span className={styles.heroQuickPill}>
+                <ShieldCheck size={13} />
+                <span>Zero Storage &amp; No OAuth</span>
+              </span>
+            </div>
 
             <div className={styles.heroCtaGroup}>
               <div className={styles.heroCtaButtons}>
@@ -241,9 +254,9 @@ export default function LandingPage() {
               <div className={styles.microCopy}>
                 <span>Ctrl+V Paste Ready</span>
                 <span className={styles.dotSep}>•</span>
-                <span>Zero Post History Stored</span>
+                <span>0-Credit Sample Mode</span>
                 <span className={styles.dotSep}>•</span>
-                <span>X, LinkedIn &amp; Reddit</span>
+                <span>No Card Needed</span>
               </div>
             </div>
           </div>
