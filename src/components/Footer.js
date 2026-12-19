@@ -526,6 +526,50 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <span
+              style={{
+                display: 'inline-block',
+                textAlign: 'center',
+                fontFamily: 'system-ui, sans-serif',
+                lineHeight: 1,
+              }}
+            >
+              <a
+                href="https://tools.launchllama.co/products/makeapost"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.phBadgeLink}
+                style={{ display: 'block', lineHeight: 0 }}
+                aria-label="Launch Llama Tools"
+              >
+                <img
+                  src="https://tools.launchllama.co/featured-badge.png?v=2"
+                  alt="Launch Llama Tools"
+                  width={200}
+                  height={52}
+                  loading="lazy"
+                  className={styles.phBadgeImg}
+                />
+              </a>
+              <a
+                href="https://mcpshelf.co/?utm_source=badge&utm_medium=referral"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'block',
+                  marginTop: '2px',
+                  paddingTop: 0,
+                  fontSize: '7px',
+                  fontWeight: 600,
+                  color: '#888',
+                  textDecoration: 'none',
+                  lineHeight: 1,
+                  letterSpacing: '0.02em',
+                }}
+              >
+                Launch MCP
+              </a>
+            </span>
           </div>
         </section>
 

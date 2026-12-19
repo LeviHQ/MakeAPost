@@ -102,6 +102,7 @@ export default function LandingPage() {
           'https://frogdr.com/makeapost.site',
           'https://programmerneeds.com/tools/makeapost',
           'https://startupbase.io/products/makeapost',
+          'https://tools.launchllama.co/products/makeapost',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',
