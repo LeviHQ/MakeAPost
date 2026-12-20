@@ -587,6 +587,21 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://neeed.directory"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on neeed.directory"
+            >
+              <img
+                src="https://neeed.directory/badges/neeed-badge-light.svg"
+                alt="Featured on neeed.directory"
+                width={139}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
