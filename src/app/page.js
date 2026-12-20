@@ -104,6 +104,7 @@ export default function LandingPage() {
           'https://startupbase.io/products/makeapost',
           'https://tools.launchllama.co/products/makeapost',
           'https://nicklaunches.com/products/makeapost/',
+          'https://launchkiwi.com/p/makeapost',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',

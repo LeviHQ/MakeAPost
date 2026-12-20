@@ -634,6 +634,22 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://launchkiwi.com/p/makeapost"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Featured on LaunchKiwi"
+            >
+              <img
+                src="https://launchkiwi.com/badge-light.svg"
+                alt="Featured on LaunchKiwi"
+                width={198}
+                height={62}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
