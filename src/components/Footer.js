@@ -650,6 +650,20 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://productwatch.io/products/makeapost?utm_source=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost featured on ProductWatch"
+            >
+              <img
+                src="https://productwatch.io/backend/api/v1/badge/featured?productId=f2cf938a-f8b5-4609-906c-0e6bd066db31&darkMode=false"
+                alt="MakeAPost"
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
