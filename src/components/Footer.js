@@ -618,6 +618,22 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://nicklaunches.com/products/makeapost/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost on Nick Launches"
+            >
+              <img
+                src="https://nicklaunches.com/badges/featured.png"
+                alt="MakeAPost on Nick Launches"
+                width={244}
+                height={56}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
