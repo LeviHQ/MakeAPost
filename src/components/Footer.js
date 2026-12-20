@@ -570,6 +570,23 @@ export default function Footer({ className = '' }) {
                 Launch MCP
               </a>
             </span>
+            <a
+              href="https://launchaf.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-launchaf-badge="true"
+              className={styles.phBadgeLink}
+              aria-label="Featured on LaunchAF"
+            >
+              <img
+                src="https://launchaf.com/api/badge/light?v=launchaf-blue-2026-2"
+                alt="Featured on LaunchAF"
+                width={200}
+                height={56}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
