@@ -602,6 +602,22 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://smollaunch.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost — Featured on Smol Launch"
+            >
+              <img
+                src="https://smollaunch.com/badges/featured.svg"
+                alt="MakeAPost — Featured on Smol Launch"
+                width={250}
+                height={60}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
