@@ -711,6 +711,21 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://builtbyindies.com/products/makeapost?utm_source=badge&utm_medium=embed&utm_campaign=live"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost on BuiltByIndies"
+            >
+              <img
+                src="https://builtbyindies.com/badge/8d8675c8-3a9d-4e1a-8f25-8bf36f894297.svg?count=0"
+                alt="BuiltByIndies"
+                height={60}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 

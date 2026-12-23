@@ -109,6 +109,7 @@ export default function LandingPage() {
           'https://www.saashub.com/makeapost-site',
           'https://launchdog.dev/p/makeapost',
           'https://whatisnew.today/p/makeapost',
+          'https://builtbyindies.com/products/makeapost',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',
