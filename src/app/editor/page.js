@@ -29,6 +29,7 @@ export default function EditorPage() {
 
   // Canvas Framing & Image State
   const [image, setImage] = useState(null);
+  const imageUploadSeqRef = useRef(0);
   const [zoomScale, setZoomScale] = useState(1);
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [isPanMode, setIsPanMode] = useState(false);
@@ -589,23 +590,53 @@ export default function EditorPage() {
       showToast('Sample loaded (0 credits used — free to test!)');
       return;
     }
+    if (usage.imageLimit !== null && usage.imageCreditsUsed >= usage.imageLimit) {
+      setUpgradeModal({
+        open: true,
+        title: `Daily Image Limit Reached (${usage.imageCreditsUsed}/${usage.imageLimit})`,
+        desc: `You have used all ${usage.imageLimit} image editing credits for today on your ${usage.planName} plan. Upgrade to unlock unlimited daily edits!`,
+      });
+      return;
+    }
+
+    const prevImage = image;
+    const seq = ++imageUploadSeqRef.current;
+
+    // Optimistic instant render so Ctrl+V / Drop / Upload feels zero-latency
+    setImage(img);
+    setHasExportedImage(false);
+    setGeneratedPosts({ x: '', linkedin: '', reddit: '' });
+    setZoomScale(1);
+    setPanOffset({ x: 0, y: 0 });
+    setIsPanMode(false);
+    if (getPlanConfig(usage.planId).canAutoApplyBrandKit && autoApplyBrandKit && brandKits.length > 0) {
+      const targetKit = brandKits.find((k) => k.id === activeBrandKitId) || brandKits[0];
+      handleApplyBrandKit(targetKit, true);
+    }
+    setMobileTab('canvas');
+
     try {
       const res = await fetch('/api/credits/image', { method: 'POST' });
       const data = await res.json();
+      if (seq !== imageUploadSeqRef.current) return;
+
       if (res.status === 401) {
+        setImage(prevImage);
         setIsAuthenticated(false);
         setShowAuthGateModal(true);
         return;
       }
       if (res.status === 429 && data.code === 'IMAGE_LIMIT_REACHED') {
+        setImage(prevImage);
         setUpgradeModal({
           open: true,
           title: `Daily Image Limit Reached (${data.used}/${data.limit})`,
-          desc: `You have used all ${data.limit} image editing credits for today on your ${usage.planName} plan. Upgrade to unlock up to 50 daily edits!`,
+          desc: `You have used all ${data.limit} image editing credits for today on your ${usage.planName} plan. Upgrade to unlock unlimited daily edits!`,
         });
         return;
       }
       if (!res.ok || !data.success) {
+        setImage(prevImage);
         showToast(data.error || 'Could not verify image editing credit.');
         return;
       }
@@ -614,24 +645,15 @@ export default function EditorPage() {
         imageCreditsUsed: data.imageCreditsUsed,
         imageLimit: data.imageLimit,
       }));
-      setImage(img);
-      setHasExportedImage(false);
-      setGeneratedPosts({ x: '', linkedin: '', reddit: '' });
-      setZoomScale(1);
-      setPanOffset({ x: 0, y: 0 });
-      setIsPanMode(false);
-      if (getPlanConfig(usage.planId).canAutoApplyBrandKit && autoApplyBrandKit && brandKits.length > 0) {
-        const targetKit = brandKits.find((k) => k.id === activeBrandKitId) || brandKits[0];
-        handleApplyBrandKit(targetKit, true);
-      }
-      setMobileTab('canvas');
       if (data.isUnlimitedImages || data.imageLimit === null) {
         showToast('Screenshot loaded (Unlimited edits active)');
       } else {
         showToast(`1 Image Credit used (${data.remaining} of ${data.imageLimit} left today)`);
       }
     } catch (err) {
+      if (seq !== imageUploadSeqRef.current) return;
       console.error('Image credit check error:', err);
+      setImage(prevImage);
       showToast('Network error verifying image credit.');
     }
   };

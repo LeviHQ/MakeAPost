@@ -203,6 +203,7 @@ export default function CanvasEditor({
   const longPressTimerRef = useRef(null);
   const touchMetaRef = useRef({ startClientX: 0, startClientY: 0 });
   const moveHintTimerRef = useRef(null);
+  const objectUrlRef = useRef(null);
 
   const showMoveHint = useCallback((msg) => {
     setMoveHint(msg);
@@ -239,10 +240,14 @@ export default function CanvasEditor({
       window.removeEventListener('blur', handleBlur);
       if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
       if (moveHintTimerRef.current) clearTimeout(moveHintTimerRef.current);
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
+        objectUrlRef.current = null;
+      }
     };
   }, []);
 
-  // 1. Image Ingestion Helper
+  // 1. Image Ingestion Helpers
   const loadFromDataUrl = useCallback(
     (dataUrl, sampleId = null) => {
       const img = new Image();
@@ -262,6 +267,47 @@ export default function CanvasEditor({
     [onImageLoaded, onSelectAnnotation]
   );
 
+  // Instant zero-copy Blob/File ingestion via Object URL + async decode (skips slow base64 FileReader)
+  const loadFromFile = useCallback(
+    (file) => {
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
+      }
+      objectUrlRef.current = objectUrl;
+
+      const img = new Image();
+      let handled = false;
+      const finishLoad = () => {
+        if (handled) return;
+        handled = true;
+        onImageLoaded({
+          src: objectUrl,
+          width: img.naturalWidth || 800,
+          height: img.naturalHeight || 500,
+          element: img,
+          isSample: false,
+          sampleId: null,
+        });
+        if (onSelectAnnotation) onSelectAnnotation(null);
+      };
+
+      img.onload = finishLoad;
+      img.onerror = () => {
+        if (objectUrlRef.current === objectUrl) {
+          URL.revokeObjectURL(objectUrl);
+          objectUrlRef.current = null;
+        }
+      };
+      img.src = objectUrl;
+      if (typeof img.decode === 'function') {
+        img.decode().then(finishLoad).catch(() => {});
+      }
+    },
+    [onImageLoaded, onSelectAnnotation]
+  );
+
   // Global Ctrl+V Paste Listener
   useEffect(() => {
     const handlePaste = (e) => {
@@ -271,14 +317,8 @@ export default function CanvasEditor({
         if (item.type.startsWith('image/')) {
           const file = item.getAsFile();
           if (file) {
-            const reader = new FileReader();
-            reader.onload = (event) => {
-              if (event.target?.result) {
-                loadFromDataUrl(event.target.result);
-              }
-            };
-            reader.readAsDataURL(file);
             e.preventDefault();
+            loadFromFile(file);
             break;
           }
         }
@@ -286,7 +326,7 @@ export default function CanvasEditor({
     };
     window.addEventListener('paste', handlePaste);
     return () => window.removeEventListener('paste', handlePaste);
-  }, [loadFromDataUrl]);
+  }, [loadFromFile]);
 
   // Drag and drop handlers
   const handleDragOver = (e) => {
@@ -303,26 +343,15 @@ export default function CanvasEditor({
     setIsDraggingOver(false);
     const files = e.dataTransfer?.files;
     if (files && files[0] && files[0].type.startsWith('image/')) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        if (event.target?.result) {
-          loadFromDataUrl(event.target.result);
-        }
-      };
-      reader.readAsDataURL(files[0]);
+      loadFromFile(files[0]);
     }
   };
 
   const handleFileChange = (e) => {
     const files = e.target.files;
     if (files && files[0]) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        if (event.target?.result) {
-          loadFromDataUrl(event.target.result);
-        }
-      };
-      reader.readAsDataURL(files[0]);
+      loadFromFile(files[0]);
+      e.target.value = '';
     }
   };
 
