@@ -106,6 +106,7 @@ export default function LandingPage() {
           'https://nicklaunches.com/products/makeapost/',
           'https://launchkiwi.com/p/makeapost',
           'https://productwatch.io/products/makeapost',
+          'https://www.saashub.com/makeapost-site',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',
