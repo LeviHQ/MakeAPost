@@ -695,6 +695,22 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://whatisnew.today/p/makeapost?ref=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="MakeAPost on What’s New Today"
+            >
+              <img
+                src="https://whatisnew.today/badge/makeapost.svg?theme=light"
+                alt="MakeAPost on What’s New Today"
+                width={172}
+                height={40}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 

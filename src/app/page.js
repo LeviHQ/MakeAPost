@@ -108,6 +108,7 @@ export default function LandingPage() {
           'https://productwatch.io/products/makeapost',
           'https://www.saashub.com/makeapost-site',
           'https://launchdog.dev/p/makeapost',
+          'https://whatisnew.today/p/makeapost',
           'https://x.com/AdarshMi18',
           'https://www.linkedin.com/in/adarsh-jayprakash-msihra',
           'https://github.com/Code-By-Adarsh',
