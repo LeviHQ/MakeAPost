@@ -679,6 +679,22 @@ export default function Footer({ className = '' }) {
                 className={styles.phBadgeImg}
               />
             </a>
+            <a
+              href="https://launchdog.dev/p/makeapost?ref=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phBadgeLink}
+              aria-label="Launching on Launchdog"
+            >
+              <img
+                src="https://launchdog.dev/badges/makeapost.svg?theme=light"
+                alt="Launching on Launchdog"
+                width={200}
+                height={54}
+                loading="lazy"
+                className={styles.phBadgeImg}
+              />
+            </a>
           </div>
         </section>
 
